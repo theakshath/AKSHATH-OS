@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Core Holographic Color Palette */
+  --color-midnight-black: #05080D;
+  --color-deep-navy: #102338;
+  --color-electric-cyan: #42D9F5;
+  --color-neon-red: #FF303B;
+  --color-silver: #C5D0DA;
+  --color-white: #FFFFFF;
+
+  /* Holographic Alpha Tokens */
+  --cyan-glow: rgba(66, 217, 245, 0.25);
+  --cyan-dim: rgba(66, 217, 245, 0.12);
+  --cyan-border: rgba(66, 217, 245, 0.2);
+  --red-glow: rgba(255, 48, 59, 0.25);
+  --red-border: rgba(255, 48, 59, 0.3);
+
+  /* Backgrounds */
+  --background: #05080D;
+  --foreground: #FFFFFF;
+}
+
+@layer base {
+  * {
+    border-color: rgba(66, 217, 245, 0.15);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-midnight-black);
+    color: var(--color-white);
+    font-family: var(--font-inter), sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Custom subtle dark scrollbar */
+  ::-webkit-scrollbar {
+    width: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #05080D;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(66, 217, 245, 0.2);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(66, 217, 245, 0.4);
+  }
+}
+
+/* Cybernetic Holographic Grid Background */
+.holo-grid-bg {
+  background-image: 
+    linear-gradient(to right, rgba(66, 217, 245, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(66, 217, 245, 0.035) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Scanline / HUD Overlay effect */
+.holo-scanline {
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0),
+    rgba(255,255,255,0) 50%,
+    rgba(66, 217, 245, 0.015) 50%,
+    rgba(66, 217, 245, 0.015)
+  );
+  background-size: 100% 4px;
+}
+
