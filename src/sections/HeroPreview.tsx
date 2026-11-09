@@ -41,9 +41,11 @@ export function HeroPreview() {
 
             {/* CTAs */}
             <div className="flex flex-wrap items-center gap-4 pt-2">
-              <HoloButton variant="primary" size="lg" glow icon={<Sparkles className="w-4 h-4" />}>
-                Explore Workstation
-              </HoloButton>
+              <a href="/design-system">
+                <HoloButton variant="primary" size="lg" glow icon={<Sparkles className="w-4 h-4" />}>
+                  Explore Design System
+                </HoloButton>
+              </a>
               <HoloButton variant="outline" size="lg" icon={<Code2 className="w-4 h-4" />}>
                 System Architecture
               </HoloButton>

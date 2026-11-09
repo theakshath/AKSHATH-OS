@@ -7,10 +7,10 @@ import { Badge } from "@/components/ui/Badge";
 import { HoloButton } from "@/components/ui/HoloButton";
 
 const NAV_ITEMS = [
-  { label: "Overview", href: "#overview" },
-  { label: "Architecture", href: "#architecture" },
-  { label: "Systems", href: "#systems" },
-  { label: "Holo Lab", href: "#lab" },
+  { label: "Overview", href: "/#overview" },
+  { label: "Design System", href: "/design-system" },
+  { label: "Architecture", href: "/#architecture" },
+  { label: "Systems", href: "/#systems" },
 ];
 
 export function Header() {
