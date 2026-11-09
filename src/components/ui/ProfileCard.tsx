@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { User, Activity, MapPin, Terminal, CheckCircle2, Shield } from "lucide-react";
 import { GlassPanel } from "./GlassPanel";
 import { Badge } from "./Badge";
@@ -11,6 +12,7 @@ export interface ProfileCardProps {
   name: string;
   role: string;
   location: string;
+  avatarUrl?: string;
   statusText?: string;
   focusArea: string;
   metrics: Array<{ label: string; value: string }>;
@@ -21,6 +23,7 @@ export function ProfileCard({
   name,
   role,
   location,
+  avatarUrl = "/profile.jpg",
   statusText = "SYSTEMS_ACTIVE // OPEN FOR ROLES",
   focusArea,
   metrics,
@@ -33,8 +36,18 @@ export function ProfileCard({
         <div className="flex items-center gap-4">
           {/* Holographic Avatar Wireframe Frame */}
           <div className="relative w-16 h-16 rounded-xl bg-background-midnight border-2 border-accent-cyan/40 shadow-holo-cyan flex items-center justify-center text-accent-cyan overflow-hidden">
-            <User className="w-8 h-8" />
-            <div className="absolute inset-0 bg-gradient-to-t from-accent-cyan/20 to-transparent pointer-events-none" />
+            {avatarUrl ? (
+              <Image
+                src={avatarUrl}
+                alt={name}
+                width={64}
+                height={64}
+                className="w-full h-full object-cover object-[center_18%]"
+              />
+            ) : (
+              <User className="w-8 h-8" />
+            )}
+            <div className="absolute inset-0 bg-gradient-to-t from-accent-cyan/25 to-transparent pointer-events-none" />
             <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-accent-cyan animate-pulse" />
           </div>
 

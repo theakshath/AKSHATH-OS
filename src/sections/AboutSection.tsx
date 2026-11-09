@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import {
   User,
@@ -312,11 +313,20 @@ export function AboutSection() {
                 <div className="relative aspect-square max-w-[280px] mx-auto rounded-2xl bg-background-midnight border-2 border-accent-cyan/40 shadow-holo-cyan flex flex-col items-center justify-center p-6 text-center overflow-hidden">
                   <CornerBrackets variant="cyan" size="md" />
 
-                  {/* Wireframe avatar graphic */}
-                  <div className="relative w-28 h-28 rounded-full border border-accent-cyan/40 bg-background-navy/80 flex items-center justify-center text-accent-cyan shadow-[0_0_20px_rgba(66,217,245,0.25)] mb-4">
-                    <User className="w-14 h-14" />
+                  {/* Holographic Avatar Graphic with User Portrait */}
+                  <div className="relative w-28 h-28 rounded-full border-2 border-accent-cyan/60 p-0.5 bg-background-navy/80 shadow-[0_0_20px_rgba(66,217,245,0.35)] mb-4 overflow-hidden group">
+                    <Image
+                      src="/profile.jpg"
+                      alt="Akshath CH"
+                      width={112}
+                      height={112}
+                      className="w-full h-full object-cover object-[center_18%] rounded-full transition-transform duration-500 group-hover:scale-105"
+                      priority
+                    />
+                    {/* Subtle holographic cyan scan overlay */}
+                    <div className="absolute inset-0 rounded-full bg-gradient-to-t from-accent-cyan/20 via-transparent to-transparent pointer-events-none" />
                     {/* Pulsing beacon in avatar corner */}
-                    <span className="absolute top-1 right-2 w-3 h-3 rounded-full bg-accent-cyan animate-ping" />
+                    <span className="absolute top-1 right-2 w-3 h-3 rounded-full bg-accent-cyan animate-ping pointer-events-none" />
                   </div>
 
                   <h3 className="font-display font-bold text-white text-xl">
@@ -335,7 +345,7 @@ export function AboutSection() {
                   <div className="p-3 rounded-lg bg-background-midnight/80 border border-white/5 space-y-1.5">
                     <div className="flex justify-between">
                       <span className="text-typography-muted">LOCATION:</span>
-                      <span className="text-white">Bengaluru, India</span>
+                      <span className="text-white">Davangere, Karnataka, India</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-typography-muted">PRIMARY FOCUS:</span>

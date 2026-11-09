@@ -291,7 +291,7 @@ export default function DesignSystemShowroom() {
               <ProfileCard
                 name="Akshath CH"
                 role="Creative Frontend Developer"
-                location="Bengaluru, India"
+                location="Davangere, Karnataka, India"
                 focusArea="Interactive 3D Web & Holographic Digital Experiences"
                 metrics={[
                   { label: "EXPERIENCE", value: "3+ YRS" },
