@@ -1,5 +1,6 @@
 import { Header } from "@/components/common/Header";
 import { HeroSection } from "@/sections/HeroSection";
+import { AboutSection } from "@/sections/AboutSection";
 
 export default function Home() {
   return (
@@ -8,6 +9,9 @@ export default function Home() {
       <main className="flex-1">
         <div id="overview">
           <HeroSection />
+        </div>
+        <div id="about">
+          <AboutSection />
         </div>
       </main>
 

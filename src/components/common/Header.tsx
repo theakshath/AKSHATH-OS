@@ -8,9 +8,9 @@ import { HoloButton } from "@/components/ui/HoloButton";
 
 const NAV_ITEMS = [
   { label: "Overview", href: "#overview" },
+  { label: "About", href: "#about" },
   { label: "Projects", href: "#projects" },
   { label: "Skills", href: "#skills" },
-  { label: "Experience", href: "#experience" },
   { label: "Contact", href: "#contact" },
 ];
 
