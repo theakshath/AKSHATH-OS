@@ -1,22 +1,27 @@
 import { Header } from "@/components/common/Header";
-import { HeroPreview } from "@/sections/HeroPreview";
+import { HeroSection } from "@/sections/HeroSection";
 
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
       <main className="flex-1">
-        <HeroPreview />
+        <div id="overview">
+          <HeroSection />
+        </div>
       </main>
+
       <footer className="border-t border-accent-cyan/15 bg-background-midnight/90 py-6 text-center text-xs font-mono text-typography-muted">
         <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <span>HOLOGRAPHIC DIGITAL WORKSPACE // ARCHITECTURE FOUNDATION</span>
+          <div className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-accent-cyan animate-pulse" />
+            <span>AKSHATH CH // HOLOGRAPHIC DIGITAL WORKSPACE</span>
+          </div>
           <span className="text-typography-secondary">
-            EST. 2026 • AKSHATH CH • NEXT.JS 15 • THREE.JS • TAILWIND
+            EST. 2026 • CREATIVE FRONTEND DEVELOPER • NEXT.JS 15 • THREE.JS
           </span>
         </div>
       </footer>
     </div>
   );
 }
-
