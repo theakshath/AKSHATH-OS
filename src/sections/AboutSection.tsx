@@ -309,24 +309,23 @@ export function AboutSection() {
                   </Badge>
                 </div>
 
-                {/* Cybernetic Wireframe Avatar Frame */}
-                <div className="relative aspect-square max-w-[280px] mx-auto rounded-2xl bg-background-midnight border-2 border-accent-cyan/40 shadow-holo-cyan flex flex-col items-center justify-center p-6 text-center overflow-hidden">
+                {/* Cybernetic Standing Avatar Frame */}
+                <div className="relative w-full max-w-[300px] mx-auto rounded-2xl bg-background-midnight border-2 border-accent-cyan/40 shadow-holo-cyan flex flex-col items-center p-5 text-center overflow-hidden">
                   <CornerBrackets variant="cyan" size="md" />
 
-                  {/* Holographic Avatar Graphic with User Portrait */}
-                  <div className="relative w-28 h-28 rounded-full border-2 border-accent-cyan/60 p-0.5 bg-background-navy/80 shadow-[0_0_20px_rgba(66,217,245,0.35)] mb-4 overflow-hidden group">
+                  {/* Standing Portrait Container with Pure White Background & Zoomed Half-Body Fit */}
+                  <div className="relative w-full max-w-[210px] aspect-[4/5] rounded-xl bg-white border-2 border-accent-cyan/50 shadow-[0_0_20px_rgba(66,217,245,0.35)] mb-4 overflow-hidden group">
                     <Image
-                      src="/profile.jpg"
-                      alt="Akshath CH"
-                      width={112}
-                      height={112}
-                      className="w-full h-full object-cover object-[center_18%] rounded-full transition-transform duration-500 group-hover:scale-105"
+                      src="/profile_standing_white.jpg"
+                      alt="Akshath CH - Creative Frontend Developer"
+                      fill
+                      className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                       priority
                     />
-                    {/* Subtle holographic cyan scan overlay */}
-                    <div className="absolute inset-0 rounded-full bg-gradient-to-t from-accent-cyan/20 via-transparent to-transparent pointer-events-none" />
-                    {/* Pulsing beacon in avatar corner */}
-                    <span className="absolute top-1 right-2 w-3 h-3 rounded-full bg-accent-cyan animate-ping pointer-events-none" />
+                    {/* Subtle top specular glass highlight */}
+                    <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-accent-cyan/50 to-transparent pointer-events-none" />
+                    {/* Pulsing telemetry beacon */}
+                    <span className="absolute top-2 right-2 w-2.5 h-2.5 rounded-full bg-accent-cyan shadow-[0_0_8px_#42D9F5] pointer-events-none" />
                   </div>
 
                   <h3 className="font-display font-bold text-white text-xl">

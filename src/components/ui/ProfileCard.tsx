@@ -23,7 +23,7 @@ export function ProfileCard({
   name,
   role,
   location,
-  avatarUrl = "/profile.jpg",
+  avatarUrl = "/profile_standing_white.jpg",
   statusText = "SYSTEMS_ACTIVE // OPEN FOR ROLES",
   focusArea,
   metrics,
@@ -35,20 +35,18 @@ export function ProfileCard({
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-accent-cyan/15 pb-6">
         <div className="flex items-center gap-4">
           {/* Holographic Avatar Wireframe Frame */}
-          <div className="relative w-16 h-16 rounded-xl bg-background-midnight border-2 border-accent-cyan/40 shadow-holo-cyan flex items-center justify-center text-accent-cyan overflow-hidden">
+          <div className="relative w-16 h-20 rounded-xl bg-white border-2 border-accent-cyan/50 shadow-holo-cyan flex items-center justify-center overflow-hidden">
             {avatarUrl ? (
               <Image
                 src={avatarUrl}
                 alt={name}
-                width={64}
-                height={64}
-                className="w-full h-full object-cover object-[center_18%]"
+                fill
+                className="object-cover object-top"
               />
             ) : (
-              <User className="w-8 h-8" />
+              <User className="w-8 h-8 text-background-navy" />
             )}
-            <div className="absolute inset-0 bg-gradient-to-t from-accent-cyan/25 to-transparent pointer-events-none" />
-            <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-accent-cyan animate-pulse" />
+            <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-accent-cyan animate-pulse shadow-[0_0_6px_#42D9F5]" />
           </div>
 
           <div className="space-y-1">
