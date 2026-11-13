@@ -7,10 +7,11 @@ import { Badge } from "@/components/ui/Badge";
 import { HoloButton } from "@/components/ui/HoloButton";
 
 const NAV_ITEMS = [
-  { label: "Overview", href: "#overview" },
+  { label: "Home", href: "#overview" },
   { label: "About", href: "#about" },
-  { label: "Projects", href: "#projects" },
   { label: "Skills", href: "#skills" },
+  { label: "Projects", href: "#projects" },
+  { label: "Certifications", href: "#vault" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -67,6 +68,12 @@ export function Header() {
             className="px-3 py-1 rounded-full text-xs font-mono text-typography-secondary hover:text-white hover:bg-white/5 transition-all"
           >
             Projects
+          </a>
+          <a
+            href="#vault"
+            className="px-3 py-1 rounded-full text-xs font-mono text-typography-secondary hover:text-white hover:bg-white/5 transition-all"
+          >
+            Certifications
           </a>
           <a
             href="#contact"

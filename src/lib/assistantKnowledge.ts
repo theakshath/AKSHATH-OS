@@ -325,7 +325,30 @@ export function queryKnowledgeBase(rawQuery: string): KnowledgeResponse {
     };
   }
 
-  // 8. How can I contact him?
+  // 8. Certifications & Achievements Vault
+  if (
+    query.includes("certificat") ||
+    query.includes("achievement") ||
+    query.includes("badge") ||
+    query.includes("vault") ||
+    query.includes("credential") ||
+    query.includes("honor")
+  ) {
+    return {
+      answer: `Akshath's portfolio features a dedicated **Certifications & Achievements Vault** with cryptographic credential inspection:\n\n• **Section A (Certifications):** Modern Frontend Architecture & React Engineering, Interactive 3D Web & Three.js Specialization, Autonomous Multi-Agent AI Systems (LangGraph), and Full Stack Cloud & API Architecture.\n• **Section B (Achievements & Badges):** Algorithmic Problem Solving Mastery, Hackathon Innovation Finalist, Open Source Contributor Milestone, Full-Stack Security, and High-Performance 3D Web Pioneer.\n\nYou can inspect each credential, zoom into certificates, and verify credential IDs directly in the Vault!`,
+      source: "knowledge-base",
+      suggestedFollowUps: [
+        "What projects has he developed?",
+        "What technologies does he use?",
+        "How can I contact him?",
+      ],
+      links: [
+        { label: "Inspect Certifications Vault", url: "#vault" },
+      ],
+    };
+  }
+
+  // 9. How can I contact him?
   if (
     query.includes("contact") ||
     query.includes("hire") ||
@@ -381,3 +404,4 @@ export function queryKnowledgeBase(rawQuery: string): KnowledgeResponse {
     ],
   };
 }
+
