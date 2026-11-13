@@ -3,194 +3,192 @@ export interface ProjectFeature {
   description: string;
 }
 
-export interface ChallengeSolution {
-  challenge: string;
-  solution: string;
-}
-
-export interface WorkflowStep {
-  step: string;
-  title: string;
-  detail: string;
-}
-
 export interface ProjectItem {
   id: string;
+  number: string;
   title: string;
   tagline: string;
   category: string;
   badge: string;
-  status: "ONLINE" | "ACTIVE_DEPLOYMENT" | "PRODUCTION";
+  status: "ONLINE" | "DEPLOYED" | "ACTIVE_SYSTEM";
+  featured?: boolean;
+  accent: "cyan" | "red";
   overview: string;
   problem: string;
   solution: string;
-  workflow: WorkflowStep[];
+  features: string[];
   techStack: string[];
-  keyFeatures: ProjectFeature[];
-  challengesAndSolutions: ChallengeSolution[];
   demoUrl: string;
-  githubUrl: string;
-  accent: "cyan" | "red";
+  githubUrl?: string;
   telemetry: {
-    latency: string;
-    reliability: string;
-    architecture: string;
+    engine: string;
+    metrics: string;
+    specialFeature: string;
   };
 }
 
-export const PROJECTS_DATA: ProjectItem[] = [
+export const REAL_PROJECTS_DATA: ProjectItem[] = [
   {
-    id: "navisaathi-ai",
-    title: "NaviSaathi AI",
-    tagline: "Smart mobility & real-time audio-spatial guidance for visually impaired individuals.",
-    category: "Assistive AI & Computer Vision",
-    badge: "AI Assistive System",
+    id: "solarverse",
+    number: "01",
+    title: "SolarVerse",
+    tagline: "Interactive 3D Solar System with AI Voice Guidance & Cinematic Camera Transitions",
+    category: "Interactive 3D Web & AI",
+    badge: "Featured 3D Experience",
     status: "ONLINE",
+    featured: true,
+    accent: "cyan",
     overview:
-      "NaviSaathi AI is an intelligent assistive mobility platform designed to empower visually impaired individuals to navigate physical environments independently and safely. By leveraging real-time computer vision, obstacle detection, and spatial audio cues, the system translates visual environments into immediate, actionable sound telemetry.",
+      "SolarVerse is an immersive 3D solar system experience where users explore celestial bodies through a photorealistic interactive 3D environment equipped with AI-powered voice narration and cinematic camera choreography.",
     problem:
-      "Visually impaired individuals face daily barriers navigating dynamic outdoor and indoor environments. Traditional white canes detect obstacles only at ground level within immediate arm's reach, failing to identify overhead hazards, moving vehicles, drop-offs, or real-time text and signage.",
+      "Traditional astronomy education relies on static 2D textbook diagrams and flat web pages that fail to convey orbital scales, relative planetary velocities, celestial depth, and engaging spatial context.",
     solution:
-      "A lightweight, low-latency assistive system that utilizes device cameras and on-device machine learning models to detect real-time objects, compute relative distances, and guide the user through directional spatial audio feedback and haptic alerts.",
-    workflow: [
-      {
-        step: "01",
-        title: "Optical Capture & Sensor Ingestion",
-        detail: "Real-time camera frames and orientation data captured at high frame rates.",
-      },
-      {
-        step: "02",
-        title: "Edge Object Detection & Depth Mapping",
-        detail: "Computer vision models classify obstacles, pedestrians, stairs, and crosswalks with depth estimation.",
-      },
-      {
-        step: "03",
-        title: "Spatial Audio Telemetry Engine",
-        detail: "Directional 3D binaural audio cues and voice assistance delivered with sub-100ms latency.",
-      },
+      "Constructed a high-fidelity 3D WebGL environment enabling freeform spatial exploration, planet fly-bys, real-time lighting shaders, and an integrated AI voice companion that narrates planetary science as users navigate through space.",
+    features: [
+      "Interactive 3D planets with photorealistic textures & orbital paths",
+      "AI-powered voice guide providing contextual astronomical narration",
+      "Cinematic camera transitions smoothly jumping between planetary orbits",
+      "Realistic cosmic space environment with dynamic lighting & starfield",
+      "Full responsive design optimized for mobile and desktop screens",
+    ],
+    techStack: [
+      "Three.js",
+      "React",
+      "WebGL",
+      "AI Voice Integration",
+      "GSAP",
+      "Tailwind CSS",
+    ],
+    demoUrl: "https://lnkd.in/dBX7esRC",
+    githubUrl: "https://lnkd.in/dPqibTfd",
+    telemetry: {
+      engine: "Three.js / WebGL",
+      metrics: "60 FPS Render",
+      specialFeature: "AI Voice Narration",
+    },
+  },
+  {
+    id: "akshath-enterprise-engine",
+    number: "02",
+    title: "Akshath Enterprise Engine",
+    tagline: "Modern Enterprise Analytics Dashboard with Dynamic Real-Time Data Visualization",
+    category: "Enterprise Analytics & UI/UX",
+    badge: "Enterprise Platform",
+    status: "DEPLOYED",
+    featured: false,
+    accent: "cyan",
+    overview:
+      "Akshath Enterprise Engine is a modern enterprise analytics platform featuring interactive analytics, real-time performance metrics, and dynamic data visualization engineered for high-throughput enterprise operations.",
+    problem:
+      "Enterprise software frequently suffers from clunky legacy tables, sluggish chart rendering, high cognitive load, and poor responsiveness across varying corporate device viewports.",
+    solution:
+      "Delivered a modern dark-theme enterprise dashboard with sophisticated glassmorphism, responsive data visualization widgets, dynamic metric streaming, and optimized DOM rendering for high-volume telemetry.",
+    features: [
+      "Interactive analytics dashboard with modular widget customization",
+      "Real-time performance metrics and live server telemetry feeds",
+      "Dynamic data visualization with interactive charts & graphs",
+      "Modern enterprise UI/UX featuring high-contrast readability",
+      "Dark theme with refined glassmorphism and subtle border glows",
+      "Fully responsive layout across mobile, tablet, and ultra-wide displays",
+      "Performance optimization for sub-second telemetry updates",
     ],
     techStack: [
       "Next.js",
       "React",
       "TypeScript",
-      "Computer Vision",
-      "Web Audio API",
+      "Data Visualization",
       "Tailwind CSS",
-      "Framer Motion",
+      "Glassmorphism UI",
     ],
-    keyFeatures: [
-      {
-        title: "Real-Time Obstacle Detection",
-        description: "Identifies static and moving hazards in the user's path with bounding box distance estimation.",
-      },
-      {
-        title: "Spatial Binaural Audio Feedback",
-        description: "Uses directional sound cues so users intuitively perceive whether an obstacle is left, right, or straight ahead.",
-      },
-      {
-        title: "Text & Signage Reader (OCR)",
-        description: "Translates street signs, door numbers, and warning notices into immediate voice readouts.",
-      },
-      {
-        title: "Emergency Beacon & Fall Alert",
-        description: "Detects abrupt drops or orientation loss and offers one-tap GPS coordinate dispatch to trusted emergency contacts.",
-      },
-    ],
-    challengesAndSolutions: [
-      {
-        challenge: "Maintaining low latency on mobile hardware without network reliance.",
-        solution: "Engineered quantized edge vision models that run directly client-side via optimized WebGL/WebGPU acceleration.",
-      },
-      {
-        challenge: "Preventing cognitive overload from excessive audio notifications.",
-        solution: "Implemented priority-tier filtering where only imminent collision vectors generate immediate audio alerts.",
-      },
-    ],
-    demoUrl: "https://demo.navisaathi.ai",
-    githubUrl: "https://github.com/akshath/navisaathi-ai",
-    accent: "cyan",
+    demoUrl: "https://lnkd.in/gk6nUJHb",
+    githubUrl: "https://lnkd.in/gjKjEJEi",
     telemetry: {
-      latency: "< 85ms",
-      reliability: "99.8%",
-      architecture: "Edge Vision + WebAudio",
+      engine: "Next.js / TypeScript",
+      metrics: "Live Data Stream",
+      specialFeature: "Enterprise Dark HUD",
+    },
+  },
+  {
+    id: "resumeai",
+    number: "03",
+    title: "ResumeAI",
+    tagline: "AI-Powered Career Platform, Resume Optimizer & ATS Job Matcher",
+    category: "AI EdTech & Career Systems",
+    badge: "AI Career Engine",
+    status: "ONLINE",
+    featured: false,
+    accent: "cyan",
+    overview:
+      "ResumeAI is an AI-powered career platform that empowers students and job seekers to build professional resumes, optimize content for Applicant Tracking Systems (ATS), match targeted job descriptions, and prepare for interviews through AI mock simulations.",
+    problem:
+      "Over 75% of resumes are discarded by automated ATS screeners before a human recruiter reviews them, while job seekers lack personalized coaching to tailor their skills and prepare for technical interviews.",
+    solution:
+      "An end-to-end career intelligence application offering 50+ industry-crafted templates, real-time AI keyword optimization against live job descriptions, algorithmic ATS match scoring, and simulated voice/text AI interview sessions.",
+    features: [
+      "AI resume builder generating tailored bullet points and summaries",
+      "50+ professional, recruiter-approved resume templates",
+      "AI resume optimizer highlighting impact verbs and measurable metrics",
+      "ATS parser and targeted job description semantic matching",
+      "Interactive AI mock interviews with instant feedback scoring",
+      "Comprehensive career readiness dashboard tracking applications",
+    ],
+    techStack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Firebase",
+      "AI Integration",
+    ],
+    demoUrl: "https://lnkd.in/gKeHfHhi",
+    githubUrl: "https://lnkd.in/gzZtJsgx",
+    telemetry: {
+      engine: "Next.js / Firebase",
+      metrics: "50+ Templates",
+      specialFeature: "AI Mock Interviews",
     },
   },
   {
     id: "disruption-healer",
+    number: "04",
     title: "Disruption Healer",
-    tagline: "Autonomous resilience system monitoring, incident remediation, and workflow healing.",
-    category: "System Resilience & Automation",
-    badge: "Autonomous Ops",
-    status: "ACTIVE_DEPLOYMENT",
+    tagline: "Autonomous Multi-Agent AI Supply Chain Recovery System",
+    category: "Autonomous Multi-Agent Systems",
+    badge: "Multi-Agent AI",
+    status: "ACTIVE_SYSTEM",
+    featured: true,
+    accent: "red",
     overview:
-      "Disruption Healer is an automated operational resilience and workflow remediation engine. Designed for mission-critical web architectures, it continuously monitors service telemetry, intercepts application anomalies, and executes proactive healing protocols before downtime impacts end users.",
+      "Disruption Healer is an AI-powered supply chain resilience platform that detects disruptions across global logistics networks, analyzes operational impact, and recommends intelligent recovery strategies using collaborative multi-agent intelligence.",
     problem:
-      "Modern distributed web applications suffer from sudden API timeouts, database degradation, and cascading microservice failures. Manual engineering intervention takes minutes to hours, causing downtime, user frustration, and data inconsistencies.",
+      "Supply chain disruptions—such as port congestion, supplier bottlenecks, and unexpected material shortages—cascade rapidly across procurement and distribution, costing enterprises millions while manual diagnosis takes days.",
     solution:
-      "An automated healing agent that observes system health signals, applies circuit breakers, triggers self-healing fallbacks, rolls back failed canary states, and logs forensic root-cause analysis in real time.",
-    workflow: [
-      {
-        step: "01",
-        title: "Continuous Telemetry Observability",
-        detail: "Stream ingestion of HTTP latency, error rates, and resource utilization signals.",
-      },
-      {
-        step: "02",
-        title: "Anomaly Diagnosis & Impact Prediction",
-        detail: "Heuristic pattern analysis identifies root degradation and isolates faulty endpoints.",
-      },
-      {
-        step: "03",
-        title: "Self-Healing Protocol Execution",
-        detail: "Autonomous circuit breaker tripping, replica scaling, cache rerouting, and automated incident recovery.",
-      },
+      "Deployed a multi-agent LangGraph system orchestrating specialized AI agents (Supply Chain, Procurement, Logistics, and Inventory) that simulate what-if recovery scenarios and propose optimal remediation with human-in-the-loop approvals.",
+    features: [
+      "AI-powered disruption detection continuously scanning global signals",
+      "Multi-agent collaborative intelligence powered by LangGraph",
+      "What-if recovery strategy simulation comparing cost vs. delivery time",
+      "Human-in-the-loop decision-making and automated mitigation sign-off",
+      "Secure role-based workspaces for cross-functional enterprise teams",
+      "Dedicated Supply Chain Manager command dashboard",
+      "Procurement Manager dashboard for vendor rerouting",
+      "Logistics Manager dashboard with active transit re-routing",
+      "Inventory Manager dashboard for buffer stock rebalancing",
     ],
     techStack: [
       "Next.js",
       "React",
-      "TypeScript",
-      "Node.js",
-      "REST APIs",
-      "Tailwind CSS",
-      "Lucide",
-      "WebSockets",
+      "Python",
+      "FastAPI",
+      "LangGraph",
+      "Firebase",
+      "Vercel",
     ],
-    keyFeatures: [
-      {
-        title: "Autonomous Circuit Tripping",
-        description: "Instantly routes traffic to fallback stubs when upstream services exceed error thresholds.",
-      },
-      {
-        title: "Real-Time Telemetry HUD",
-        description: "Glassmorphic dashboard displaying live service health, latency percentiles, and recovery logs.",
-      },
-      {
-        title: "Self-Healing Rebalancing",
-        description: "Automatically restarts degraded workers, flushes stale caches, and restores healthy state without human intervention.",
-      },
-      {
-        title: "Root-Cause Forensics",
-        description: "Generates structured post-mortem reports and incident timeline telemetry directly into repository logs.",
-      },
-    ],
-    challengesAndSolutions: [
-      {
-        challenge: "Preventing false-positive healing triggers during temporary traffic spikes.",
-        solution: "Configured adaptive sliding-window thresholds that differentiate between sudden load and true system failures.",
-      },
-      {
-        challenge: "Ensuring zero-data-loss during service state recovery.",
-        solution: "Implemented idempotent transactional replay buffers that catch in-flight payloads while healing occurs.",
-      },
-    ],
-    demoUrl: "https://demo.disruptionhealer.dev",
-    githubUrl: "https://github.com/akshath/disruption-healer",
-    accent: "red",
+    demoUrl: "https://lnkd.in/gUEZMfQZ",
     telemetry: {
-      latency: "12ms Sync",
-      reliability: "99.99%",
-      architecture: "Event-Driven Stream",
+      engine: "LangGraph / Python",
+      metrics: "4 Specialized Agents",
+      specialFeature: "Autonomous Recovery",
     },
   },
 ];
-
