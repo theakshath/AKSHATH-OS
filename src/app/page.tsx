@@ -3,6 +3,7 @@ import { HeroSection } from "@/sections/HeroSection";
 import { AboutSection } from "@/sections/AboutSection";
 import { ProjectsSection } from "@/sections/ProjectsSection";
 import { SkillsSection } from "@/sections/SkillsSection";
+import { AIAssistant } from "@/components/assistant/AIAssistant";
 
 export default function Home() {
   return (
@@ -20,6 +21,9 @@ export default function Home() {
         {/* Navigation targets ready for upcoming phases */}
         <div id="contact" className="scroll-mt-20" />
       </main>
+
+      {/* Floating Holographic AI Portfolio Assistant */}
+      <AIAssistant />
 
       <footer className="border-t border-accent-cyan/15 bg-background-midnight/90 py-6 text-center text-xs font-mono text-typography-muted">
         <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">

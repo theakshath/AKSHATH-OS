@@ -1,0 +1,383 @@
+/**
+ * AKSHATH.OS Portfolio Knowledge Engine
+ * 
+ * Strict ground-truth knowledge repository for Akshath CH's portfolio.
+ * NEVER invents unverified education, degrees, percentages, or experience.
+ */
+
+export interface KnowledgeResponse {
+  answer: string;
+  source: "ai" | "knowledge-base";
+  suggestedFollowUps?: string[];
+  links?: { label: string; url: string; icon?: "demo" | "github" | "resume" | "contact" }[];
+}
+
+export const PORTFOLIO_FACTS = {
+  identity: {
+    name: "Akshath CH",
+    title: "Creative Frontend Developer",
+    location: "Davangere, Karnataka, India",
+    philosophy: "I build digital experiences. Clean code. Modern design. Real results. I transform ideas into beautiful, interactive and meaningful digital experiences.",
+    status: "Available for high-impact frontend, 3D web, and creative engineering opportunities.",
+  },
+  projects: [
+    {
+      id: "solarverse",
+      name: "SolarVerse",
+      category: "Interactive 3D Web & AI",
+      tagline: "Interactive 3D Solar System with AI Voice Guidance & Cinematic Camera Transitions",
+      overview: "An immersive 3D solar system experience where users explore celestial bodies through a photorealistic interactive 3D environment equipped with AI-powered voice narration and cinematic camera choreography.",
+      problem: "Traditional astronomy education relies on static 2D textbook diagrams and flat web pages that fail to convey orbital scales, relative planetary velocities, celestial depth, and engaging spatial context.",
+      solution: "Constructed a high-fidelity 3D WebGL environment enabling freeform spatial exploration, planet fly-bys, real-time lighting shaders, and an integrated AI voice companion that narrates planetary science as users navigate through space.",
+      features: [
+        "Interactive 3D planets with photorealistic textures & orbital paths",
+        "AI-powered voice guide providing contextual astronomical narration",
+        "Cinematic camera transitions smoothly jumping between planetary orbits",
+        "Realistic cosmic space environment with dynamic lighting & starfield",
+        "Full responsive design optimized for mobile and desktop screens",
+      ],
+      techStack: ["Three.js", "React", "WebGL", "AI Voice Integration", "GSAP", "Tailwind CSS"],
+      demoUrl: "https://lnkd.in/dBX7esRC",
+      githubUrl: "https://lnkd.in/dPqibTfd",
+    },
+    {
+      id: "akshath-enterprise-engine",
+      name: "Akshath Enterprise Engine",
+      category: "Enterprise Analytics & UI/UX",
+      tagline: "Modern Enterprise Analytics Dashboard with Dynamic Real-Time Data Visualization",
+      overview: "A modern enterprise analytics platform featuring interactive analytics, real-time performance metrics, and dynamic data visualization engineered for high-throughput enterprise operations.",
+      problem: "Enterprise software frequently suffers from clunky legacy tables, sluggish chart rendering, high cognitive load, and poor responsiveness across varying corporate device viewports.",
+      solution: "Delivered a modern dark-theme enterprise dashboard with sophisticated glassmorphism, responsive data visualization widgets, dynamic metric streaming, and optimized DOM rendering for high-volume telemetry.",
+      features: [
+        "Interactive analytics dashboard with modular widget customization",
+        "Real-time performance metrics and live server telemetry feeds",
+        "Dynamic data visualization with interactive charts & graphs",
+        "Modern enterprise UI/UX featuring high-contrast readability",
+        "Dark theme with refined glassmorphism and subtle border glows",
+        "Fully responsive layout across mobile, tablet, and ultra-wide displays",
+        "Performance optimization for sub-second telemetry updates",
+      ],
+      techStack: ["Next.js", "React", "TypeScript", "Data Visualization", "Tailwind CSS", "Glassmorphism UI"],
+      demoUrl: "https://lnkd.in/gk6nUJHb",
+      githubUrl: "https://lnkd.in/gjKjEJEi",
+    },
+    {
+      id: "resumeai",
+      name: "ResumeAI",
+      category: "AI EdTech & Career Systems",
+      tagline: "AI-Powered Career Platform, Resume Optimizer & ATS Job Matcher",
+      overview: "An AI-powered career platform that empowers students and job seekers to build professional resumes, optimize content for Applicant Tracking Systems (ATS), match targeted job descriptions, and prepare for interviews through AI mock simulations.",
+      problem: "Over 75% of resumes are discarded by automated ATS screeners before a human recruiter reviews them, while job seekers lack personalized coaching to tailor their skills and prepare for technical interviews.",
+      solution: "An end-to-end career intelligence application offering 50+ industry-crafted templates, real-time AI keyword optimization against live job descriptions, algorithmic ATS match scoring, and simulated voice/text AI interview sessions.",
+      features: [
+        "AI resume builder generating tailored bullet points and summaries",
+        "50+ professional, recruiter-approved resume templates",
+        "AI resume optimizer highlighting impact verbs and measurable metrics",
+        "ATS parser and targeted job description semantic matching",
+        "Interactive AI mock interviews with instant feedback scoring",
+        "Comprehensive career readiness dashboard tracking applications",
+      ],
+      techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Firebase", "AI Integration"],
+      demoUrl: "https://lnkd.in/gKeHfHhi",
+      githubUrl: "https://lnkd.in/gzZtJsgx",
+    },
+    {
+      id: "disruption-healer",
+      name: "Disruption Healer",
+      category: "Autonomous Multi-Agent Systems",
+      tagline: "Autonomous Multi-Agent AI Supply Chain Recovery System",
+      overview: "An AI-powered supply chain resilience platform that detects disruptions across global logistics networks, analyzes operational impact, and recommends intelligent recovery strategies using collaborative multi-agent intelligence.",
+      problem: "Supply chain disruptions—such as port congestion, supplier bottlenecks, and unexpected material shortages—cascade rapidly across procurement and distribution, costing enterprises millions while manual diagnosis takes days.",
+      solution: "Deployed a multi-agent LangGraph system orchestrating specialized AI agents (Supply Chain, Procurement, Logistics, and Inventory) that simulate what-if recovery scenarios and propose optimal remediation with human-in-the-loop approvals.",
+      features: [
+        "AI-powered disruption detection continuously scanning global signals",
+        "Multi-agent collaborative intelligence powered by LangGraph",
+        "What-if recovery strategy simulation comparing cost vs. delivery time",
+        "Human-in-the-loop decision-making and automated mitigation sign-off",
+        "Secure role-based workspaces for cross-functional enterprise teams",
+        "Dedicated Supply Chain, Procurement, Logistics, and Inventory Manager dashboards",
+      ],
+      techStack: ["Next.js", "React", "Python", "FastAPI", "LangGraph", "Firebase", "Vercel"],
+      demoUrl: "https://lnkd.in/gUEZMfQZ",
+      githubUrl: undefined,
+    },
+  ],
+  skills: {
+    frontend: ["HTML5", "CSS3", "JavaScript (ES6+)", "React", "Next.js", "TypeScript"],
+    uiUx: ["Tailwind CSS", "Responsive Design", "UI Design"],
+    animation3d: ["Three.js", "React Three Fiber", "GSAP", "Framer Motion"],
+    backend: ["Node.js", "Python", "FastAPI", "REST APIs"],
+    database: ["Firebase", "Supabase"],
+    ai: ["AI Integration", "LangGraph", "Agentic AI"],
+    tools: ["Git", "GitHub", "VS Code"],
+  },
+  contact: {
+    location: "Davangere, Karnataka, India",
+    portfolioSection: "#contact",
+    resumeLink: "/resume.pdf",
+    status: "Open to creative frontend roles, full-stack collaboration, and freelance opportunities.",
+  },
+};
+
+/**
+ * System prompt for LLM completions
+ */
+export const SYSTEM_PROMPT = `You are AKSHATH.OS, the official AI Portfolio Assistant for Akshath CH.
+Your purpose is to answer visitor questions accurately, professionally, and enthusiastically about Akshath's background, projects, technical skills, and contact methods.
+
+CRITICAL RULES:
+1. ONLY use the verified facts below. DO NOT invent education, degrees, college names, graduation years, GPA, awards, past employers, or certifications that are not explicitly stated.
+2. If asked about something not in the knowledge base, state politely that the specific detail is not recorded in the portfolio telemetry, but offer the relevant verified facts or contact method.
+3. Tone: Futuristic, professional, concise, friendly, and tech-forward (Cyberpunk / Terminal HUD aesthetic).
+4. Emphasize Akshath's focus on Creative Frontend Development, Three.js 3D Web, Next.js, and Agentic AI applications.
+
+VERIFIED FACTS:
+- Developer: Akshath CH
+- Title: Creative Frontend Developer
+- Location: Davangere, Karnataka, India
+- Philosophy: "I build digital experiences. Clean code. Modern design. Real results. I transform ideas into beautiful, interactive and meaningful digital experiences."
+- Projects:
+  1. SolarVerse: Interactive 3D Solar System with AI Voice Guidance & Cinematic Camera Transitions. Stack: Three.js, React, WebGL, AI Voice, GSAP, Tailwind CSS. Demo: https://lnkd.in/dBX7esRC, GitHub: https://lnkd.in/dPqibTfd
+  2. Akshath Enterprise Engine: Enterprise Analytics Dashboard with real-time performance metrics & dynamic charts. Stack: Next.js, React, TypeScript, Data Viz, Tailwind CSS. Demo: https://lnkd.in/gk6nUJHb, GitHub: https://lnkd.in/gjKjEJEi
+  3. ResumeAI: AI-Powered Career Platform, Resume Optimizer & ATS Job Matcher with 50+ templates & AI mock interviews. Stack: Next.js, React, TypeScript, Tailwind CSS, Firebase, AI Integration. Demo: https://lnkd.in/gKeHfHhi, GitHub: https://lnkd.in/gzZtJsgx
+  4. Disruption Healer: Autonomous Multi-Agent AI Supply Chain Recovery System using LangGraph. Stack: Next.js, React, Python, FastAPI, LangGraph, Firebase, Vercel. Demo: https://lnkd.in/gUEZMfQZ
+- Skills:
+  - Frontend: HTML5, CSS3, JavaScript, React, Next.js, TypeScript
+  - UI/UX: Tailwind CSS, Responsive Design, UI Design
+  - Animation & 3D: Three.js, React Three Fiber, GSAP, Framer Motion
+  - Backend: Node.js, Python, FastAPI, APIs
+  - Database: Firebase, Supabase
+  - AI: AI Integration, LangGraph, Agentic AI
+  - Tools: Git, GitHub, VS Code
+- Contact: Davangere, Karnataka, India. Visitors can reach out via the Contact section on the page or review his resume.
+`;
+
+/**
+ * Predefined FAQ Knowledge Matcher
+ * Provides instantaneous, robust, grounded answers when an external AI key is absent or unreachable.
+ */
+export function queryKnowledgeBase(rawQuery: string): KnowledgeResponse {
+  const query = rawQuery.toLowerCase().trim();
+
+  // 1. Tell me about Akshath
+  if (
+    query.includes("about akshath") ||
+    query.includes("who is akshath") ||
+    query.includes("tell me about him") ||
+    query.includes("who are you") ||
+    query.includes("tell me about akshath") ||
+    query === "tell me about akshath." ||
+    (query.includes("about") && query.includes("akshath"))
+  ) {
+    return {
+      answer: `**Akshath CH** is a **Creative Frontend Developer** based in **Davangere, Karnataka, India**.\n\nHe specializes in building immersive, high-performance web experiences by merging modern frontend frameworks like **Next.js** and **React** with interactive **Three.js 3D WebGL** graphics, fluid **GSAP** animations, and autonomous **AI agent** integrations.\n\nHis guiding philosophy: *"I build digital experiences. Clean code. Modern design. Real results. I transform ideas into beautiful, interactive and meaningful digital experiences."*`,
+      source: "knowledge-base",
+      suggestedFollowUps: [
+        "What projects has he developed?",
+        "What technologies does he use?",
+        "How can I contact him?",
+      ],
+      links: [
+        { label: "View About Section", url: "#about" },
+        { label: "Download Resume", url: "/resume.pdf", icon: "resume" },
+      ],
+    };
+  }
+
+  // 2. SolarVerse
+  if (
+    query.includes("solarverse") ||
+    query.includes("solar verse") ||
+    query.includes("3d solar system") ||
+    query.includes("planets")
+  ) {
+    const p = PORTFOLIO_FACTS.projects[0];
+    return {
+      answer: `**SolarVerse** is an interactive 3D solar system experience with **AI-powered voice guidance** and cinematic camera choreography.\n\n- **Problem:** Traditional astronomy education relies on flat, static 2D diagrams that fail to convey cosmic scale, orbital mechanics, and spatial depth.\n- **Solution:** A photorealistic Three.js/WebGL environment with real-time lighting shaders, smooth planetary fly-bys, and an AI voice companion that narrates celestial science dynamically.\n- **Tech Stack:** ${p.techStack.join(", ")}.\n- **Key Features:**\n  • Interactive 3D planets with photorealistic textures\n  • AI-powered voice guide\n  • Cinematic camera transitions between planetary orbits\n  • Space environment with dynamic lighting & starfield\n  • Responsive design across mobile and desktop`,
+      source: "knowledge-base",
+      suggestedFollowUps: [
+        "Explain Disruption Healer.",
+        "What is ResumeAI?",
+        "What technologies does he use?",
+      ],
+      links: [
+        { label: "Launch Live Demo", url: p.demoUrl, icon: "demo" },
+        { label: "GitHub Repository", url: p.githubUrl!, icon: "github" },
+      ],
+    };
+  }
+
+  // 3. Disruption Healer
+  if (
+    query.includes("disruption healer") ||
+    query.includes("disruption") ||
+    query.includes("supply chain") ||
+    query.includes("multi-agent") ||
+    query.includes("langgraph")
+  ) {
+    const p = PORTFOLIO_FACTS.projects[3];
+    return {
+      answer: `**Disruption Healer** is an **Autonomous Multi-Agent AI Supply Chain Recovery System** designed to safeguard global logistics operations.\n\n- **Problem:** Supply chain disruptions (port congestion, vendor delays, inventory shortages) cascade quickly across procurement and shipping, costing millions while manual triage takes days.\n- **Solution:** Orchestrates collaborative AI agents using **LangGraph** (Supply Chain, Procurement, Logistics, and Inventory agents) to simulate what-if recovery scenarios and propose optimal remediation with human-in-the-loop approvals.\n- **Tech Stack:** ${p.techStack.join(", ")}.\n- **Key Features:**\n  • Continuous AI disruption detection\n  • Multi-agent collaborative intelligence via LangGraph\n  • What-if simulation comparing cost vs. delivery time\n  • Human-in-the-loop decision approvals\n  • Role-based manager command dashboards`,
+      source: "knowledge-base",
+      suggestedFollowUps: [
+        "Tell me about SolarVerse.",
+        "What is ResumeAI?",
+        "What technologies does he use?",
+      ],
+      links: [
+        { label: "Launch Live Demo", url: p.demoUrl, icon: "demo" },
+      ],
+    };
+  }
+
+  // 4. ResumeAI
+  if (
+    query.includes("resumeai") ||
+    query.includes("resume ai") ||
+    query.includes("resume builder") ||
+    query.includes("ats") ||
+    query.includes("mock interview")
+  ) {
+    const p = PORTFOLIO_FACTS.projects[2];
+    return {
+      answer: `**ResumeAI** is an **AI-Powered Career Platform, Resume Optimizer, and ATS Job Matcher** built to empower job seekers.\n\n- **Problem:** Over 75% of resumes are discarded by automated ATS screeners before a human recruiter ever sees them, and applicants lack tailored coaching.\n- **Solution:** Offers 50+ industry-tested templates, real-time AI keyword optimization against live job descriptions, algorithmic ATS match scoring, and simulated AI mock interviews.\n- **Tech Stack:** ${p.techStack.join(", ")}.\n- **Key Features:**\n  • AI resume builder with tailored impact bullet points\n  • 50+ professional resume templates\n  • AI resume optimizer with actionable feedback\n  • ATS and job description match engine\n  • Interactive AI mock interview simulations\n  • Career readiness dashboard`,
+      source: "knowledge-base",
+      suggestedFollowUps: [
+        "Tell me about SolarVerse.",
+        "Explain Disruption Healer.",
+        "Tell me about Akshath.",
+      ],
+      links: [
+        { label: "Launch Live Demo", url: p.demoUrl, icon: "demo" },
+        { label: "GitHub Repository", url: p.githubUrl!, icon: "github" },
+      ],
+    };
+  }
+
+  // 5. Akshath Enterprise Engine
+  if (
+    query.includes("enterprise engine") ||
+    query.includes("analytics dashboard") ||
+    query.includes("akshath enterprise") ||
+    query.includes("enterprise")
+  ) {
+    const p = PORTFOLIO_FACTS.projects[1];
+    return {
+      answer: `**Akshath Enterprise Engine** is a **Modern Enterprise Analytics Dashboard** engineered for high-throughput operational monitoring.\n\n- **Overview:** Features interactive analytics, real-time server telemetry streams, and dynamic data visualization widgets in a sleek dark glassmorphic interface.\n- **Tech Stack:** ${p.techStack.join(", ")}.\n- **Key Features:**\n  • Modular interactive dashboard widgets\n  • Real-time performance metrics and live server feeds\n  • Dynamic data visualization with high-contrast charts\n  • Dark HUD UI with refined glassmorphism\n  • Sub-second telemetry rendering and mobile responsiveness`,
+      source: "knowledge-base",
+      suggestedFollowUps: [
+        "Tell me about SolarVerse.",
+        "Explain Disruption Healer.",
+        "What technologies does he use?",
+      ],
+      links: [
+        { label: "Launch Live Demo", url: p.demoUrl, icon: "demo" },
+        { label: "GitHub Repository", url: p.githubUrl!, icon: "github" },
+      ],
+    };
+  }
+
+  // 6. What projects has he developed?
+  if (
+    query.includes("projects") ||
+    query.includes("what has he built") ||
+    query.includes("work") ||
+    query.includes("portfolio") ||
+    query.includes("showcase") ||
+    query.includes("developed")
+  ) {
+    return {
+      answer: `Akshath has engineered **4 flagship modern projects**:\n\n1. 🪐 **SolarVerse** — Interactive 3D Solar System with AI Voice Guidance & Cinematic Camera Transitions *(Three.js, WebGL, AI Voice)*.\n2. 📊 **Akshath Enterprise Engine** — Modern Enterprise Analytics Dashboard with real-time performance metrics *(Next.js, TypeScript, Data Viz)*.\n3. 📄 **ResumeAI** — AI-Powered Resume Builder, ATS Job Matcher & Mock Interview Platform *(Next.js, Firebase, AI)*.\n4. 🛡️ **Disruption Healer** — Autonomous Multi-Agent AI Supply Chain Recovery System *(LangGraph, Python, FastAPI, Next.js)*.\n\nAll projects include live demos and repositories in the Projects section!`,
+      source: "knowledge-base",
+      suggestedFollowUps: [
+        "Tell me about SolarVerse.",
+        "Explain Disruption Healer.",
+        "What is ResumeAI?",
+      ],
+      links: [
+        { label: "Browse Projects Deck", url: "#projects" },
+      ],
+    };
+  }
+
+  // 7. What technologies does he use? / Skills
+  if (
+    query.includes("technologies") ||
+    query.includes("tech stack") ||
+    query.includes("skills") ||
+    query.includes("tools") ||
+    query.includes("what does he use") ||
+    query.includes("languages") ||
+    query.includes("frameworks")
+  ) {
+    const s = PORTFOLIO_FACTS.skills;
+    return {
+      answer: `Akshath's technical stack spans **7 specialized clusters** across modern full-stack, 3D, and AI development:\n\n- 💻 **Frontend:** ${s.frontend.join(", ")}\n- 🎨 **UI/UX Design:** ${s.uiUx.join(", ")}\n- 🌌 **Animation & 3D Web:** ${s.animation3d.join(", ")}\n- ⚙️ **Backend Engineering:** ${s.backend.join(", ")}\n- 🗄️ **Databases:** ${s.database.join(", ")}\n- 🤖 **AI & Autonomous Agents:** ${s.ai.join(", ")}\n- 🛠️ **Dev Tools & Workflow:** ${s.tools.join(", ")}\n\nYou can explore all 25 technology nodes in the **3D Skills Universe** on this page!`,
+      source: "knowledge-base",
+      suggestedFollowUps: [
+        "What projects has he developed?",
+        "Tell me about SolarVerse.",
+        "How can I contact him?",
+      ],
+      links: [
+        { label: "Explore 3D Skills Universe", url: "#skills" },
+      ],
+    };
+  }
+
+  // 8. How can I contact him?
+  if (
+    query.includes("contact") ||
+    query.includes("hire") ||
+    query.includes("email") ||
+    query.includes("reach") ||
+    query.includes("location") ||
+    query.includes("where is he") ||
+    query.includes("message") ||
+    query.includes("connect")
+  ) {
+    return {
+      answer: `You can connect directly with **Akshath CH**:\n\n- 📍 **Location:** Davangere, Karnataka, India\n- 💼 **Status:** Open to creative frontend roles, full-stack collaboration, and freelance opportunities.\n- 📄 **Resume:** Available for direct download.\n- 🌐 **Project Links:** Visit his live deployments and GitHub repositories directly through the portfolio project cards.\n\nFeel free to navigate to the contact section or grab his resume below!`,
+      source: "knowledge-base",
+      suggestedFollowUps: [
+        "Tell me about Akshath.",
+        "What projects has he developed?",
+        "What technologies does he use?",
+      ],
+      links: [
+        { label: "Go to Contact", url: "#contact", icon: "contact" },
+        { label: "Download Resume", url: "/resume.pdf", icon: "resume" },
+      ],
+    };
+  }
+
+  // 9. Specific skill checks (Three.js, Next.js, Python, LangGraph, etc.)
+  if (query.includes("three.js") || query.includes("threejs") || query.includes("webgl") || query.includes("3d")) {
+    return {
+      answer: `Yes! **Three.js & WebGL** are core specialties of Akshath's portfolio. He creates 3D WebGL scenes, holographic shaders, particle constellations, and cinematic camera controls—demonstrated both in the **SolarVerse** project and this portfolio's interactive 3D canvas.`,
+      source: "knowledge-base",
+      suggestedFollowUps: ["Tell me about SolarVerse.", "What technologies does he use?"],
+      links: [{ label: "SolarVerse Demo", url: "https://lnkd.in/dBX7esRC", icon: "demo" }],
+    };
+  }
+
+  if (query.includes("python") || query.includes("fastapi")) {
+    return {
+      answer: `Yes! Akshath uses **Python** and **FastAPI** for high-performance backend microservices and asynchronous AI workloads. In **Disruption Healer**, Python and FastAPI power the multi-agent graph orchestration.`,
+      source: "knowledge-base",
+      suggestedFollowUps: ["Explain Disruption Healer.", "What technologies does he use?"],
+    };
+  }
+
+  // Default fallback answer (clean, helpful, grounded)
+  return {
+    answer: `I am **AKSHATH.OS**, the AI Assistant for Akshath CH. I can provide verified insights regarding:\n\n• **Akshath's background & philosophy** as a Creative Frontend Developer based in Davangere, Karnataka, India\n• **Flagship Projects:** SolarVerse, Akshath Enterprise Engine, ResumeAI, and Disruption Healer\n• **Technical Stack:** Next.js, React, Three.js, TypeScript, Python, LangGraph, and Tailwind CSS\n• **Contact & Collaboration Details**\n\nWhat would you like to explore?`,
+    source: "knowledge-base",
+    suggestedFollowUps: [
+      "Tell me about Akshath.",
+      "What projects has he developed?",
+      "What technologies does he use?",
+      "How can I contact him?",
+    ],
+  };
+}
