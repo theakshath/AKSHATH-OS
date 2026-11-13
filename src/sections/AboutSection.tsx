@@ -4,19 +4,15 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import {
-  User,
   Download,
   Code2,
   Palette,
   Cpu,
   Target,
   Sparkles,
-  ExternalLink,
   Terminal,
   ScanFace,
   CheckCircle2,
-  Layers,
-  Compass,
 } from "lucide-react";
 import {
   GlassPanel,

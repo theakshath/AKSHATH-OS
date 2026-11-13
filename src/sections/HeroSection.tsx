@@ -2,26 +2,8 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import {
-  Sparkles,
-  Download,
-  Terminal,
-  Activity,
-  Layers,
-  ChevronDown,
-  Box,
-  Compass,
-} from "lucide-react";
-import {
-  GlassPanel,
-  HoloButton,
-  Badge,
-  HoloHeading,
-  BodyText,
-  MonoLabel,
-  AmbientGlow,
-  CornerBrackets,
-} from "@/components/ui";
+import { Sparkles, Download, ChevronDown } from "lucide-react";
+import { HoloButton, Badge, AmbientGlow } from "@/components/ui";
 import { CanvasContainer } from "@/components/canvas/CanvasContainer";
 
 export function HeroSection() {

@@ -2,10 +2,10 @@
 
 import React from "react";
 import Image from "next/image";
-import { User, Activity, MapPin, Terminal, CheckCircle2, Shield } from "lucide-react";
+import { User, MapPin, Terminal } from "lucide-react";
 import { GlassPanel } from "./GlassPanel";
 import { Badge } from "./Badge";
-import { MonoLabel, HoloHeading, BodyText } from "./Typography";
+import { MonoLabel, HoloHeading } from "./Typography";
 import { HoloButton } from "./HoloButton";
 
 export interface ProfileCardProps {

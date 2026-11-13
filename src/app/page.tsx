@@ -13,6 +13,10 @@ export default function Home() {
         <div id="about">
           <AboutSection />
         </div>
+        {/* Navigation targets ready for upcoming phases */}
+        <div id="projects" className="scroll-mt-20" />
+        <div id="skills" className="scroll-mt-20" />
+        <div id="contact" className="scroll-mt-20" />
       </main>
 
       <footer className="border-t border-accent-cyan/15 bg-background-midnight/90 py-6 text-center text-xs font-mono text-typography-muted">
