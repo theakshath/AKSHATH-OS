@@ -11,7 +11,7 @@ export function HoloCoreFallback() {
 
       {/* Outer rotating cyan ring */}
       <div className="relative w-64 h-64 sm:w-80 sm:h-80 rounded-full border border-accent-cyan/30 flex items-center justify-center animate-[spin_20s_linear_infinite]">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-accent-cyan shadow-[0_0_10px_#42D9F5]" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-accent-cyan shadow-[0_0_10px_#00FF88]" />
         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-accent-red shadow-[0_0_8px_#FF303B]" />
 
         {/* Middle reverse rotating ring */}

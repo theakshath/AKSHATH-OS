@@ -4,10 +4,10 @@ import React, { useRef, useMemo } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
-// Strict Palette Colors in Hex
-const COLOR_CYAN = "#42D9F5";
+// Strict Palette Colors in Hex - Cyber Matrix Emerald Theme
+const COLOR_CYAN = "#00FF88";
 const COLOR_RED = "#FF303B";
-const COLOR_NAVY = "#102338";
+const COLOR_NAVY = "#081216";
 const COLOR_SILVER = "#C5D0DA";
 
 /**

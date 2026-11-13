@@ -40,13 +40,13 @@ export function HoloButton({
         size === "lg" && "text-base px-6 py-3 rounded-xl gap-2.5",
         // Variants
         variant === "primary" && [
-          "bg-accent-cyan text-background-midnight font-semibold",
-          "hover:bg-[#6be4fc] border border-accent-cyan/70",
+          "bg-accent-cyan text-background-midnight font-bold",
+          "hover:brightness-110 hover:shadow-holo-cyan border border-accent-cyan/70",
           glow && "shadow-holo-cyan",
         ],
         variant === "secondary" && [
-          "bg-accent-red text-white font-semibold",
-          "hover:bg-[#ff4f58] border border-accent-red/70",
+          "bg-accent-red text-white font-bold",
+          "hover:brightness-110 hover:shadow-holo-red border border-accent-red/70",
           glow && "shadow-holo-red",
         ],
         variant === "outline" && [

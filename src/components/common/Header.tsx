@@ -42,36 +42,50 @@ export function Header() {
           </div>
         </Link>
 
-        {/* Centre: Minimal Navigation Links */}
-        <nav className="hidden md:flex items-center gap-7">
-          {NAV_ITEMS.map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              className="text-sm font-sans font-medium text-typography-secondary hover:text-white transition-colors relative py-1 hover:after:content-[''] hover:after:absolute hover:after:bottom-0 hover:after:left-0 hover:after:right-0 hover:after:h-[2px] hover:after:bg-accent-cyan"
-            >
-              {item.label}
-            </a>
-          ))}
-          <Link
-            href="/design-system"
-            className="text-xs font-mono text-accent-cyan/80 hover:text-accent-cyan transition-colors border border-accent-cyan/25 px-2.5 py-1 rounded-md bg-accent-cyan/5 hover:bg-accent-cyan/10"
+        {/* Centre: Floating Glass Pill Navigation Bar from Reference */}
+        <nav className="hidden md:flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-background-navy/60 border border-accent-cyan/25 backdrop-blur-md shadow-holo-card">
+          <a
+            href="#overview"
+            className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium bg-accent-cyan/15 text-accent-cyan border border-accent-cyan/40 shadow-[0_0_10px_rgba(0,255,136,0.2)] transition-all"
           >
-            System Lab
-          </Link>
+            <span>home</span>
+          </a>
+          <a
+            href="#about"
+            className="px-3 py-1 rounded-full text-xs font-mono text-typography-secondary hover:text-white hover:bg-white/5 transition-all"
+          >
+            about
+          </a>
+          <a
+            href="#skills"
+            className="px-3 py-1 rounded-full text-xs font-mono text-typography-secondary hover:text-white hover:bg-white/5 transition-all"
+          >
+            skills
+          </a>
+          <a
+            href="#projects"
+            className="px-3 py-1 rounded-full text-xs font-mono text-typography-secondary hover:text-white hover:bg-white/5 transition-all"
+          >
+            projects
+          </a>
+          <a
+            href="#contact"
+            className="px-3 py-1 rounded-full text-xs font-mono text-typography-secondary hover:text-white hover:bg-white/5 transition-all"
+          >
+            contact
+          </a>
         </nav>
 
-        {/* Right: Contact Button & Telemetry */}
+        {/* Right: Reference-Style "online" Status Indicator & Contact Button */}
         <div className="hidden sm:flex items-center gap-3">
-          <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-background-navy/30 border border-white/5 text-xs font-mono text-typography-secondary">
-            <span className="w-2 h-2 rounded-full bg-accent-cyan animate-pulse" />
-            <span className="text-accent-cyan font-semibold">AVAILABLE FOR HIRE</span>
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-background-navy/40 border border-amber-500/30 text-xs font-mono">
+            <span className="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_#F59E0B] animate-pulse" />
+            <span className="text-amber-400 font-semibold tracking-wide">online</span>
           </div>
           <a href="#contact">
             <HoloButton
               variant="outline"
               size="sm"
-              magnetic
               icon={<Terminal className="w-3.5 h-3.5" />}
             >
               Get In Touch

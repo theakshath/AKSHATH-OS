@@ -10,29 +10,29 @@
   --font-space-grotesk: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-jetbrains-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Core Holographic Color Palette */
-  --color-midnight-black: #05080D;
-  --color-deep-navy: #102338;
-  --color-electric-cyan: #42D9F5;
+  /* Core Holographic Color Palette - Cyber Matrix Emerald Theme */
+  --color-midnight-black: #030708;
+  --color-deep-navy: #081216;
+  --color-electric-cyan: #00FF88;
   --color-neon-red: #FF303B;
   --color-silver: #C5D0DA;
   --color-white: #FFFFFF;
 
   /* Holographic Alpha Tokens */
-  --cyan-glow: rgba(66, 217, 245, 0.25);
-  --cyan-dim: rgba(66, 217, 245, 0.12);
-  --cyan-border: rgba(66, 217, 245, 0.2);
+  --cyan-glow: rgba(0, 255, 136, 0.3);
+  --cyan-dim: rgba(0, 255, 136, 0.12);
+  --cyan-border: rgba(0, 255, 136, 0.25);
   --red-glow: rgba(255, 48, 59, 0.25);
   --red-border: rgba(255, 48, 59, 0.3);
 
   /* Backgrounds */
-  --background: #05080D;
+  --background: #030708;
   --foreground: #FFFFFF;
 }
 
 @layer base {
   * {
-    border-color: rgba(66, 217, 245, 0.15);
+    border-color: rgba(0, 255, 136, 0.15);
   }
 
   html {
@@ -53,22 +53,22 @@
     width: 7px;
   }
   ::-webkit-scrollbar-track {
-    background: #05080D;
+    background: #030708;
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(66, 217, 245, 0.2);
+    background: rgba(0, 255, 136, 0.25);
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(66, 217, 245, 0.4);
+    background: rgba(0, 255, 136, 0.5);
   }
 }
 
 /* Cybernetic Holographic Grid Background */
 .holo-grid-bg {
   background-image: 
-    linear-gradient(to right, rgba(66, 217, 245, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(66, 217, 245, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, rgba(0, 255, 136, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 255, 136, 0.04) 1px, transparent 1px);
   background-size: 40px 40px;
 }
 
@@ -78,8 +78,8 @@
     to bottom,
     rgba(255,255,255,0),
     rgba(255,255,255,0) 50%,
-    rgba(66, 217, 245, 0.015) 50%,
-    rgba(66, 217, 245, 0.015)
+    rgba(0, 255, 136, 0.02) 50%,
+    rgba(0, 255, 136, 0.02)
   );
   background-size: 100% 4px;
 }

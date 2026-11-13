@@ -52,7 +52,7 @@ export function HeroSection() {
             {/* Main Heading & Title */}
             <div className="space-y-2">
               <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.05]">
-                AKSHATH <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent-cyan via-white to-accent-cyan drop-shadow-[0_0_25px_rgba(66,217,245,0.4)]">CH</span>
+                AKSHATH <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent-cyan via-white to-accent-cyan drop-shadow-[0_0_25px_rgba(0,255,136,0.5)]">CH</span>
               </h1>
               <div className="flex items-center gap-3">
                 <div className="h-[2px] w-8 sm:w-12 bg-accent-cyan shadow-holo-cyan" />
