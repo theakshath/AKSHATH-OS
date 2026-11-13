@@ -2,7 +2,7 @@
 
 import React, { useRef, useMemo, useState, useEffect } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { OrbitControls, Html, Billboard } from "@react-three/drei";
+import { OrbitControls } from "@react-three/drei";
 import * as THREE from "three";
 import { SKILLS_DATA, SkillItem, SkillCategoryId } from "@/data/skills";
 
@@ -16,6 +16,68 @@ const CATEGORY_COLORS: Record<string, string> = {
   ai: "#FF303B",
   tools: "#42D9F5",
 };
+
+// Cached canvas textures for 100% React 19 safe WebGL labels
+const textureCache = new Map<string, THREE.CanvasTexture>();
+
+function getOrCreateLabelTexture(
+  text: string,
+  isSelected: boolean,
+  isHovered: boolean,
+  color: string
+) {
+  if (typeof document === "undefined") return null;
+  const key = `${text}--${isSelected ? "1" : "0"}--${isHovered ? "1" : "0"}--${color}`;
+  if (textureCache.has(key)) {
+    return textureCache.get(key)!;
+  }
+
+  const canvas = document.createElement("canvas");
+  canvas.width = 384;
+  canvas.height = 96;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  ctx.clearRect(0, 0, 384, 96);
+
+  // Background rounded capsule
+  const x = 12, y = 12, w = 360, h = 72, r = 18;
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+
+  ctx.fillStyle = isSelected
+    ? "rgba(0, 255, 136, 0.35)"
+    : isHovered
+    ? "rgba(3, 7, 8, 0.95)"
+    : "rgba(3, 7, 8, 0.75)";
+  ctx.fill();
+
+  ctx.strokeStyle = isSelected ? "#00FF88" : isHovered ? color : "rgba(255, 255, 255, 0.25)";
+  ctx.lineWidth = isSelected || isHovered ? 4 : 2;
+  ctx.stroke();
+
+  // Typography
+  ctx.font = "bold 32px 'JetBrains Mono', 'Space Grotesk', sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = isSelected ? "#FFFFFF" : isHovered ? color : "#C5D0DA";
+  ctx.fillText(text, 192, 48);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.minFilter = THREE.LinearFilter;
+  texture.generateMipmaps = false;
+  textureCache.set(key, texture);
+  return texture;
+}
 
 /**
  * Background Subtle Starfield & Particle Cloud
@@ -214,6 +276,15 @@ function SkillNode({
 
   const scale = isSelected ? 1.4 : hovered || isHovered ? 1.25 : isRelated ? 1.12 : 1.0;
 
+  const labelTexture = useMemo(() => {
+    return getOrCreateLabelTexture(
+      skill.name,
+      isSelected,
+      hovered || isHovered,
+      activeColor
+    );
+  }, [skill.name, isSelected, hovered, isHovered, activeColor]);
+
   return (
     <group
       ref={meshRef}
@@ -262,32 +333,17 @@ function SkillNode({
         </mesh>
       )}
 
-      {/* Billboarded HTML Label */}
-      <Billboard follow lockX={false} lockY={false} lockZ={false}>
-        <Html
-          position={[0, -0.48, 0]}
-          center
-          distanceFactor={10}
-          style={{
-            pointerEvents: "none",
-            userSelect: "none",
-          }}
-        >
-          <div
-            className={`px-2 py-0.5 rounded font-mono text-[11px] whitespace-nowrap transition-all duration-300 border ${
-              isSelected
-                ? "bg-accent-cyan/20 border-accent-cyan text-white shadow-[0_0_12px_#00FF88] font-bold"
-                : hovered
-                ? "bg-background-midnight/90 border-accent-cyan text-accent-cyan shadow-[0_0_8px_rgba(0,255,136,0.3)] font-semibold"
-                : isRelated
-                ? "bg-background-midnight/80 border-accent-cyan/40 text-typography-primary"
-                : "bg-background-midnight/60 border-white/10 text-typography-secondary"
-            }`}
-          >
-            {skill.name}
-          </div>
-        </Html>
-      </Billboard>
+      {/* Native WebGL 3D Billboard Sprite Label - 100% React 19 Compatible */}
+      {labelTexture && (
+        <sprite position={[0, -0.48, 0]} scale={[1.15, 0.28, 1]}>
+          <spriteMaterial
+            map={labelTexture}
+            transparent
+            depthTest={false}
+            depthWrite={false}
+          />
+        </sprite>
+      )}
     </group>
   );
 }
