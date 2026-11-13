@@ -42,37 +42,37 @@ export function Header() {
           </div>
         </Link>
 
-        {/* Centre: Floating Glass Pill Navigation Bar from Reference */}
+        {/* Centre: Floating Glass Pill Navigation Bar with Capitalized Labels */}
         <nav className="hidden md:flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-background-navy/60 border border-accent-cyan/25 backdrop-blur-md shadow-holo-card">
           <a
             href="#overview"
             className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium bg-accent-cyan/15 text-accent-cyan border border-accent-cyan/40 shadow-[0_0_10px_rgba(0,255,136,0.2)] transition-all"
           >
-            <span>home</span>
+            <span>Home</span>
           </a>
           <a
             href="#about"
             className="px-3 py-1 rounded-full text-xs font-mono text-typography-secondary hover:text-white hover:bg-white/5 transition-all"
           >
-            about
+            About
           </a>
           <a
             href="#skills"
             className="px-3 py-1 rounded-full text-xs font-mono text-typography-secondary hover:text-white hover:bg-white/5 transition-all"
           >
-            skills
+            Skills
           </a>
           <a
             href="#projects"
             className="px-3 py-1 rounded-full text-xs font-mono text-typography-secondary hover:text-white hover:bg-white/5 transition-all"
           >
-            projects
+            Projects
           </a>
           <a
             href="#contact"
             className="px-3 py-1 rounded-full text-xs font-mono text-typography-secondary hover:text-white hover:bg-white/5 transition-all"
           >
-            contact
+            Contact
           </a>
         </nav>
 

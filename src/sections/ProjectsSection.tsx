@@ -274,30 +274,11 @@ export function ProjectsSection() {
           {/* Subtle Constellation Lines Background Overlay */}
           <div className="absolute inset-0 holo-grid-bg opacity-30 pointer-events-none" />
 
-          {/* Master Station Header: Subtitle, "MODERN PORTFOLIO" & Nav Tabs */}
-          <div className="relative z-10 text-center space-y-3">
-            <p className="font-mono text-xs sm:text-sm text-typography-muted tracking-widest uppercase font-semibold">
-              AKSHATH CH | FUTURISTIC DEVELOPER
-            </p>
+          {/* Master Station Header: Modern Projects */}
+          <div className="relative z-10 text-center">
             <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white uppercase drop-shadow-[0_0_35px_rgba(0,255,136,0.4)]">
-              MODERN PORTFOLIO
+              MODERN PROJECTS
             </h2>
-
-            {/* Pill Navigation from Reference Header */}
-            <div className="flex items-center justify-center gap-5 pt-2 font-mono text-xs text-typography-secondary">
-              <a href="#overview" className="hover:text-white transition-colors">
-                ABOUT
-              </a>
-              <span className="text-accent-cyan font-bold border-b-2 border-accent-cyan pb-1 shadow-[0_0_10px_rgba(0,255,136,0.4)]">
-                PROJECTS
-              </span>
-              <a href="#skills" className="hover:text-white transition-colors">
-                SKILLS
-              </a>
-              <a href="#contact" className="hover:text-white transition-colors">
-                CONTACT
-              </a>
-            </div>
           </div>
 
           {/* =========================================================================
