@@ -12,6 +12,14 @@ import {
   CheckCircle2,
   AlertTriangle,
   ArrowLeft,
+  Star,
+  Monitor,
+  Smartphone,
+  Tablet,
+  Sparkles,
+  Layers,
+  Activity,
+  Maximize2,
 } from "lucide-react";
 import {
   GlassPanel,
@@ -20,116 +28,218 @@ import {
   HoloHeading,
   BodyText,
   MonoLabel,
-  SectionHeading,
   AmbientGlow,
   CornerBrackets,
 } from "@/components/ui";
 import { REAL_PROJECTS_DATA, ProjectItem } from "@/data/projects";
 
 /**
- * High-Resolution Holographic Preview Frame with Real Project Screenshots
+ * Floating 3D Code Editor Component (Inspired directly by reference image)
  */
-function ProjectLabPreview({
-  project,
-  isModal = false,
-}: {
-  project: ProjectItem;
-  isModal?: boolean;
-}) {
-  const isRed = project.accent === "red";
-  const borderClass = isRed
-    ? "border-accent-red/40 group-hover:border-accent-red/80 shadow-holo-red"
-    : "border-accent-cyan/35 group-hover:border-accent-cyan/80 shadow-holo-card";
-
+function FloatingCodeEditor() {
   return (
-    <div
-      className={`relative w-full rounded-xl bg-background-midnight border ${borderClass} overflow-hidden group transition-all duration-500 ${
-        isModal
-          ? "aspect-[16/10] sm:aspect-[16/9]"
-          : project.featured
-          ? "aspect-[16/10] sm:aspect-[21/9]"
-          : "aspect-[16/10]"
-      }`}
-    >
-      {/* Corner Brackets */}
-      <CornerBrackets variant={isRed ? "red" : "cyan"} size="sm" />
-
-      {/* Top Holographic HUD Bar */}
-      <div className="absolute top-0 inset-x-0 z-20 flex items-center justify-between px-3.5 py-2.5 bg-gradient-to-b from-background-midnight/90 via-background-midnight/70 to-transparent border-b border-white/10 font-mono text-[10px] sm:text-[11px] backdrop-blur-sm">
+    <div className="rounded-xl bg-[#030708]/95 border border-accent-cyan/35 shadow-[0_0_35px_rgba(0,255,136,0.18)] overflow-hidden font-mono text-xs backdrop-blur-xl">
+      {/* Window Titlebar */}
+      <div className="flex items-center justify-between px-4 py-2.5 bg-[#081216] border-b border-accent-cyan/20">
         <div className="flex items-center gap-2">
-          <span
-            className={`w-2 h-2 rounded-full animate-pulse ${
-              isRed
-                ? "bg-accent-red shadow-[0_0_8px_#FF303B]"
-                : "bg-accent-cyan shadow-[0_0_8px_#42D9F5]"
-            }`}
-          />
-          <span className="text-white font-bold tracking-wider">
-            {`SYS://${project.id.toUpperCase().replace(/-/g, "_")}`}
+          <div className="w-5 h-5 rounded bg-accent-cyan/15 border border-accent-cyan/40 flex items-center justify-center text-[10px] text-accent-cyan font-bold">
+            A
+          </div>
+          <span className="text-white text-[11px] font-bold tracking-wider">
+            AKSHATH CH | CODE
           </span>
         </div>
-
-        <div className="flex items-center gap-2 sm:gap-3 text-typography-muted">
-          <span
-            className={
-              isRed ? "text-accent-red font-semibold" : "text-accent-cyan font-semibold"
-            }
-          >
-            {project.badge.toUpperCase()}
-          </span>
-          <span className="hidden sm:inline px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[9px] text-white">
-            {project.telemetry.metrics}
-          </span>
+        <div className="flex items-center gap-1.5">
+          <span className="w-2.5 h-2.5 rounded-full bg-white/10 hover:bg-white/20 inline-block" />
+          <span className="w-2.5 h-2.5 rounded-full bg-white/10 hover:bg-white/20 inline-block" />
+          <span className="w-2.5 h-2.5 rounded-full bg-accent-red/60 hover:bg-accent-red inline-block" />
         </div>
       </div>
 
-      {/* Holographic Laser Scanner Sweep */}
+      <div className="grid grid-cols-12 min-h-[290px]">
+        {/* Explorer Sidebar */}
+        <div className="col-span-4 border-r border-accent-cyan/15 bg-[#020507] p-3 text-[11px] space-y-2 text-typography-muted">
+          <div className="text-[10px] uppercase font-bold text-accent-cyan tracking-wider flex items-center justify-between">
+            <span>EXPLORER</span>
+            <span className="text-[9px] text-typography-muted">•••</span>
+          </div>
+          <div className="space-y-1 text-typography-secondary pl-1 text-[11px]">
+            <div className="text-white flex items-center gap-1.5 font-semibold">
+              <span className="text-accent-cyan text-[9px]">▼</span> CODE
+            </div>
+            <div className="pl-3 text-typography-muted">▶ about</div>
+            <div className="pl-3 text-white flex items-center gap-1 font-semibold">
+              <span className="text-accent-cyan text-[9px]">▼</span> src
+            </div>
+            <div className="pl-5 text-accent-cyan flex items-center gap-1">
+              <span>📄</span> index.ts
+            </div>
+            <div className="pl-5 text-typography-secondary flex items-center gap-1">
+              <span>📄</span> projects.ts
+            </div>
+            <div className="pl-5 text-typography-secondary flex items-center gap-1">
+              <span>📄</span> main.ts
+            </div>
+          </div>
+        </div>
+
+        {/* Code Content */}
+        <div className="col-span-8 p-3.5 bg-[#030708]/90 overflow-x-auto text-[11px] leading-relaxed">
+          <div className="flex items-center justify-between pb-2 mb-2 border-b border-white/5 text-[10px] text-typography-muted">
+            <span className="text-accent-cyan font-bold">CODE_GENESIS.TS</span>
+            <span>✕</span>
+          </div>
+          <div className="space-y-0.5">
+            <div>
+              <span className="text-typography-muted mr-2.5">1</span>
+              <span className="text-typography-muted">{"// AKSHATH CH // PORTFOLIO"}</span>
+            </div>
+            <div>
+              <span className="text-typography-muted mr-2.5">2</span>
+              <span className="text-[#F43F5E]">export const</span>{" "}
+              <span className="text-accent-cyan">projects</span> = [
+            </div>
+            <div>
+              <span className="text-typography-muted mr-2.5">3</span> &nbsp;&#123; id:{" "}
+              <span className="text-emerald-400">&quot;solarverse&quot;</span>, type:{" "}
+              <span className="text-accent-cyan">&quot;3D/WebGL&quot;</span> &#125;,
+            </div>
+            <div>
+              <span className="text-typography-muted mr-2.5">4</span> &nbsp;&#123; id:{" "}
+              <span className="text-emerald-400">&quot;enterprise&quot;</span>, type:{" "}
+              <span className="text-accent-cyan">&quot;Telemetry&quot;</span> &#125;,
+            </div>
+            <div>
+              <span className="text-typography-muted mr-2.5">5</span> &nbsp;&#123; id:{" "}
+              <span className="text-emerald-400">&quot;resumeai&quot;</span>, type:{" "}
+              <span className="text-accent-cyan">&quot;AI/ATS&quot;</span> &#125;,
+            </div>
+            <div>
+              <span className="text-typography-muted mr-2.5">6</span> &nbsp;&#123; id:{" "}
+              <span className="text-emerald-400">&quot;healer&quot;</span>, type:{" "}
+              <span className="text-accent-red">&quot;LangGraph&quot;</span> &#125;
+            </div>
+            <div>
+              <span className="text-typography-muted mr-2.5">7</span> ];
+            </div>
+            <div>
+              <span className="text-typography-muted mr-2.5">8</span>
+            </div>
+            <div>
+              <span className="text-typography-muted mr-2.5">9</span>
+              <span className="text-[#F43F5E]">function</span>{" "}
+              <span className="text-accent-cyan">launchHoloLab</span>() &#123;
+            </div>
+            <div>
+              <span className="text-typography-muted mr-2.5">10</span> &nbsp;
+              <span className="text-[#F43F5E]">return</span> &#123; status:{" "}
+              <span className="text-emerald-400">&quot;ONLINE&quot;</span>, fps: 60 &#125;;
+            </div>
+            <div>
+              <span className="text-typography-muted mr-2.5">11</span> &#125;
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * 3D Holographic Project Card (Exact Style & Texture from Reference)
+ */
+function HolographicDeckCard({
+  project,
+  onOpenModal,
+}: {
+  project: ProjectItem;
+  onOpenModal: (proj: ProjectItem) => void;
+}) {
+  const isRed = project.accent === "red";
+  const glowBorder = isRed
+    ? "border-accent-red/50 hover:border-accent-red shadow-[0_0_25px_rgba(255,48,59,0.3)] hover:shadow-[0_0_40px_rgba(255,48,59,0.5)]"
+    : "border-accent-cyan/45 hover:border-accent-cyan shadow-[0_0_25px_rgba(0,255,136,0.3)] hover:shadow-[0_0_40px_rgba(0,255,136,0.55)]";
+
+  return (
+    <div
+      onClick={() => onOpenModal(project)}
+      className={`relative rounded-2xl bg-gradient-to-b from-[#081216] to-[#030708] border-2 ${glowBorder} p-3.5 sm:p-4 flex flex-col justify-between cursor-pointer group transition-all duration-500 hover:-translate-y-2 hover:scale-[1.02] overflow-hidden`}
+    >
+      {/* Specular Edge Top Highlight */}
+      <div className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-white/40 to-transparent pointer-events-none" />
+
+      {/* Scanning Laser Line */}
       <motion.div
-        animate={{ y: ["-100%", "200%"] }}
+        animate={{ y: ["-100%", "250%"] }}
         transition={{ duration: 4.5, repeat: Infinity, ease: "linear" }}
         className={`absolute inset-x-0 h-[2px] pointer-events-none z-20 ${
           isRed
             ? "bg-gradient-to-r from-transparent via-accent-red to-transparent shadow-[0_0_15px_#FF303B]"
-            : "bg-gradient-to-r from-transparent via-accent-cyan to-transparent shadow-[0_0_15px_#42D9F5]"
+            : "bg-gradient-to-r from-transparent via-accent-cyan to-transparent shadow-[0_0_15px_#00FF88]"
         }`}
       />
 
-      {/* Real Project Screenshot Image */}
-      <div className="relative w-full h-full">
-        <Image
-          src={project.image}
-          alt={`${project.title} - ${project.category}`}
-          fill
-          priority={project.featured}
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 75vw, 60vw"
-          className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
-        />
+      <div className="space-y-3">
+        {/* Card Header: Project Name & Triple-Dot Options */}
+        <div className="flex items-center justify-between font-mono text-[11px] pb-2 border-b border-white/10">
+          <span className="text-white font-bold tracking-wider truncate">
+            {project.title.toUpperCase()}
+          </span>
+          <span className="text-typography-muted tracking-widest text-[10px] ml-2">•••</span>
+        </div>
 
-        {/* Ambient Glass Gradients for Legibility & Holographic Look */}
-        <div className="absolute inset-0 bg-gradient-to-t from-background-midnight via-transparent to-transparent opacity-80 pointer-events-none" />
-        <div className="absolute inset-0 bg-gradient-to-b from-background-midnight/60 via-transparent to-transparent pointer-events-none" />
+        {/* Real Screenshot Preview in Crystal Glass Box */}
+        <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden bg-black/60 border border-white/10 group-hover:border-accent-cyan/60 transition-all">
+          <Image
+            src={project.image}
+            alt={project.title}
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+            className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-108"
+            priority={project.featured}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-background-midnight/80 via-transparent to-transparent pointer-events-none" />
+
+          {/* Quick Expand Icon on Hover */}
+          <div className="absolute top-2 right-2 p-1.5 rounded-md bg-background-midnight/80 border border-white/15 text-white opacity-0 group-hover:opacity-100 transition-opacity">
+            <Maximize2 className="w-3.5 h-3.5 text-accent-cyan" />
+          </div>
+        </div>
+
+        {/* ⭐ STATS Bar (Exact match to reference image) */}
+        <div className="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-background-navy/60 border border-white/5 font-mono text-[10px]">
+          <div className="flex items-center gap-1 text-amber-400 font-bold">
+            <Star className="w-3 h-3 fill-amber-400" />
+            <span>STATS</span>
+          </div>
+          <div className="flex items-center gap-2 text-typography-muted">
+            <span className={isRed ? "text-accent-red font-semibold" : "text-accent-cyan font-semibold"}>
+              {project.telemetry.metrics}
+            </span>
+          </div>
+        </div>
+
+        {/* Project Title & Short Description */}
+        <div className="space-y-1">
+          <h4 className="font-display font-bold text-white text-base group-hover:text-accent-cyan transition-colors">
+            {project.title}
+          </h4>
+          <p className="font-sans text-xs text-typography-secondary line-clamp-2 leading-relaxed">
+            {project.overview}
+          </p>
+        </div>
       </div>
 
-      {/* Bottom Telemetry HUD Ribbon */}
-      <div className="absolute bottom-0 inset-x-0 z-20 flex items-center justify-between px-3.5 py-2 bg-gradient-to-t from-background-midnight via-background-midnight/80 to-transparent border-t border-white/10 font-mono text-[10px] text-typography-muted backdrop-blur-sm">
-        <div className="flex items-center gap-2">
-          <span className="text-white font-medium">{project.telemetry.engine}</span>
-          <span className="hidden md:inline text-white/30">•</span>
-          <span className="hidden md:inline text-typography-secondary">
-            {project.telemetry.specialFeature}
-          </span>
-        </div>
-
-        <div className="flex items-center gap-1 font-semibold">
-          <span className={isRed ? "text-accent-red" : "text-accent-cyan"}>
-            {isModal ? "LIVE PREVIEW" : "EXPAND CASE STUDY"}
-          </span>
-          <ArrowUpRight
-            className={`w-3 h-3 ${
-              isRed ? "text-accent-red" : "text-accent-cyan"
-            } transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5`}
-          />
-        </div>
+      {/* Card Footer: Quick Actions */}
+      <div className="pt-3 mt-3 border-t border-white/10 flex items-center justify-between font-mono text-[11px]">
+        <span className="text-typography-muted text-[10px]">INSPECT CASE STUDY</span>
+        <span
+          className={`flex items-center gap-1 font-bold ${
+            isRed ? "text-accent-red" : "text-accent-cyan"
+          }`}
+        >
+          VIEW <ArrowUpRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        </span>
       </div>
     </div>
   );
@@ -139,473 +249,149 @@ export function ProjectsSection() {
   const [activeModalProject, setActiveModalProject] = useState<ProjectItem | null>(null);
 
   return (
-    <section id="projects" className="relative py-20 sm:py-28 overflow-hidden">
-      {/* Background Holographic Lighting */}
-      <AmbientGlow
-        color="cyan"
-        size="lg"
-        intensity="subtle"
-        className="top-1/4 left-10 pointer-events-none"
-      />
-      <AmbientGlow
-        color="red"
-        size="lg"
-        intensity="subtle"
-        className="bottom-1/4 right-10 pointer-events-none"
-      />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-16">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          <SectionHeading
-            eyebrow="04 // HOLOGRAPHIC INNOVATION LAB"
-            title="Featured Real-World"
-            highlight="Projects"
-            description="Explore my four flagship engineering platforms. Displayed as floating holographic innovation modules with live demos and code repositories."
-          />
-        </motion.div>
-
-        {/* Dynamic Asymmetric Grid: Visual Prominence for SolarVerse (01) & Disruption Healer (04) */}
-        <div className="space-y-10">
-          {/* 1. SOLARVERSE (Featured Wide Prominent Module) */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <GlassPanel
-              variant="glow"
-              corners
-              interactive
-              className="p-6 sm:p-10 space-y-6 group border-accent-cyan/40 hover:border-accent-cyan/80 shadow-holo-card"
-            >
-              <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 border-b border-accent-cyan/15 pb-4">
-                <div className="flex items-center gap-3">
-                  <span className="font-mono text-2xl font-bold text-accent-cyan">01</span>
-                  <div className="h-6 w-[1px] bg-accent-cyan/30" />
-                  <div>
-                    <HoloHeading as="h3" size="lg" className="group-hover:text-accent-cyan transition-colors">
-                      {REAL_PROJECTS_DATA[0].title}
-                    </HoloHeading>
-                    <MonoLabel variant="silver" size="xs">
-                      {REAL_PROJECTS_DATA[0].category.toUpperCase()}
-                    </MonoLabel>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <Badge variant="cyan" pulse>
-                    FEATURED 3D LAB
-                  </Badge>
-                  <Badge variant="neutral">ONLINE</Badge>
-                </div>
-              </div>
-
-              {/* Large Visual Preview */}
-              <div
-                onClick={() => setActiveModalProject(REAL_PROJECTS_DATA[0])}
-                className="cursor-pointer"
-              >
-                <ProjectLabPreview project={REAL_PROJECTS_DATA[0]} />
-              </div>
-
-              {/* Description & Specs */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                <div className="lg:col-span-8 space-y-2">
-                  <BodyText variant="primary" size="md">
-                    {REAL_PROJECTS_DATA[0].tagline}
-                  </BodyText>
-                  <BodyText variant="secondary" size="sm">
-                    {REAL_PROJECTS_DATA[0].overview}
-                  </BodyText>
-
-                  {/* Tech stack pills */}
-                  <div className="flex flex-wrap gap-1.5 pt-3">
-                    {REAL_PROJECTS_DATA[0].techStack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2.5 py-1 rounded text-xs font-mono bg-background-navy/70 border border-accent-cyan/25 text-white"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Actions */}
-                <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3">
-                  <a
-                    href={REAL_PROJECTS_DATA[0].demoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full"
-                  >
-                    <HoloButton
-                      variant="primary"
-                      size="md"
-                      glow
-                      icon={<ExternalLink className="w-4 h-4" />}
-                      className="w-full"
-                    >
-                      Launch Live Demo
-                    </HoloButton>
-                  </a>
-
-                  {REAL_PROJECTS_DATA[0].githubUrl && (
-                    <a
-                      href={REAL_PROJECTS_DATA[0].githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full"
-                    >
-                      <HoloButton
-                        variant="outline"
-                        size="md"
-                        icon={<Code2 className="w-4 h-4" />}
-                        className="w-full"
-                      >
-                        GitHub Repository
-                      </HoloButton>
-                    </a>
-                  )}
-
-                  <HoloButton
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => setActiveModalProject(REAL_PROJECTS_DATA[0])}
-                    icon={<ArrowUpRight className="w-3.5 h-3.5" />}
-                    className="w-full"
-                  >
-                    View Project Case Study
-                  </HoloButton>
-                </div>
-              </div>
-            </GlassPanel>
-          </motion.div>
-
-          {/* 2 & 3: PAIRED MODULES (Akshath Enterprise Engine & ResumeAI) */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {/* PROJECT 02: AKSHATH ENTERPRISE ENGINE */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-            >
-              <GlassPanel
-                variant="default"
-                corners
-                interactive
-                className="p-6 sm:p-8 flex flex-col justify-between h-full group border-accent-cyan/20 hover:border-accent-cyan/60"
-              >
-                <div className="space-y-5">
-                  <div className="flex items-center justify-between border-b border-accent-cyan/15 pb-3">
-                    <div className="flex items-center gap-2.5">
-                      <span className="font-mono text-xl font-bold text-accent-cyan">02</span>
-                      <div className="h-5 w-[1px] bg-accent-cyan/30" />
-                      <div>
-                        <HoloHeading as="h4" size="md" className="group-hover:text-accent-cyan transition-colors">
-                          {REAL_PROJECTS_DATA[1].title}
-                        </HoloHeading>
-                        <MonoLabel variant="silver" size="xs">
-                          {REAL_PROJECTS_DATA[1].category}
-                        </MonoLabel>
-                      </div>
-                    </div>
-                    <Badge variant="cyan">{REAL_PROJECTS_DATA[1].status}</Badge>
-                  </div>
-
-                  {/* Preview */}
-                  <div
-                    onClick={() => setActiveModalProject(REAL_PROJECTS_DATA[1])}
-                    className="cursor-pointer"
-                  >
-                    <ProjectLabPreview project={REAL_PROJECTS_DATA[1]} />
-                  </div>
-
-                  <div className="space-y-2">
-                    <BodyText variant="primary" size="sm">
-                      {REAL_PROJECTS_DATA[1].tagline}
-                    </BodyText>
-                    <BodyText variant="secondary" size="sm">
-                      {REAL_PROJECTS_DATA[1].overview}
-                    </BodyText>
-                  </div>
-
-                  {/* Tech stack */}
-                  <div className="flex flex-wrap gap-1.5 pt-2">
-                    {REAL_PROJECTS_DATA[1].techStack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2 py-0.5 rounded text-[11px] font-mono bg-background-navy/60 border border-white/10 text-typography-secondary"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Actions */}
-                <div className="flex flex-wrap items-center gap-3 pt-5 mt-5 border-t border-accent-cyan/10">
-                  <a
-                    href={REAL_PROJECTS_DATA[1].demoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1"
-                  >
-                    <HoloButton
-                      variant="primary"
-                      size="sm"
-                      glow
-                      icon={<ExternalLink className="w-3.5 h-3.5" />}
-                      className="w-full"
-                    >
-                      Live Demo
-                    </HoloButton>
-                  </a>
-
-                  {REAL_PROJECTS_DATA[1].githubUrl && (
-                    <a
-                      href={REAL_PROJECTS_DATA[1].githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <HoloButton
-                        variant="outline"
-                        size="sm"
-                        icon={<Code2 className="w-3.5 h-3.5" />}
-                      >
-                        GitHub
-                      </HoloButton>
-                    </a>
-                  )}
-
-                  <HoloButton
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => setActiveModalProject(REAL_PROJECTS_DATA[1])}
-                  >
-                    Details
-                  </HoloButton>
-                </div>
-              </GlassPanel>
-            </motion.div>
-
-            {/* PROJECT 03: RESUMEAI */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-            >
-              <GlassPanel
-                variant="default"
-                corners
-                interactive
-                className="p-6 sm:p-8 flex flex-col justify-between h-full group border-accent-cyan/20 hover:border-accent-cyan/60"
-              >
-                <div className="space-y-5">
-                  <div className="flex items-center justify-between border-b border-accent-cyan/15 pb-3">
-                    <div className="flex items-center gap-2.5">
-                      <span className="font-mono text-xl font-bold text-accent-cyan">03</span>
-                      <div className="h-5 w-[1px] bg-accent-cyan/30" />
-                      <div>
-                        <HoloHeading as="h4" size="md" className="group-hover:text-accent-cyan transition-colors">
-                          {REAL_PROJECTS_DATA[2].title}
-                        </HoloHeading>
-                        <MonoLabel variant="silver" size="xs">
-                          {REAL_PROJECTS_DATA[2].category}
-                        </MonoLabel>
-                      </div>
-                    </div>
-                    <Badge variant="cyan">{REAL_PROJECTS_DATA[2].status}</Badge>
-                  </div>
-
-                  {/* Preview */}
-                  <div
-                    onClick={() => setActiveModalProject(REAL_PROJECTS_DATA[2])}
-                    className="cursor-pointer"
-                  >
-                    <ProjectLabPreview project={REAL_PROJECTS_DATA[2]} />
-                  </div>
-
-                  <div className="space-y-2">
-                    <BodyText variant="primary" size="sm">
-                      {REAL_PROJECTS_DATA[2].tagline}
-                    </BodyText>
-                    <BodyText variant="secondary" size="sm">
-                      {REAL_PROJECTS_DATA[2].overview}
-                    </BodyText>
-                  </div>
-
-                  {/* Tech stack */}
-                  <div className="flex flex-wrap gap-1.5 pt-2">
-                    {REAL_PROJECTS_DATA[2].techStack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2 py-0.5 rounded text-[11px] font-mono bg-background-navy/60 border border-white/10 text-typography-secondary"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Actions */}
-                <div className="flex flex-wrap items-center gap-3 pt-5 mt-5 border-t border-accent-cyan/10">
-                  <a
-                    href={REAL_PROJECTS_DATA[2].demoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1"
-                  >
-                    <HoloButton
-                      variant="primary"
-                      size="sm"
-                      glow
-                      icon={<ExternalLink className="w-3.5 h-3.5" />}
-                      className="w-full"
-                    >
-                      Live Demo
-                    </HoloButton>
-                  </a>
-
-                  {REAL_PROJECTS_DATA[2].githubUrl && (
-                    <a
-                      href={REAL_PROJECTS_DATA[2].githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <HoloButton
-                        variant="outline"
-                        size="sm"
-                        icon={<Code2 className="w-3.5 h-3.5" />}
-                      >
-                        GitHub
-                      </HoloButton>
-                    </a>
-                  )}
-
-                  <HoloButton
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => setActiveModalProject(REAL_PROJECTS_DATA[2])}
-                  >
-                    Details
-                  </HoloButton>
-                </div>
-              </GlassPanel>
-            </motion.div>
+    <section id="projects" className="relative py-20 sm:py-28 overflow-hidden bg-background-midnight">
+      {/* Top Left SHOWCASE.DEV Label from Reference Image */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-4">
+        <div className="flex items-center justify-between font-mono text-xs text-typography-muted">
+          <div className="flex items-center gap-2">
+            <span className="font-bold text-white tracking-widest">SHOWCASE.DEV</span>
+            <span className="text-white/20">{"//"}</span>
+            <span className="text-accent-cyan">AKSHATH_INNOVATION_LAB</span>
           </div>
-
-          {/* 4. DISRUPTION HEALER (Featured Wide Prominent Module with Neon Red Accent) */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <GlassPanel
-              variant="alert"
-              corners
-              interactive
-              className="p-6 sm:p-10 space-y-6 group border-accent-red/35 hover:border-accent-red/70 shadow-holo-red"
-            >
-              <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 border-b border-accent-red/20 pb-4">
-                <div className="flex items-center gap-3">
-                  <span className="font-mono text-2xl font-bold text-accent-red">04</span>
-                  <div className="h-6 w-[1px] bg-accent-red/40" />
-                  <div>
-                    <HoloHeading as="h3" size="lg" className="group-hover:text-accent-red transition-colors">
-                      {REAL_PROJECTS_DATA[3].title}
-                    </HoloHeading>
-                    <MonoLabel variant="red" size="xs">
-                      {REAL_PROJECTS_DATA[3].category.toUpperCase()}
-                    </MonoLabel>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <Badge variant="red" pulse>
-                    MULTI-AGENT AI CORE
-                  </Badge>
-                  <Badge variant="neutral">ACTIVE_SYSTEM</Badge>
-                </div>
-              </div>
-
-              {/* Large Visual Preview */}
-              <div
-                onClick={() => setActiveModalProject(REAL_PROJECTS_DATA[3])}
-                className="cursor-pointer"
-              >
-                <ProjectLabPreview project={REAL_PROJECTS_DATA[3]} />
-              </div>
-
-              {/* Description & Specs */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                <div className="lg:col-span-8 space-y-2">
-                  <BodyText variant="primary" size="md">
-                    {REAL_PROJECTS_DATA[3].tagline}
-                  </BodyText>
-                  <BodyText variant="secondary" size="sm">
-                    {REAL_PROJECTS_DATA[3].overview}
-                  </BodyText>
-
-                  {/* Tech stack pills */}
-                  <div className="flex flex-wrap gap-1.5 pt-3">
-                    {REAL_PROJECTS_DATA[3].techStack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2.5 py-1 rounded text-xs font-mono bg-background-navy/70 border border-accent-red/30 text-white"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Actions */}
-                <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3">
-                  <a
-                    href={REAL_PROJECTS_DATA[3].demoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full"
-                  >
-                    <HoloButton
-                      variant="secondary"
-                      size="md"
-                      glow
-                      icon={<ExternalLink className="w-4 h-4" />}
-                      className="w-full"
-                    >
-                      Launch Live Demo
-                    </HoloButton>
-                  </a>
-
-                  <HoloButton
-                    variant="outline"
-                    size="md"
-                    onClick={() => setActiveModalProject(REAL_PROJECTS_DATA[3])}
-                    icon={<ArrowUpRight className="w-3.5 h-3.5" />}
-                    className="w-full"
-                  >
-                    View Project Case Study
-                  </HoloButton>
-                </div>
-              </div>
-            </GlassPanel>
-          </motion.div>
+          <div className="hidden sm:flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-accent-cyan shadow-[0_0_8px_#00FF88] animate-pulse" />
+            <span className="text-emerald-400 font-semibold">4 PLATFORMS DEPLOYED</span>
+          </div>
         </div>
       </div>
 
-      {/* Comprehensive Detailed Project View Modal */}
+      {/* =========================================================================
+          MASTER HOLOGRAPHIC STATION FRAME (The Giant Glowing Border Screen in Image)
+         ========================================================================= */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="relative rounded-3xl bg-[#030708]/90 border-2 border-accent-cyan/40 shadow-[0_0_60px_rgba(0,255,136,0.22)] p-6 sm:p-10 overflow-hidden backdrop-blur-2xl space-y-10">
+          
+          {/* Subtle Constellation Lines Background Overlay */}
+          <div className="absolute inset-0 holo-grid-bg opacity-30 pointer-events-none" />
+
+          {/* Master Station Header: Subtitle, "MODERN PORTFOLIO" & Nav Tabs */}
+          <div className="relative z-10 text-center space-y-3">
+            <p className="font-mono text-xs sm:text-sm text-typography-muted tracking-widest uppercase font-semibold">
+              AKSHATH CH | FUTURISTIC DEVELOPER
+            </p>
+            <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white uppercase drop-shadow-[0_0_35px_rgba(0,255,136,0.4)]">
+              MODERN PORTFOLIO
+            </h2>
+
+            {/* Pill Navigation from Reference Header */}
+            <div className="flex items-center justify-center gap-5 pt-2 font-mono text-xs text-typography-secondary">
+              <a href="#overview" className="hover:text-white transition-colors">
+                ABOUT
+              </a>
+              <span className="text-accent-cyan font-bold border-b-2 border-accent-cyan pb-1 shadow-[0_0_10px_rgba(0,255,136,0.4)]">
+                PROJECTS
+              </span>
+              <a href="#skills" className="hover:text-white transition-colors">
+                SKILLS
+              </a>
+              <a href="#contact" className="hover:text-white transition-colors">
+                CONTACT
+              </a>
+            </div>
+          </div>
+
+          {/* =========================================================================
+              SHOWCASE STAGE: Left Floating IDE Code Window + 4 Floating 3D Cards
+             ========================================================================= */}
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            {/* Left 4 Cols: VS Code Window from Reference */}
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="lg:col-span-4"
+            >
+              <FloatingCodeEditor />
+            </motion.div>
+
+            {/* Right 8 Cols: The 4 3D Holographic Project Cards in a Responsive Grid */}
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-5"
+            >
+              {REAL_PROJECTS_DATA.map((project) => (
+                <HolographicDeckCard
+                  key={project.id}
+                  project={project}
+                  onOpenModal={setActiveModalProject}
+                />
+              ))}
+            </motion.div>
+          </div>
+
+          {/* =========================================================================
+              BOTTOM HUD: "RESPONSIVE LAYOUT PREVIEW" + "LATEST ACHIEVEMENTS"
+             ========================================================================= */}
+          <div className="relative z-10 pt-6 border-t border-accent-cyan/20 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            
+            {/* Left Pod: Responsive Layout Preview */}
+            <div className="lg:col-span-7 space-y-3">
+              <span className="font-mono text-xs font-bold text-white tracking-wider block">
+                RESPONSIVE LAYOUT PREVIEW
+              </span>
+              <div className="flex flex-wrap items-center gap-3">
+                {/* Mobile Preview Frame */}
+                <div className="p-2.5 rounded-xl bg-background-navy/60 border border-accent-cyan/30 flex items-center gap-2">
+                  <Smartphone className="w-4 h-4 text-accent-cyan" />
+                  <span className="font-mono text-[11px] text-white">Mobile View</span>
+                  <span className="text-[10px] text-emerald-400 font-mono">100% Fluid</span>
+                </div>
+
+                {/* Tablet Preview Frame */}
+                <div className="p-2.5 rounded-xl bg-background-navy/60 border border-accent-cyan/30 flex items-center gap-2">
+                  <Tablet className="w-4 h-4 text-accent-cyan" />
+                  <span className="font-mono text-[11px] text-white">Tablet Grid</span>
+                  <span className="text-[10px] text-emerald-400 font-mono">Touch-Optimized</span>
+                </div>
+
+                {/* Desktop Preview Frame */}
+                <div className="p-2.5 rounded-xl bg-background-navy/60 border border-accent-cyan/30 flex items-center gap-2">
+                  <Monitor className="w-4 h-4 text-accent-cyan" />
+                  <span className="font-mono text-[11px] text-white">Ultra-Wide</span>
+                  <span className="text-[10px] text-emerald-400 font-mono">60 FPS WebGL</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Pod: Latest Achievements & System Status */}
+            <div className="lg:col-span-5 space-y-3 lg:border-l lg:border-accent-cyan/15 lg:pl-6">
+              <span className="font-mono text-xs font-bold text-white tracking-wider block">
+                LATEST ACHIEVEMENTS
+              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="px-3 py-1.5 rounded-full bg-accent-cyan/15 border border-accent-cyan/40 text-accent-cyan font-mono text-xs font-semibold flex items-center gap-1.5 shadow-[0_0_12px_rgba(0,255,136,0.3)]">
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  <span>STATUS: PRODUCTION READY</span>
+                </div>
+                <div className="px-3 py-1.5 rounded-full bg-background-navy/60 border border-white/10 text-typography-secondary font-mono text-xs flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <span>4 LIVE REPOSITORIES</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+      {/* =========================================================================
+          DETAILED PROJECT CASE STUDY MODAL (Interactive Deep Dive)
+         ========================================================================= */}
       <AnimatePresence>
         {activeModalProject && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
@@ -615,7 +401,7 @@ export function ProjectsSection() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setActiveModalProject(null)}
-              className="fixed inset-0 bg-background-midnight/90 backdrop-blur-md"
+              className="fixed inset-0 bg-[#030708]/90 backdrop-blur-md"
             />
 
             {/* Modal Dialog */}
@@ -629,7 +415,7 @@ export function ProjectsSection() {
               <GlassPanel
                 variant={activeModalProject.accent === "red" ? "alert" : "glow"}
                 corners
-                className="p-6 sm:p-10 space-y-8 bg-background-midnight/95 border-accent-cyan/50 shadow-holo-card-hover"
+                className="p-6 sm:p-10 space-y-8 bg-[#030708]/95 border-accent-cyan/50 shadow-[0_0_45px_rgba(0,255,136,0.3)]"
               >
                 {/* Header & Back Button */}
                 <div className="flex items-start justify-between border-b border-accent-cyan/15 pb-5">
@@ -668,8 +454,16 @@ export function ProjectsSection() {
                   </button>
                 </div>
 
-                {/* Visual Preview */}
-                <ProjectLabPreview project={activeModalProject} isModal />
+                {/* High-Resolution Screenshot Preview */}
+                <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden border border-accent-cyan/40 shadow-holo-card">
+                  <Image
+                    src={activeModalProject.image}
+                    alt={activeModalProject.title}
+                    fill
+                    className="object-cover object-top"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-background-midnight/80 via-transparent to-transparent pointer-events-none" />
+                </div>
 
                 {/* Overview */}
                 <div className="space-y-3">
@@ -735,7 +529,7 @@ export function ProjectsSection() {
                     {activeModalProject.techStack.map((tech) => (
                       <span
                         key={tech}
-                        className="px-3 py-1 rounded-md text-xs font-mono bg-background-navy/70 border border-accent-cyan/25 text-white"
+                        className="px-3 py-1 rounded-md text-xs font-mono bg-background-navy/80 border border-accent-cyan/30 text-white"
                       >
                         {tech}
                       </span>
@@ -743,48 +537,42 @@ export function ProjectsSection() {
                   </div>
                 </div>
 
-                {/* Modal Footer Actions */}
-                <div className="pt-4 border-t border-accent-cyan/15 flex flex-wrap items-center justify-between gap-4">
-                  <div className="flex items-center gap-3">
+                {/* External Links */}
+                <div className="pt-6 border-t border-accent-cyan/15 flex flex-wrap items-center gap-4">
+                  <a
+                    href={activeModalProject.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1"
+                  >
+                    <HoloButton
+                      variant={activeModalProject.accent === "red" ? "secondary" : "primary"}
+                      size="md"
+                      glow
+                      icon={<ExternalLink className="w-4 h-4" />}
+                      className="w-full"
+                    >
+                      Open Live Application
+                    </HoloButton>
+                  </a>
+
+                  {activeModalProject.githubUrl && (
                     <a
-                      href={activeModalProject.demoUrl}
+                      href={activeModalProject.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      className="flex-1"
                     >
                       <HoloButton
-                        variant={activeModalProject.accent === "red" ? "secondary" : "primary"}
+                        variant="outline"
                         size="md"
-                        glow
-                        icon={<ExternalLink className="w-4 h-4" />}
+                        icon={<Code2 className="w-4 h-4" />}
+                        className="w-full"
                       >
-                        Launch Live Demo
+                        View Source Repository
                       </HoloButton>
                     </a>
-
-                    {activeModalProject.githubUrl && (
-                      <a
-                        href={activeModalProject.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <HoloButton
-                          variant="outline"
-                          size="md"
-                          icon={<Code2 className="w-4 h-4" />}
-                        >
-                          GitHub Repository
-                        </HoloButton>
-                      </a>
-                    )}
-                  </div>
-
-                  <HoloButton
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => setActiveModalProject(null)}
-                  >
-                    Back to Projects
-                  </HoloButton>
+                  )}
                 </div>
               </GlassPanel>
             </motion.div>
