@@ -13,6 +13,7 @@ export interface ProjectItem {
   status: "ONLINE" | "DEPLOYED" | "ACTIVE_SYSTEM";
   featured?: boolean;
   accent: "cyan" | "red";
+  image: string;
   overview: string;
   problem: string;
   solution: string;
@@ -38,6 +39,7 @@ export const REAL_PROJECTS_DATA: ProjectItem[] = [
     status: "ONLINE",
     featured: true,
     accent: "cyan",
+    image: "/projects/solarverse.jpg",
     overview:
       "SolarVerse is an immersive 3D solar system experience where users explore celestial bodies through a photorealistic interactive 3D environment equipped with AI-powered voice narration and cinematic camera choreography.",
     problem:
@@ -77,6 +79,7 @@ export const REAL_PROJECTS_DATA: ProjectItem[] = [
     status: "DEPLOYED",
     featured: false,
     accent: "cyan",
+    image: "/projects/enterprise_engine.png",
     overview:
       "Akshath Enterprise Engine is a modern enterprise analytics platform featuring interactive analytics, real-time performance metrics, and dynamic data visualization engineered for high-throughput enterprise operations.",
     problem:
@@ -118,6 +121,7 @@ export const REAL_PROJECTS_DATA: ProjectItem[] = [
     status: "ONLINE",
     featured: false,
     accent: "cyan",
+    image: "/projects/resumeai.jpg",
     overview:
       "ResumeAI is an AI-powered career platform that empowers students and job seekers to build professional resumes, optimize content for Applicant Tracking Systems (ATS), match targeted job descriptions, and prepare for interviews through AI mock simulations.",
     problem:
@@ -158,6 +162,7 @@ export const REAL_PROJECTS_DATA: ProjectItem[] = [
     status: "ACTIVE_SYSTEM",
     featured: true,
     accent: "red",
+    image: "/projects/disruption_healer.jpg",
     overview:
       "Disruption Healer is an AI-powered supply chain resilience platform that detects disruptions across global logistics networks, analyzes operational impact, and recommends intelligent recovery strategies using collaborative multi-agent intelligence.",
     problem:

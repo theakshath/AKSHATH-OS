@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ExternalLink,
@@ -10,9 +11,6 @@ import {
   X,
   CheckCircle2,
   AlertTriangle,
-  BarChart3,
-  FileText,
-  Bot,
   ArrowLeft,
 } from "lucide-react";
 import {
@@ -29,233 +27,109 @@ import {
 import { REAL_PROJECTS_DATA, ProjectItem } from "@/data/projects";
 
 /**
- * Interactive Futuristic Holographic Preview Mockups for each project
+ * High-Resolution Holographic Preview Frame with Real Project Screenshots
  */
-function ProjectLabPreview({ project }: { project: ProjectItem }) {
-  if (project.id === "solarverse") {
-    return (
-      <div className="relative w-full aspect-[16/9] sm:aspect-[21/9] rounded-xl bg-background-midnight/90 border border-accent-cyan/30 overflow-hidden flex flex-col justify-between p-4 group-hover:border-accent-cyan/70 transition-all duration-500 shadow-holo-card">
-        {/* Specular scanline */}
-        <div className="absolute inset-0 bg-gradient-to-b from-white/5 via-transparent to-transparent pointer-events-none" />
-        <motion.div
-          animate={{ y: [0, 200, 0] }}
-          transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
-          className="absolute inset-x-0 h-[1.5px] bg-gradient-to-r from-transparent via-accent-cyan to-transparent shadow-[0_0_12px_#42D9F5] pointer-events-none z-10"
-        />
+function ProjectLabPreview({
+  project,
+  isModal = false,
+}: {
+  project: ProjectItem;
+  isModal?: boolean;
+}) {
+  const isRed = project.accent === "red";
+  const borderClass = isRed
+    ? "border-accent-red/40 group-hover:border-accent-red/80 shadow-holo-red"
+    : "border-accent-cyan/35 group-hover:border-accent-cyan/80 shadow-holo-card";
 
-        {/* Top HUD status */}
-        <div className="flex items-center justify-between border-b border-accent-cyan/15 pb-2 font-mono text-[11px] relative z-10">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-accent-cyan shadow-[0_0_8px_#42D9F5] animate-pulse" />
-            <span className="text-white font-bold">{"SOLARVERSE // 3D_SPACE_LAB"}</span>
-          </div>
-          <div className="flex items-center gap-3 text-typography-muted">
-            <span className="text-accent-cyan">AI_VOICE_GUIDE: ONLINE</span>
-            <span className="hidden sm:inline">60 FPS WEBGL</span>
-          </div>
+  return (
+    <div
+      className={`relative w-full rounded-xl bg-background-midnight border ${borderClass} overflow-hidden group transition-all duration-500 ${
+        isModal
+          ? "aspect-[16/10] sm:aspect-[16/9]"
+          : project.featured
+          ? "aspect-[16/10] sm:aspect-[21/9]"
+          : "aspect-[16/10]"
+      }`}
+    >
+      {/* Corner Brackets */}
+      <CornerBrackets variant={isRed ? "red" : "cyan"} size="sm" />
+
+      {/* Top Holographic HUD Bar */}
+      <div className="absolute top-0 inset-x-0 z-20 flex items-center justify-between px-3.5 py-2.5 bg-gradient-to-b from-background-midnight/90 via-background-midnight/70 to-transparent border-b border-white/10 font-mono text-[10px] sm:text-[11px] backdrop-blur-sm">
+        <div className="flex items-center gap-2">
+          <span
+            className={`w-2 h-2 rounded-full animate-pulse ${
+              isRed
+                ? "bg-accent-red shadow-[0_0_8px_#FF303B]"
+                : "bg-accent-cyan shadow-[0_0_8px_#42D9F5]"
+            }`}
+          />
+          <span className="text-white font-bold tracking-wider">
+            {`SYS://${project.id.toUpperCase().replace(/-/g, "_")}`}
+          </span>
         </div>
 
-        {/* Central Planetary Orbital Visual Simulation */}
-        <div className="relative flex-1 flex items-center justify-center my-3 overflow-hidden">
-          {/* Central Sun */}
-          <div className="relative w-16 h-16 rounded-full bg-gradient-to-tr from-white via-accent-cyan to-white/90 shadow-[0_0_35px_rgba(66,217,245,0.7)] flex items-center justify-center animate-pulse">
-            <div className="w-8 h-8 rounded-full border border-white/40 animate-ping" />
-          </div>
-
-          {/* Orbit Ring 1 (Inner Planet) */}
-          <div className="absolute w-44 h-44 rounded-full border border-accent-cyan/30 animate-[spin_20s_linear_infinite]">
-            <span className="absolute top-0 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-accent-cyan shadow-[0_0_8px_#42D9F5]" />
-          </div>
-
-          {/* Orbit Ring 2 (Outer Planet with Moon) */}
-          <div className="absolute w-72 h-72 rounded-full border border-dashed border-accent-cyan/20 animate-[spin_32s_linear_infinite_reverse]">
-            <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-1">
-              <span className="w-3.5 h-3.5 rounded-full bg-white shadow-[0_0_8px_#FFFFFF]" />
-              <span className="w-1.5 h-1.5 rounded-full bg-accent-cyan" />
-            </div>
-          </div>
-
-          {/* Telemetry coordinate box */}
-          <div className="absolute bottom-1 right-2 px-2.5 py-1 rounded bg-background-midnight/80 border border-white/10 font-mono text-[10px] text-typography-muted">
-            CAMERA_POS: [0.0, 12.4, 45.0]
-          </div>
-        </div>
-
-        {/* Bottom Specs */}
-        <div className="flex items-center justify-between pt-2 border-t border-white/5 font-mono text-[10px] text-typography-muted relative z-10">
-          <span>ORBITAL_SIMULATION: KINEMATIC</span>
-          <span className="text-accent-cyan flex items-center gap-1">
-            EXPLORE SOLAR SYSTEM <ArrowUpRight className="w-3 h-3" />
+        <div className="flex items-center gap-2 sm:gap-3 text-typography-muted">
+          <span
+            className={
+              isRed ? "text-accent-red font-semibold" : "text-accent-cyan font-semibold"
+            }
+          >
+            {project.badge.toUpperCase()}
+          </span>
+          <span className="hidden sm:inline px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[9px] text-white">
+            {project.telemetry.metrics}
           </span>
         </div>
       </div>
-    );
-  }
 
-  if (project.id === "akshath-enterprise-engine") {
-    return (
-      <div className="relative w-full aspect-[16/10] rounded-xl bg-background-midnight/90 border border-accent-cyan/25 overflow-hidden flex flex-col justify-between p-4 group-hover:border-accent-cyan/60 transition-all duration-500 shadow-holo-card">
-        {/* Top HUD */}
-        <div className="flex items-center justify-between border-b border-accent-cyan/15 pb-2 font-mono text-[11px]">
-          <div className="flex items-center gap-2">
-            <BarChart3 className="w-3.5 h-3.5 text-accent-cyan" />
-            <span className="text-white font-bold">{"ENTERPRISE_ANALYTICS // HUD"}</span>
-          </div>
-          <span className="text-emerald-400 font-bold">LIVE TELEMETRY</span>
-        </div>
-
-        {/* Real-Time Data Visualization Grid */}
-        <div className="my-2 space-y-2.5">
-          <div className="grid grid-cols-3 gap-2">
-            <div className="p-2 rounded bg-background-navy/50 border border-accent-cyan/20 text-center font-mono">
-              <span className="block text-[9px] text-typography-muted">QUERY SPEED</span>
-              <span className="text-xs text-accent-cyan font-bold">12ms</span>
-            </div>
-            <div className="p-2 rounded bg-background-navy/50 border border-white/10 text-center font-mono">
-              <span className="block text-[9px] text-typography-muted">THROUGHPUT</span>
-              <span className="text-xs text-white font-bold">2.4M evt/s</span>
-            </div>
-            <div className="p-2 rounded bg-background-navy/50 border border-accent-cyan/20 text-center font-mono">
-              <span className="block text-[9px] text-typography-muted">SYSTEM LOAD</span>
-              <span className="text-xs text-emerald-400 font-bold">24%</span>
-            </div>
-          </div>
-
-          {/* Simulated Frequency Waveform Bars */}
-          <div className="p-3 rounded-lg bg-background-midnight/90 border border-white/5 space-y-2">
-            <div className="flex justify-between text-[10px] font-mono text-typography-muted">
-              <span>METRIC_BANDWIDTH</span>
-              <span className="text-accent-cyan">OPTIMAL</span>
-            </div>
-            <div className="flex items-end gap-1.5 h-12 w-full pt-1">
-              {[40, 65, 30, 85, 95, 60, 45, 90, 75, 55, 80, 100, 70, 85].map((val, idx) => (
-                <div
-                  key={idx}
-                  className="flex-1 bg-accent-cyan/30 rounded-t border-t border-accent-cyan transition-all duration-300 hover:bg-accent-cyan"
-                  style={{ height: `${val}%` }}
-                />
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="flex items-center justify-between pt-2 border-t border-white/5 font-mono text-[10px] text-typography-muted">
-          <span>GLASSMORPHISM ENTERPRISE UI</span>
-          <span className="text-accent-cyan">VIEW DASHBOARD →</span>
-        </div>
-      </div>
-    );
-  }
-
-  if (project.id === "resumeai") {
-    return (
-      <div className="relative w-full aspect-[16/10] rounded-xl bg-background-midnight/90 border border-accent-cyan/25 overflow-hidden flex flex-col justify-between p-4 group-hover:border-accent-cyan/60 transition-all duration-500 shadow-holo-card">
-        {/* Top HUD */}
-        <div className="flex items-center justify-between border-b border-accent-cyan/15 pb-2 font-mono text-[11px]">
-          <div className="flex items-center gap-2">
-            <FileText className="w-3.5 h-3.5 text-accent-cyan" />
-            <span className="text-white font-bold">{"RESUME_AI // ATS_SCANNER"}</span>
-          </div>
-          <Badge variant="cyan" className="text-[10px]">
-            50+ TEMPLATES
-          </Badge>
-        </div>
-
-        {/* ATS Document Scanner Simulation */}
-        <div className="my-2 p-3 rounded-lg bg-background-navy/40 border border-accent-cyan/20 space-y-2.5 relative">
-          <div className="flex items-center justify-between font-mono text-xs">
-            <span className="text-typography-secondary">ATS MATCH SCORE:</span>
-            <span className="text-accent-cyan font-bold text-sm">98.4% MATCH</span>
-          </div>
-
-          {/* Progress bar */}
-          <div className="w-full bg-background-midnight rounded-full h-2 overflow-hidden border border-white/10">
-            <div className="bg-gradient-to-r from-accent-cyan via-white to-accent-cyan h-full rounded-full w-[98%] shadow-holo-cyan" />
-          </div>
-
-          <div className="grid grid-cols-2 gap-2 pt-1 font-mono text-[10px]">
-            <div className="p-1.5 rounded bg-background-midnight/80 border border-white/5">
-              <span className="text-typography-muted block">AI OPTIMIZER</span>
-              <span className="text-white font-semibold">Impact Verbs: +42%</span>
-            </div>
-            <div className="p-1.5 rounded bg-background-midnight/80 border border-white/5">
-              <span className="text-typography-muted block">MOCK INTERVIEW</span>
-              <span className="text-emerald-400 font-semibold">Readiness: High</span>
-            </div>
-          </div>
-        </div>
-
-        <div className="flex items-center justify-between pt-2 border-t border-white/5 font-mono text-[10px] text-typography-muted">
-          <span>{"CAREER PLATFORM // FIREBASE"}</span>
-          <span className="text-accent-cyan">VIEW PLATFORM →</span>
-        </div>
-      </div>
-    );
-  }
-
-  // Disruption Healer
-  return (
-    <div className="relative w-full aspect-[16/9] sm:aspect-[21/9] rounded-xl bg-background-midnight/90 border border-accent-red/35 overflow-hidden flex flex-col justify-between p-4 group-hover:border-accent-red/70 transition-all duration-500 shadow-holo-red">
-      {/* Specular scanline */}
-      <div className="absolute inset-0 bg-gradient-to-b from-white/5 via-transparent to-transparent pointer-events-none" />
+      {/* Holographic Laser Scanner Sweep */}
       <motion.div
-        animate={{ y: [0, 200, 0] }}
-        transition={{ duration: 5, repeat: Infinity, ease: "linear" }}
-        className="absolute inset-x-0 h-[1.5px] bg-gradient-to-r from-transparent via-accent-red to-transparent shadow-[0_0_12px_#FF303B] pointer-events-none z-10"
+        animate={{ y: ["-100%", "200%"] }}
+        transition={{ duration: 4.5, repeat: Infinity, ease: "linear" }}
+        className={`absolute inset-x-0 h-[2px] pointer-events-none z-20 ${
+          isRed
+            ? "bg-gradient-to-r from-transparent via-accent-red to-transparent shadow-[0_0_15px_#FF303B]"
+            : "bg-gradient-to-r from-transparent via-accent-cyan to-transparent shadow-[0_0_15px_#42D9F5]"
+        }`}
       />
 
-      {/* Top HUD */}
-      <div className="flex items-center justify-between border-b border-accent-red/20 pb-2 font-mono text-[11px] relative z-10">
+      {/* Real Project Screenshot Image */}
+      <div className="relative w-full h-full">
+        <Image
+          src={project.image}
+          alt={`${project.title} - ${project.category}`}
+          fill
+          priority={project.featured}
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 75vw, 60vw"
+          className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+        />
+
+        {/* Ambient Glass Gradients for Legibility & Holographic Look */}
+        <div className="absolute inset-0 bg-gradient-to-t from-background-midnight via-transparent to-transparent opacity-80 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-background-midnight/60 via-transparent to-transparent pointer-events-none" />
+      </div>
+
+      {/* Bottom Telemetry HUD Ribbon */}
+      <div className="absolute bottom-0 inset-x-0 z-20 flex items-center justify-between px-3.5 py-2 bg-gradient-to-t from-background-midnight via-background-midnight/80 to-transparent border-t border-white/10 font-mono text-[10px] text-typography-muted backdrop-blur-sm">
         <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-accent-red shadow-[0_0_8px_#FF303B] animate-pulse" />
-          <span className="text-white font-bold">{"DISRUPTION_HEALER // LANGGRAPH_MULTI_AGENT"}</span>
-        </div>
-        <div className="flex items-center gap-3 text-typography-muted">
-          <span className="text-accent-red">AUTONOMOUS AGENTS: 4 ACTIVE</span>
-          <span className="hidden sm:inline">WHAT-IF SIMULATION: READY</span>
-        </div>
-      </div>
-
-      {/* Multi-Agent Network Visual Map */}
-      <div className="relative flex-1 flex flex-col items-center justify-center my-3 overflow-hidden">
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 w-full">
-          <div className="p-2.5 rounded-lg bg-background-navy/60 border border-accent-cyan/30 text-center font-mono">
-            <span className="block text-[9px] text-typography-muted">AGENT 01</span>
-            <span className="text-xs text-white font-bold">Supply Chain</span>
-            <span className="block text-[8px] text-accent-cyan mt-0.5">Disruption Detect</span>
-          </div>
-
-          <div className="p-2.5 rounded-lg bg-background-navy/60 border border-accent-red/40 text-center font-mono shadow-holo-red">
-            <span className="block text-[9px] text-accent-red">AGENT 02</span>
-            <span className="text-xs text-white font-bold">Procurement</span>
-            <span className="block text-[8px] text-accent-red mt-0.5">Vendor Re-route</span>
-          </div>
-
-          <div className="p-2.5 rounded-lg bg-background-navy/60 border border-accent-cyan/30 text-center font-mono">
-            <span className="block text-[9px] text-typography-muted">AGENT 03</span>
-            <span className="text-xs text-white font-bold">Logistics</span>
-            <span className="block text-[8px] text-accent-cyan mt-0.5">Transit Healing</span>
-          </div>
-
-          <div className="p-2.5 rounded-lg bg-background-navy/60 border border-accent-cyan/30 text-center font-mono">
-            <span className="block text-[9px] text-typography-muted">AGENT 04</span>
-            <span className="text-xs text-white font-bold">Inventory</span>
-            <span className="block text-[8px] text-accent-cyan mt-0.5">Buffer Rebalance</span>
-          </div>
+          <span className="text-white font-medium">{project.telemetry.engine}</span>
+          <span className="hidden md:inline text-white/30">•</span>
+          <span className="hidden md:inline text-typography-secondary">
+            {project.telemetry.specialFeature}
+          </span>
         </div>
 
-        <div className="mt-2.5 font-mono text-[10px] text-typography-secondary flex items-center gap-2">
-          <Bot className="w-3.5 h-3.5 text-accent-red animate-pulse" />
-          <span>LANGGRAPH ORCHESTRATION: AUTONOMOUS RECOVERY PROTOCOL ACTIVE</span>
+        <div className="flex items-center gap-1 font-semibold">
+          <span className={isRed ? "text-accent-red" : "text-accent-cyan"}>
+            {isModal ? "LIVE PREVIEW" : "EXPAND CASE STUDY"}
+          </span>
+          <ArrowUpRight
+            className={`w-3 h-3 ${
+              isRed ? "text-accent-red" : "text-accent-cyan"
+            } transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5`}
+          />
         </div>
-      </div>
-
-      {/* Bottom Specs */}
-      <div className="flex items-center justify-between pt-2 border-t border-white/5 font-mono text-[10px] text-typography-muted relative z-10">
-        <span>{"ROLE-BASED WORKSPACES // PYTHON + FASTAPI"}</span>
-        <span className="text-accent-red flex items-center gap-1 font-bold">
-          INSPECT AGENT RECOVERY <ArrowUpRight className="w-3 h-3" />
-        </span>
       </div>
     </div>
   );
@@ -795,7 +669,7 @@ export function ProjectsSection() {
                 </div>
 
                 {/* Visual Preview */}
-                <ProjectLabPreview project={activeModalProject} />
+                <ProjectLabPreview project={activeModalProject} isModal />
 
                 {/* Overview */}
                 <div className="space-y-3">
