@@ -1,6 +1,7 @@
 import { Header } from "@/components/common/Header";
 import { HeroSection } from "@/sections/HeroSection";
 import { AboutSection } from "@/sections/AboutSection";
+import { ProjectsSection } from "@/sections/ProjectsSection";
 import { SkillsSection } from "@/sections/SkillsSection";
 
 export default function Home() {
@@ -14,9 +15,9 @@ export default function Home() {
         <div id="about">
           <AboutSection />
         </div>
+        <ProjectsSection />
         <SkillsSection />
         {/* Navigation targets ready for upcoming phases */}
-        <div id="projects" className="scroll-mt-20" />
         <div id="contact" className="scroll-mt-20" />
       </main>
 
