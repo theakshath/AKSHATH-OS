@@ -12,6 +12,7 @@ const NAV_ITEMS = [
   { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
   { label: "Certifications", href: "#vault" },
+  { label: "Hackathons", href: "#hackathons" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -74,6 +75,12 @@ export function Header() {
             className="px-3 py-1 rounded-full text-xs font-mono text-typography-secondary hover:text-white hover:bg-white/5 transition-all"
           >
             Certifications
+          </a>
+          <a
+            href="#hackathons"
+            className="px-3 py-1 rounded-full text-xs font-mono text-typography-secondary hover:text-white hover:bg-white/5 transition-all"
+          >
+            Hackathons
           </a>
           <a
             href="#contact"

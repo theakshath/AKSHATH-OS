@@ -277,7 +277,36 @@ export function queryKnowledgeBase(rawQuery: string): KnowledgeResponse {
     };
   }
 
-  // 6. What projects has he developed?
+  // 6. Hackathons & Competitions
+  if (
+    query.includes("hackathon") ||
+    query.includes("competition") ||
+    query.includes("hack genesis") ||
+    query.includes("hackering") ||
+    query.includes("rescueai") ||
+    query.includes("rescue ai") ||
+    query.includes("edupilot") ||
+    query.includes("edu pilot") ||
+    query.includes("rootnode") ||
+    query.includes("hack core")
+  ) {
+    return {
+      answer: `Akshath has competed in two prestigious national hackathons in 2026:\n\n1. 🚨 **Hack Genesis 2026** (IEEE Student Branch, KLE Tech, Belagavi • 7–8 Aug 2026)\n   • **Project:** **RescueAI** — AI-powered emergency response and disaster management platform featuring Citizen SOS, live geospatial mapping, incident tracking, and rescue squad dispatch telemetry.\n   • **Team:** RootNode Rebels (Adarsh B A, Akash P, Akash R, Akshath CH).\n   • **Showcase:** https://lnkd.in/dGZph_h8\n\n2. 🎓 **Hackering 2.0** (RVITM, Bengaluru • 8–10 Oct 2026)\n   • **Achievement:** **Final Round Participant** (Selected among 72 teams via technical quiz).\n   • **Project:** **EduPilot AI** — Adaptive learning platform & teacher AI co-pilot with smart PDF learning, interactive AI tutoring, and learning analytics.\n   • **Team:** Hack Core (Akshath CH, Anagha Joshi, Amulya KS, Akash R).\n   • **Live Demo:** https://edupilot-ai-brown.vercel.app/\n\nYou can explore full event cards, project architectures, and authentic participation certificates in the Hackathons section!`,
+      source: "knowledge-base",
+      suggestedFollowUps: [
+        "What projects has he developed?",
+        "What technologies does he use?",
+        "How can I contact him?",
+      ],
+      links: [
+        { label: "Inspect Hackathons Section", url: "#hackathons" },
+        { label: "Launch EduPilot AI", url: "https://edupilot-ai-brown.vercel.app/", icon: "demo" },
+        { label: "View RescueAI Showcase", url: "https://lnkd.in/dGZph_h8", icon: "demo" },
+      ],
+    };
+  }
+
+  // 7. What projects has he developed?
   if (
     query.includes("projects") ||
     query.includes("what has he built") ||
@@ -293,6 +322,7 @@ export function queryKnowledgeBase(rawQuery: string): KnowledgeResponse {
         "Tell me about SolarVerse.",
         "Explain Disruption Healer.",
         "What is ResumeAI?",
+        "What hackathons has he attended?",
       ],
       links: [
         { label: "Browse Projects Deck", url: "#projects" },
@@ -357,7 +387,7 @@ export function queryKnowledgeBase(rawQuery: string): KnowledgeResponse {
     };
   }
 
-  // 9. How can I contact him?
+  // 10. How can I contact him?
   if (
     query.includes("contact") ||
     query.includes("hire") ||
@@ -403,13 +433,13 @@ export function queryKnowledgeBase(rawQuery: string): KnowledgeResponse {
 
   // Default fallback answer (clean, helpful, grounded)
   return {
-    answer: `I am **AKSHATH.OS**, the AI Assistant for Akshath CH. I can provide verified insights regarding:\n\n• **Akshath's background & philosophy** as a Creative Frontend Developer based in Davangere, Karnataka, India\n• **Flagship Projects:** SolarVerse, Akshath Enterprise Engine, ResumeAI, and Disruption Healer\n• **Technical Stack:** Next.js, React, Three.js, TypeScript, Python, LangGraph, and Tailwind CSS\n• **Contact & Collaboration Details**\n\nWhat would you like to explore?`,
+    answer: `I am **AKSHATH.OS**, the AI Assistant for Akshath CH. I can provide verified insights regarding:\n\n• **Akshath's background & philosophy** as a Creative Frontend Developer based in Davangere, Karnataka, India\n• **Flagship Projects:** SolarVerse, Akshath Enterprise Engine, ResumeAI, and Disruption Healer\n• **National Hackathons:** Hack Genesis 2026 (*RescueAI*) & Hackering 2.0 (*EduPilot AI*)\n• **Technical Stack:** Next.js, React, Three.js, TypeScript, Python, LangGraph, and Tailwind CSS\n• **Verifiable Certifications & Badges** in the Vault\n• **Contact & Collaboration Details**\n\nWhat would you like to explore?`,
     source: "knowledge-base",
     suggestedFollowUps: [
       "Tell me about Akshath.",
+      "What hackathons has he attended?",
       "What projects has he developed?",
       "What technologies does he use?",
-      "How can I contact him?",
     ],
   };
 }
