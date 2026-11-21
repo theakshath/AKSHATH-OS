@@ -1,0 +1,81 @@
+import { ContactMethodItem } from "@/types/contact";
+
+export const CONTACT_CONFIG = {
+  name: "Akshath CH",
+  title: "Creative Frontend Developer",
+  location: "Davangere, Karnataka, India",
+  timezone: "IST (UTC+5:30)",
+  email: "akshathch567@gmail.com",
+  phone: "+91 77609 90562",
+  phoneRaw: "917760990562",
+  linkedinUrl: "https://www.linkedin.com/in/akshath-ch-8a0b19384",
+  githubUrl: "https://github.com/akshath",
+  whatsappUrl: "https://wa.me/917760990562?text=Hi%20Akshath,%20I%20came%20across%20your%20portfolio%20and%20would%20love%20to%20connect!",
+  resumeUrl: "/resume.pdf",
+
+  // Explicit configuration flag for collaboration status
+  isAvailableForCollaboration: true,
+  availabilityStatus: "Available for Collaboration",
+  availabilitySubtext: "Open to creative frontend roles, full-stack collaboration, and freelance opportunities.",
+
+  responseTime: "< 24 Hours",
+  channelSignal: "SIGNAL ACTIVE // HIGH FREQUENCY",
+};
+
+export const CONTACT_METHODS: ContactMethodItem[] = [
+  {
+    id: "email",
+    label: "Direct Email",
+    value: CONTACT_CONFIG.email,
+    displayValue: CONTACT_CONFIG.email,
+    iconName: "Mail",
+    actionType: "copy",
+    url: `mailto:${CONTACT_CONFIG.email}`,
+    accent: "cyan",
+    description: "Primary channel for professional opportunities & inquiries",
+  },
+  {
+    id: "linkedin",
+    label: "LinkedIn Network",
+    value: CONTACT_CONFIG.linkedinUrl,
+    displayValue: "linkedin.com/in/akshath-ch",
+    iconName: "Linkedin",
+    actionType: "link",
+    url: CONTACT_CONFIG.linkedinUrl,
+    accent: "cyan",
+    description: "Professional profile, industry updates & recommendations",
+  },
+  {
+    id: "github",
+    label: "GitHub Repositories",
+    value: CONTACT_CONFIG.githubUrl,
+    displayValue: "github.com/akshath",
+    iconName: "Github",
+    actionType: "link",
+    url: CONTACT_CONFIG.githubUrl,
+    accent: "cyan",
+    description: "Open source contributions, codebase commits & live projects",
+  },
+  {
+    id: "whatsapp",
+    label: "WhatsApp Direct",
+    value: CONTACT_CONFIG.phone,
+    displayValue: "+91 77609 90562",
+    iconName: "MessageSquare",
+    actionType: "link",
+    url: CONTACT_CONFIG.whatsappUrl,
+    accent: "cyan",
+    description: "Instant messaging for urgent sprints & collaborative inquiries",
+  },
+  {
+    id: "resume",
+    label: "Verified Resume PDF",
+    value: CONTACT_CONFIG.resumeUrl,
+    displayValue: "Akshath_CH_Resume.pdf",
+    iconName: "FileText",
+    actionType: "resumeModal",
+    url: CONTACT_CONFIG.resumeUrl,
+    accent: "red",
+    description: "Official credential summary & engineering dossier",
+  },
+];

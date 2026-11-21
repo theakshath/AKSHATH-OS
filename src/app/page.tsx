@@ -6,6 +6,7 @@ import { SkillsSection } from "@/sections/SkillsSection";
 import { CertificationsSection } from "@/sections/CertificationsSection";
 import { HackathonsSection } from "@/sections/HackathonsSection";
 import { CollaborationSection } from "@/sections/CollaborationSection";
+import { ContactSection } from "@/sections/ContactSection";
 import { AIAssistant } from "@/components/assistant/AIAssistant";
 
 export default function Home() {
@@ -24,8 +25,7 @@ export default function Home() {
         <CertificationsSection />
         <HackathonsSection />
         <CollaborationSection />
-        {/* Navigation target for contact links */}
-        <div id="contact" className="scroll-mt-20" />
+        <ContactSection />
       </main>
 
       {/* Floating Holographic AI Portfolio Assistant */}
