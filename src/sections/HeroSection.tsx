@@ -83,16 +83,15 @@ export function HeroSection() {
                 </HoloButton>
               </a>
 
-              <button onClick={() => openRecruiter("resume")}>
-                <HoloButton
-                  variant="outline"
-                  size="lg"
-                  magnetic
-                  icon={<Download className="w-4 h-4" />}
-                >
-                  Download Resume
-                </HoloButton>
-              </button>
+              <HoloButton
+                onClick={() => openRecruiter("resume")}
+                variant="outline"
+                size="lg"
+                magnetic
+                icon={<Download className="w-4 h-4" />}
+              >
+                Download Resume
+              </HoloButton>
             </div>
 
             {/* Live Holographic Workspace Telemetry Specs */}

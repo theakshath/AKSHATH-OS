@@ -238,16 +238,15 @@ export function AboutSection() {
                     STATUS: <span className="text-accent-cyan font-bold">READY TO DEPLOY</span>
                   </span>
                   <div className="flex items-center gap-3">
-                    <button onClick={() => openRecruiter("resume")}>
-                      <HoloButton
-                        variant="primary"
-                        size="sm"
-                        glow
-                        icon={<Download className="w-3.5 h-3.5" />}
-                      >
-                        Download Resume
-                      </HoloButton>
-                    </button>
+                    <HoloButton
+                      onClick={() => openRecruiter("resume")}
+                      variant="primary"
+                      size="sm"
+                      glow
+                      icon={<Download className="w-3.5 h-3.5" />}
+                    >
+                      Download Resume
+                    </HoloButton>
                     <a href="#contact">
                       <HoloButton
                         variant="outline"
