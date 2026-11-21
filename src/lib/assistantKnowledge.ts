@@ -415,7 +415,33 @@ export function queryKnowledgeBase(rawQuery: string): KnowledgeResponse {
     };
   }
 
-  // 11. How can I contact him?
+  // 11. Collaboration Hub
+  if (
+    query.includes("collab") ||
+    query.includes("partner") ||
+    query.includes("freelance") ||
+    query.includes("start a project") ||
+    query.includes("find a teammate") ||
+    query.includes("mentorship") ||
+    query.includes("proposal") ||
+    query.includes("hire akshath")
+  ) {
+    return {
+      answer: `You can initiate a direct partnership through the **AKSHATH.OS Collaboration Hub** across 6 specialized categories:\n\n1. 🚀 **Start a Project:** 0-to-1 build of modern web platforms and AI apps.\n2. 👥 **Find a Teammate:** Form cross-functional squads for product incubation.\n3. 🏆 **Hackathon Collaboration:** Team up for national 24–36hr competitive sprints.\n4. 🌐 **Open Source Collaboration:** Co-author developer tooling and UI packages.\n5. 💼 **Freelance Opportunities:** Contract creative frontend engineering and 3D web.\n6. 🎓 **Learning and Mentorship:** Technical deep-dives and student knowledge exchange.\n\nAll submissions are server-validated with spam protection and transmitted directly to Akshath!`,
+      source: "knowledge-base",
+      suggestedFollowUps: [
+        "What projects has he developed?",
+        "What technologies does he use?",
+        "How can I contact him?",
+      ],
+      links: [
+        { label: "Open Collaboration Hub (#collaboration)", url: "#collaboration" },
+        { label: "Go to Contact (#contact)", url: "#contact", icon: "contact" },
+      ],
+    };
+  }
+
+  // 12. How can I contact him?
   if (
     query.includes("contact") ||
     query.includes("hire") ||

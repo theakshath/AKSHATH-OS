@@ -5,6 +5,7 @@ import { ProjectsSection } from "@/sections/ProjectsSection";
 import { SkillsSection } from "@/sections/SkillsSection";
 import { CertificationsSection } from "@/sections/CertificationsSection";
 import { HackathonsSection } from "@/sections/HackathonsSection";
+import { CollaborationSection } from "@/sections/CollaborationSection";
 import { AIAssistant } from "@/components/assistant/AIAssistant";
 
 export default function Home() {
@@ -22,7 +23,8 @@ export default function Home() {
         <SkillsSection />
         <CertificationsSection />
         <HackathonsSection />
-        {/* Navigation targets ready for upcoming phases */}
+        <CollaborationSection />
+        {/* Navigation target for contact links */}
         <div id="contact" className="scroll-mt-20" />
       </main>
 
