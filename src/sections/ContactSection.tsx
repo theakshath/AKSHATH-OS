@@ -22,7 +22,7 @@ export function ContactSection() {
         </h2>
 
         <p className="font-mono text-xs sm:text-sm text-typography-secondary max-w-2xl mx-auto leading-relaxed">
-          Establish direct communication with Akshath CH. Connect via direct email, WhatsApp chat, professional social links, or transmit a secure message through the terminal.
+          Establish direct communication with Akshath CH. Connect via direct email, professional social profiles, or transmit a secure message through the terminal.
         </p>
       </div>
 

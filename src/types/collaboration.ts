@@ -3,8 +3,7 @@ export type CollaborationCategoryId =
   | "find-teammate"
   | "hackathon"
   | "open-source"
-  | "freelance"
-  | "mentorship";
+  | "internship";
 
 export interface CollaborationCategory {
   id: CollaborationCategoryId;

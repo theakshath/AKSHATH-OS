@@ -22,7 +22,7 @@ export function CollaborationSection() {
         </h2>
 
         <p className="font-mono text-xs sm:text-sm text-typography-secondary max-w-2xl mx-auto leading-relaxed">
-          Explore all 6 collaboration pathways in a single unified command frame. Select what you want to collaborate on below to configure the mission blueprint and transmit your proposal.
+          Explore collaboration pathways in a single unified command frame. Select what you want to collaborate on below to configure the mission blueprint and transmit your proposal.
         </p>
       </div>
 

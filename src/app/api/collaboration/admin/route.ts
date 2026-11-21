@@ -9,8 +9,45 @@ const OWNER_ADMIN_KEY = process.env.COLLAB_ADMIN_KEY || "akshath-admin-2026";
 function authenticate(req: NextRequest, bodyKey?: string): boolean {
   const headerKey = req.headers.get("x-admin-key");
   const bearer = req.headers.get("authorization")?.replace("Bearer ", "");
-  const key = bodyKey || headerKey || bearer;
+  const queryKey = req.nextUrl.searchParams.get("key");
+  const key = bodyKey || headerKey || bearer || queryKey;
   return Boolean(key && key === OWNER_ADMIN_KEY);
+}
+
+export async function GET(req: NextRequest) {
+  try {
+    if (!authenticate(req)) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: "Unauthorized access: Invalid owner passkey.",
+        },
+        { status: 401 }
+      );
+    }
+
+    const submissions = getAllSubmissions();
+
+    const stats = {
+      total: submissions.length,
+      new: submissions.filter((s) => s.status === "new").length,
+      reviewed: submissions.filter((s) => s.status === "reviewed").length,
+      contacted: submissions.filter((s) => s.status === "contacted").length,
+      archived: submissions.filter((s) => s.status === "archived").length,
+    };
+
+    return NextResponse.json({
+      success: true,
+      stats,
+      submissions,
+    });
+  } catch (error) {
+    console.error("Admin fetch API error:", error);
+    return NextResponse.json(
+      { success: false, error: "Server error fetching submissions." },
+      { status: 500 }
+    );
+  }
 }
 
 /**

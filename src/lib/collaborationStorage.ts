@@ -17,8 +17,7 @@ export const VALID_CATEGORIES = [
   "Find a Teammate",
   "Hackathon Collaboration",
   "Open Source Collaboration",
-  "Freelance Opportunities",
-  "Learning and Mentorship",
+  "Internship Opportunities",
 ] as const;
 
 export function mapCategoryToId(category: string): CollaborationCategoryId {
@@ -27,8 +26,7 @@ export function mapCategoryToId(category: string): CollaborationCategoryId {
   if (norm.includes("teammate")) return "find-teammate";
   if (norm.includes("hackathon")) return "hackathon";
   if (norm.includes("open source")) return "open-source";
-  if (norm.includes("freelance")) return "freelance";
-  return "mentorship";
+  return "internship";
 }
 
 /**

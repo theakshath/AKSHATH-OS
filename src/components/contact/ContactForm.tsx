@@ -8,6 +8,7 @@ import {
   RefreshCw,
   Sparkles,
   Terminal,
+  Mail,
 } from "lucide-react";
 import { ContactFormValues, ContactFormErrors } from "@/types/contact";
 
@@ -26,6 +27,9 @@ export function ContactForm() {
     id: string;
     createdAt: string;
     message: string;
+    mailtoUrl?: string;
+    emailDispatched?: boolean;
+    emailReason?: string;
   } | null>(null);
   const [apiError, setApiError] = useState<string | null>(null);
 
@@ -87,6 +91,9 @@ export function ContactForm() {
         id: data.messageId,
         createdAt: data.createdAt || new Date().toISOString(),
         message: data.message,
+        mailtoUrl: data.mailtoUrl,
+        emailDispatched: data.emailDispatched,
+        emailReason: data.emailReason,
       });
       setIsSubmitting(false);
     } catch (err) {
@@ -146,20 +153,52 @@ export function ContactForm() {
               <span className="text-white">{formData.subject}</span>
             </div>
             <div className="flex justify-between">
+              <span className="text-typography-muted">Target Inbox:</span>
+              <span className="text-accent-cyan font-bold">akshathch567@gmail.com</span>
+            </div>
+            <div className="flex justify-between">
               <span className="text-typography-muted">Timestamp:</span>
               <span className="text-typography-secondary">
                 {new Date(submissionSuccess.createdAt).toLocaleString()}
               </span>
             </div>
+
+            {submissionSuccess.emailDispatched ? (
+              <div className="mt-2 p-2 rounded bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-[11px] flex items-center gap-1.5">
+                <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                <span>Delivered directly to Akshath&apos;s Gmail inbox.</span>
+              </div>
+            ) : (
+              <div className="mt-2 p-2 rounded bg-accent-cyan/10 border border-accent-cyan/25 text-accent-cyan text-[11px] space-y-1">
+                <div className="flex items-center gap-1 font-bold">
+                  <Mail className="w-3.5 h-3.5" />
+                  <span>Direct Email Backup:</span>
+                </div>
+                <p className="text-[10px] text-typography-secondary">
+                  Click below to open your email client pre-addressed to <strong>akshathch567@gmail.com</strong>.
+                </p>
+              </div>
+            )}
           </div>
 
-          <button
-            type="button"
-            onClick={handleReset}
-            className="px-6 py-2.5 rounded-lg bg-accent-cyan text-background-midnight font-mono text-xs font-bold hover:bg-accent-cyan/90 transition-all shadow-[0_0_15px_rgba(66,217,245,0.25)]"
-          >
-            Transmit Another Message
-          </button>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            {submissionSuccess.mailtoUrl && (
+              <a
+                href={submissionSuccess.mailtoUrl}
+                className="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/50 text-emerald-400 font-mono text-xs font-bold transition-all flex items-center justify-center gap-2"
+              >
+                <Mail className="w-4 h-4" />
+                <span>Send Copy from My Email App</span>
+              </a>
+            )}
+            <button
+              type="button"
+              onClick={handleReset}
+              className="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-accent-cyan text-background-midnight font-mono text-xs font-bold hover:bg-accent-cyan/90 transition-all shadow-[0_0_15px_rgba(66,217,245,0.25)]"
+            >
+              Transmit Another Message
+            </button>
+          </div>
         </div>
       ) : (
         /* INTERACTIVE TRANSMISSION FORM */

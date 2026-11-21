@@ -114,13 +114,11 @@ export const PORTFOLIO_FACTS = {
   contact: {
     location: "Davangere, Karnataka, India",
     email: "akshathch567@gmail.com",
-    phone: "+91 77609 90562",
-    whatsappUrl: "https://wa.me/917760990562",
     linkedinUrl: "https://www.linkedin.com/in/akshath-ch-8a0b19384",
     githubUrl: "https://github.com/akshath",
     portfolioSection: "#contact",
     resumeLink: "/resume.pdf",
-    status: "Open to creative frontend roles, full-stack collaboration, and freelance opportunities.",
+    status: "Open to creative frontend roles, full-stack collaboration, and internship opportunities.",
   },
 };
 
@@ -156,7 +154,6 @@ VERIFIED FACTS:
   - Tools: Git, GitHub, VS Code
 - Contact:
   - Email: akshathch567@gmail.com
-  - WhatsApp / Phone: +91 77609 90562
   - LinkedIn: https://www.linkedin.com/in/akshath-ch-8a0b19384
   - GitHub: https://github.com/akshath
   - Location: Davangere, Karnataka, India
@@ -457,16 +454,14 @@ export function queryKnowledgeBase(rawQuery: string): KnowledgeResponse {
     query.includes("contact") ||
     query.includes("hire") ||
     query.includes("email") ||
-    query.includes("whatsapp") ||
     query.includes("reach") ||
     query.includes("location") ||
-    query.includes("phone") ||
     query.includes("where is he") ||
     query.includes("message") ||
     query.includes("connect")
   ) {
     return {
-      answer: `You can connect directly with **Akshath CH** via the **Advanced Contact Console**:\n\n- 📧 **Direct Email:** [akshathch567@gmail.com](mailto:akshathch567@gmail.com) (1-click copy available in Console)\n- 💬 **WhatsApp Direct:** [+91 77609 90562](https://wa.me/917760990562)\n- 💼 **LinkedIn:** [linkedin.com/in/akshath-ch](https://www.linkedin.com/in/akshath-ch-8a0b19384)\n- 🐙 **GitHub:** [github.com/akshath](https://github.com/akshath)\n- 📍 **Location:** Davangere, Karnataka, India (IST / UTC+5:30)\n- ⚡ **Status:** Active & Available for Collaboration\n- 📄 **Resume:** Official PDF available for preview and download.\n\nYou can also transmit a direct encrypted message through the interactive terminal in the Contact section!`,
+      answer: `You can connect directly with **Akshath CH** via the **Advanced Contact Console**:\n\n- 📧 **Direct Email:** [akshathch567@gmail.com](mailto:akshathch567@gmail.com) (1-click copy available in Console)\n- 💼 **LinkedIn:** [linkedin.com/in/akshath-ch](https://www.linkedin.com/in/akshath-ch-8a0b19384)\n- 🐙 **GitHub:** [github.com/akshath](https://github.com/akshath)\n- 📍 **Location:** Davangere, Karnataka, India (IST / UTC+5:30)\n- ⚡ **Status:** Active & Available for Collaboration (Open to Internship Opportunities & Full-Stack Projects)\n- 📄 **Resume:** Official PDF available for preview and download.\n\nYou can also transmit a direct message through the interactive terminal in the Contact section!`,
       source: "knowledge-base",
       suggestedFollowUps: [
         "Tell me about Akshath.",
@@ -475,7 +470,7 @@ export function queryKnowledgeBase(rawQuery: string): KnowledgeResponse {
       ],
       links: [
         { label: "Open Contact Console", url: "#contact", icon: "contact" },
-        { label: "WhatsApp Direct", url: "https://wa.me/917760990562" },
+        { label: "LinkedIn Network", url: "https://www.linkedin.com/in/akshath-ch-8a0b19384" },
         { label: "Download Resume", url: "/resume.pdf", icon: "resume" },
       ],
     };

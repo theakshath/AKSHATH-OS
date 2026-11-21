@@ -5,6 +5,7 @@ import {
   sanitizeString,
 } from "@/lib/contactStorage";
 import { ContactFormValues } from "@/types/contact";
+import { sendContactMessageEmail, buildContactMailto } from "@/lib/emailService";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -81,12 +82,26 @@ export async function POST(req: NextRequest) {
       message,
     });
 
+    // 6. Attempt direct email delivery to Akshath CH (akshathch567@gmail.com)
+    const emailResult = await sendContactMessageEmail(newRecord);
+    const mailtoUrl = buildContactMailto({
+      name,
+      email,
+      subject,
+      message,
+    });
+
     return NextResponse.json(
       {
         success: true,
         messageId: newRecord.id,
         createdAt: newRecord.createdAt,
-        message: "Your message has been securely delivered to Akshath CH.",
+        emailDispatched: emailResult.sent,
+        emailReason: emailResult.reason,
+        mailtoUrl,
+        message: emailResult.sent
+          ? "Your message has been securely delivered to Akshath CH (akshathch567@gmail.com)."
+          : "Your message has been securely recorded to the AKSHATH.OS communication terminal.",
       },
       { status: 201 }
     );

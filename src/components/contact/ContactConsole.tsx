@@ -68,7 +68,7 @@ export function ContactConsole() {
         <div className="flex items-center gap-3">
           <span>EMAIL: akshathch567@gmail.com</span>
           <span>•</span>
-          <span>TEL: +91 77609 90562</span>
+          <span>GITHUB: github.com/akshath</span>
         </div>
       </div>
     </div>

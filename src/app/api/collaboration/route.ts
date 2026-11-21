@@ -7,6 +7,7 @@ import {
   mapCategoryToId,
 } from "@/lib/collaborationStorage";
 import { CollaborationFormValues } from "@/types/collaboration";
+import { sendCollaborationEmail, buildCollaborationMailto } from "@/lib/emailService";
 
 // Basic email regex (RFC 5322 compatible)
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -112,12 +113,30 @@ export async function POST(req: NextRequest) {
       portfolioUrl,
     });
 
+    // 6. Attempt direct email delivery to Akshath CH (akshathch567@gmail.com)
+    const emailResult = await sendCollaborationEmail(newRecord);
+    const mailtoUrl = buildCollaborationMailto({
+      fullName,
+      email,
+      category,
+      projectTitle,
+      description,
+      requiredSkills,
+      expectedTimeline,
+      portfolioUrl,
+    });
+
     return NextResponse.json(
       {
         success: true,
         submissionId: newRecord.id,
         createdAt: newRecord.createdAt,
-        message: "Your collaboration proposal has been securely transmitted to AKSHATH.OS.",
+        emailDispatched: emailResult.sent,
+        emailReason: emailResult.reason,
+        mailtoUrl,
+        message: emailResult.sent
+          ? "Your collaboration proposal has been securely logged and forwarded to Akshath CH (akshathch567@gmail.com)."
+          : "Your collaboration proposal has been securely saved to the AKSHATH.OS registry.",
       },
       { status: 201 }
     );

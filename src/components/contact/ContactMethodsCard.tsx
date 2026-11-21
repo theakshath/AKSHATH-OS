@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import {
   Mail,
-  MessageSquare,
   FileText,
   Copy,
   Check,
@@ -108,28 +107,6 @@ export function ContactMethodsCard() {
           </button>
         </div>
 
-        {/* WhatsApp Direct */}
-        <a
-          href={CONTACT_CONFIG.whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="p-4 rounded-xl bg-background-navy/50 border border-white/15 hover:border-emerald-500/50 transition-all flex items-center justify-between gap-3 group"
-        >
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-center text-emerald-400 shrink-0">
-              <MessageSquare className="w-5 h-5" />
-            </div>
-            <div className="min-w-0">
-              <span className="text-[10px] font-mono text-typography-muted uppercase block">
-                WHATSAPP DIRECT CHAT
-              </span>
-              <span className="font-mono text-xs sm:text-sm font-semibold text-white group-hover:text-emerald-400 transition-colors">
-                {CONTACT_CONFIG.phone}
-              </span>
-            </div>
-          </div>
-          <ExternalLink className="w-4 h-4 text-typography-muted group-hover:text-emerald-400 transition-colors shrink-0" />
-        </a>
 
         {/* LinkedIn Profile */}
         <a
