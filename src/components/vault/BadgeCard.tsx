@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import {
   Trophy,
@@ -107,9 +108,21 @@ export function BadgeCard({ badge, onSelect }: BadgeCardProps) {
       <div className="flex items-start justify-between gap-3 mb-4">
         {/* Hexagonal-Styled Icon Anchor */}
         <div
-          className={`w-12 h-12 rounded-xl flex items-center justify-center border ${tierStyles.glow} shadow-sm group-hover:scale-110 transition-transform duration-300`}
+          className={`w-12 h-12 rounded-xl flex items-center justify-center border ${tierStyles.glow} shadow-sm group-hover:scale-110 transition-transform duration-300 relative overflow-hidden bg-black/40`}
         >
-          {renderIcon()}
+          {badge.image ? (
+            <div className="relative w-full h-full p-1">
+              <Image
+                src={badge.image}
+                alt={badge.title}
+                fill
+                sizes="48px"
+                className="object-contain"
+              />
+            </div>
+          ) : (
+            renderIcon()
+          )}
         </div>
 
         {/* Tier & Metrics Badge */}
@@ -156,3 +169,4 @@ export function BadgeCard({ badge, onSelect }: BadgeCardProps) {
     </motion.div>
   );
 }
+

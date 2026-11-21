@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   X,
@@ -151,12 +152,24 @@ export function BadgeModal({ badge, onClose }: BadgeModalProps) {
           {/* Modal Body */}
           <div className="p-6 space-y-6 text-center">
             {/* Holographic Glowing Emblem */}
-            <div className="relative mx-auto w-24 h-24 rounded-2xl flex items-center justify-center bg-black/60 border-2 border-accent-cyan/40 shadow-[0_0_35px_rgba(0,255,136,0.3)]">
-              <div
-                className={`w-20 h-20 rounded-xl flex items-center justify-center ${tierTheme.bg} border ${tierTheme.border} ${tierTheme.text}`}
-              >
-                {renderIcon()}
-              </div>
+            <div className="relative mx-auto w-28 h-28 rounded-2xl flex items-center justify-center bg-black/60 border-2 border-accent-cyan/40 shadow-[0_0_35px_rgba(0,255,136,0.3)] overflow-hidden">
+              {badge.image ? (
+                <div className="relative w-full h-full p-2">
+                  <Image
+                    src={badge.image}
+                    alt={badge.title}
+                    fill
+                    sizes="112px"
+                    className="object-contain"
+                  />
+                </div>
+              ) : (
+                <div
+                  className={`w-20 h-20 rounded-xl flex items-center justify-center ${tierTheme.bg} border ${tierTheme.border} ${tierTheme.text}`}
+                >
+                  {renderIcon()}
+                </div>
+              )}
             </div>
 
             {/* Title & Issuer */}

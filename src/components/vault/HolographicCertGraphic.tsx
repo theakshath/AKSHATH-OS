@@ -1,7 +1,8 @@
 "use client";
 
-import React from "react";
-import { ShieldCheck, Award, QrCode, Sparkles, CheckCircle2 } from "lucide-react";
+import React, { useState } from "react";
+import Image from "next/image";
+import { ShieldCheck, Award, CheckCircle2, Sparkles } from "lucide-react";
 import { CertificateItem } from "@/data/certifications";
 
 interface HolographicCertGraphicProps {
@@ -15,6 +16,8 @@ export function HolographicCertGraphic({
   className = "",
   zoomScale = 1,
 }: HolographicCertGraphicProps) {
+  const [imageFailed, setImageFailed] = useState(false);
+
   const isEmerald = certificate.accent === "emerald";
   const isRed = certificate.accent === "red";
   const accentBorderColor = isRed
@@ -33,6 +36,56 @@ export function HolographicCertGraphic({
     ? "rgba(0,255,136,0.3)"
     : "rgba(66,217,245,0.3)";
 
+  const hasRealImage = Boolean(certificate.image && !imageFailed);
+
+  // If real certificate image is available
+  if (hasRealImage && certificate.image) {
+    return (
+      <div
+        style={{
+          transform: `scale(${zoomScale})`,
+          transformOrigin: "center center",
+          transition: "transform 0.2s cubic-bezier(0.16, 1, 0.3, 1)",
+        }}
+        className={`relative w-full aspect-[16/11] bg-[#05080D] rounded-xl border-2 ${accentBorderColor} overflow-hidden flex items-center justify-center select-none shadow-[0_0_30px_${accentGlow}] ${className}`}
+      >
+        {/* Certificate Actual Image */}
+        <div className="relative w-full h-full">
+          <Image
+            src={certificate.image}
+            alt={certificate.name}
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            className="object-contain p-1 rounded-lg"
+            priority={false}
+            onError={() => setImageFailed(true)}
+          />
+        </div>
+
+        {/* Holographic Edge Brackets */}
+        <div className="absolute top-2 left-2 w-3 h-3 border-t-2 border-l-2 border-accent-cyan pointer-events-none" />
+        <div className="absolute top-2 right-2 w-3 h-3 border-t-2 border-r-2 border-accent-cyan pointer-events-none" />
+        <div className="absolute bottom-2 left-2 w-3 h-3 border-b-2 border-l-2 border-accent-cyan pointer-events-none" />
+        <div className="absolute bottom-2 right-2 w-3 h-3 border-b-2 border-r-2 border-accent-cyan pointer-events-none" />
+
+        {/* Top-Right Authenticity Stamp */}
+        <div className="absolute top-3 right-3 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-background-midnight/90 border border-accent-cyan/40 text-accent-cyan font-mono text-[10px] font-bold backdrop-blur-md shadow-[0_0_10px_rgba(0,255,136,0.3)]">
+          <ShieldCheck className="w-3 h-3 text-accent-cyan" />
+          <span>{certificate.status}</span>
+        </div>
+
+        {/* Bottom Banner with Issuer & Date */}
+        <div className="absolute bottom-0 inset-x-0 bg-background-midnight/90 backdrop-blur-md px-3 py-1.5 border-t border-white/10 flex items-center justify-between font-mono text-[10px] text-typography-muted">
+          <span className="truncate max-w-[65%] text-white font-medium">
+            {certificate.issuer}
+          </span>
+          <span className="text-accent-cyan font-semibold">{certificate.issueDate}</span>
+        </div>
+      </div>
+    );
+  }
+
+  // Fallback: Cryptographic SVG Holographic Canvas
   return (
     <div
       style={{
@@ -77,7 +130,7 @@ export function HolographicCertGraphic({
               <span className="text-white font-semibold">{certificate.issuer}</span>
             </div>
             <h4 className="font-display text-xs sm:text-sm font-bold text-white tracking-wide">
-              OFFICIAL CERTIFICATE OF COMPLETION
+              OFFICIAL CERTIFICATE
             </h4>
           </div>
         </div>
@@ -89,7 +142,7 @@ export function HolographicCertGraphic({
             <span>{certificate.status}</span>
           </div>
           <span className="font-mono text-[9px] text-typography-muted mt-0.5">
-            CRYPTOGRAPHIC HASH VERIFIED
+            VERIFIED CREDENTIAL
           </span>
         </div>
       </div>
