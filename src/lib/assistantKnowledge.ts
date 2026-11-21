@@ -336,10 +336,15 @@ export function queryKnowledgeBase(rawQuery: string): KnowledgeResponse {
     query.includes("opticode") ||
     query.includes("infosys") ||
     query.includes("ibm") ||
-    query.includes("google")
+    query.includes("google") ||
+    query.includes("gcp") ||
+    query.includes("cloud") ||
+    query.includes("credly") ||
+    query.includes("gemini") ||
+    query.includes("iam")
   ) {
     return {
-      answer: `Akshath's portfolio features a dedicated **Certifications & Achievements Vault** with high-resolution verifiable credentials:\n\n1. 🎮 **Google Game On: Imagine the Impossible** — Product Trial under Google Student Ambassador Program 2026 (AI Game Design with Google Gemini & Nano Banana).\n2. 🏢 **Artificial Intelligence Foundation Certification** — Infosys Springboard (Machine learning workflows, neural networks & industrial AI applications).\n3. 🐍 **Python 101 for Data Science** — IBM / Cognitive Class (Core Python programming, data structures & data analytics pipelines).\n4. 👁️ **AI Fundamentals: Language and Vision in AI** — IBM SkillsBuild (Natural language processing & computer vision systems).\n5. 🚀 **Opticode 2.0** — Department of CSE, Bapuji Institute of Engineering and Technology (Algorithmic problem-solving & competitive coding).\n\nYou can inspect each certificate in the interactive zoomable viewer, copy credential IDs, and verify credentials directly in the Vault!`,
+      answer: `Akshath's portfolio features a dedicated **Certifications & Achievements Vault** with high-resolution verifiable credentials and Credly badges:\n\n• ☁️ **Google Cloud Skill Badges (Credly Verified):**\n  1. **Create Your First Gemini Enterprise Application** (Generative AI on Google Cloud)\n  2. **The Basics of Google Cloud Compute** (Compute Engine & Infrastructure Modernization)\n  3. **Configure Service Accounts and IAM Roles for Google Cloud** (Cloud Security & RBAC)\n  4. **Implement Speech and Language Solutions with Pre-trained APIs** (Cloud Speech API: 3 Ways)\n\n• 🎓 **Industry Certifications & Programs:**\n  5. **Google Game On: Imagine the Impossible** (Google Student Ambassador Program 2026)\n  6. **Artificial Intelligence Foundation Certification** (Infosys Springboard)\n  7. **Python 101 for Data Science** (IBM / Cognitive Class)\n  8. **AI Fundamentals: Language and Vision in AI** (IBM SkillsBuild)\n  9. **Opticode 2.0** (BIET Dept. of CSE)\n\nYou can inspect each credential, zoom into certificates, copy IDs, and verify on Credly or official portals directly in the Vault!`,
       source: "knowledge-base",
       suggestedFollowUps: [
         "What projects has he developed?",
