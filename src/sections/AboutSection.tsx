@@ -34,9 +34,11 @@ import {
   AmbientGlow,
   CornerBrackets,
 } from "@/components/ui";
+import { useRecruiter } from "@/context/RecruiterContext";
 
 export function AboutSection() {
   const [activeTab, setActiveTab] = useState<"code" | "bio">("code");
+  const { openRecruiter } = useRecruiter();
 
   return (
     <section id="about" className="relative py-20 sm:py-28 overflow-hidden bg-background-midnight">
@@ -236,7 +238,7 @@ export function AboutSection() {
                     STATUS: <span className="text-accent-cyan font-bold">READY TO DEPLOY</span>
                   </span>
                   <div className="flex items-center gap-3">
-                    <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
+                    <button onClick={() => openRecruiter("resume")}>
                       <HoloButton
                         variant="primary"
                         size="sm"
@@ -245,7 +247,7 @@ export function AboutSection() {
                       >
                         Download Resume
                       </HoloButton>
-                    </a>
+                    </button>
                     <a href="#contact">
                       <HoloButton
                         variant="outline"

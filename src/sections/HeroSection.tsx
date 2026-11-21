@@ -5,8 +5,10 @@ import { motion } from "framer-motion";
 import { Sparkles, Download, ChevronDown } from "lucide-react";
 import { HoloButton, Badge, AmbientGlow } from "@/components/ui";
 import { CanvasContainer } from "@/components/canvas/CanvasContainer";
+import { useRecruiter } from "@/context/RecruiterContext";
 
 export function HeroSection() {
+  const { openRecruiter } = useRecruiter();
   return (
     <section className="relative min-h-[calc(100vh-4rem)] flex flex-col justify-between overflow-hidden pt-8 pb-12 sm:pt-14 sm:pb-16">
       {/* Background Ambience: Deep Black + Navy with subtle Cyan and Red accents */}
@@ -81,7 +83,7 @@ export function HeroSection() {
                 </HoloButton>
               </a>
 
-              <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
+              <button onClick={() => openRecruiter("resume")}>
                 <HoloButton
                   variant="outline"
                   size="lg"
@@ -90,7 +92,7 @@ export function HeroSection() {
                 >
                   Download Resume
                 </HoloButton>
-              </a>
+              </button>
             </div>
 
             {/* Live Holographic Workspace Telemetry Specs */}

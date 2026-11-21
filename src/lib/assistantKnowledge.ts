@@ -387,7 +387,35 @@ export function queryKnowledgeBase(rawQuery: string): KnowledgeResponse {
     };
   }
 
-  // 10. How can I contact him?
+  // 10. Recruiter Mode, Resume Center & Education
+  if (
+    query.includes("recruiter") ||
+    query.includes("resume") ||
+    query.includes("cv") ||
+    query.includes("education") ||
+    query.includes("college") ||
+    query.includes("university") ||
+    query.includes("biet") ||
+    query.includes("quick view") ||
+    query.includes("hiring")
+  ) {
+    return {
+      answer: `Akshath's portfolio features an integrated **Recruiter Mode & Resume Center** designed for rapid talent evaluation:\n\n• ⚡ **30-Second Quick View:** Executive TL;DR of engineering strengths, primary stack (Next.js 15, Three.js, LangGraph, Python), and target developer roles.\n• 📄 **Resume Center:** Interactive embedded PDF viewer with 1-click verified download, print controls, and zoom inspection.\n• 🎓 **Education:** Bachelor of Technology (B.Tech) in Computer Science & Engineering at **Bapuji Institute of Engineering & Technology (BIET)**, Davangere (2025–Present).\n• 🚀 **Key Achievements:** Finalist at Hackering 2.0 (RVITM), Hack Genesis 2026 (KLE Tech Belagavi), 4 Google Cloud Credly skill badges, and Infosys AI certification.\n\nYou can activate **Recruiter Mode** using the button in the top navigation or click below to launch the Resume Center directly!`,
+      source: "knowledge-base",
+      suggestedFollowUps: [
+        "What projects has he developed?",
+        "What technologies does he use?",
+        "How can I contact him?",
+      ],
+      links: [
+        { label: "Open Recruiter Mode (#recruiter)", url: "#recruiter" },
+        { label: "Launch Resume Center (#resume)", url: "#resume", icon: "resume" },
+        { label: "Download Resume PDF", url: "/resume.pdf", icon: "resume" },
+      ],
+    };
+  }
+
+  // 11. How can I contact him?
   if (
     query.includes("contact") ||
     query.includes("hire") ||
