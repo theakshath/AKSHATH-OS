@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from "next/server";
-import crypto from "crypto";
 import {
   saveContactMessage,
   checkRateLimit,
@@ -95,43 +94,35 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 6. Dispatch email via configured provider (Resend primary, SMTP fallback)
-    const pendingId = `msg_${Date.now()}_${crypto.randomBytes(3).toString("hex")}`;
-    const createdAt = new Date().toISOString();
-
-    const emailResult = await sendContactMessageEmail({
-      id: pendingId,
-      createdAt,
-      name,
-      email,
-      subject,
-      message,
-    });
-
-    // Do NOT report success unless the email provider explicitly confirms acceptance
-    if (!emailResult.sent) {
-      const isUnconfigured = emailResult.reason === "EMAIL_PROVIDER_NOT_CONFIGURED";
-      return NextResponse.json(
-        {
-          success: false,
-          emailDispatched: false,
-          error: isUnconfigured
-            ? "Email delivery service is not configured on the server. Please configure RESEND_API_KEY."
-            : `Email delivery failed: ${emailResult.reason || "Provider rejected the request."}`,
-        },
-        { status: isUnconfigured ? 503 : 502 }
-      );
-    }
-
-    delivered = true;
-
-    // 7. Persist confirmed transmission to server storage
+    // 6. Persist contact message to server storage (Supabase / local fallback) first
     const newRecord = await saveContactMessage({
       name,
       email,
       subject,
       message,
     });
+    delivered = true;
+
+    // 7. Attempt optional email notification (must not fail a saved message)
+    let emailResult: {
+      sent: boolean;
+      provider?: string;
+      providerId?: string;
+      reason?: string;
+    } = { sent: false };
+    try {
+      emailResult = await sendContactMessageEmail({
+        id: newRecord.id,
+        createdAt: newRecord.createdAt,
+        name,
+        email,
+        subject,
+        message,
+      });
+    } catch (emailErr) {
+      console.error("Contact email dispatch failed after DB save:", emailErr);
+      emailResult = { sent: false, reason: "EMAIL_DISPATCH_EXCEPTION" };
+    }
 
     const mailtoUrl = buildContactMailto({
       name,
@@ -145,11 +136,14 @@ export async function POST(req: NextRequest) {
         success: true,
         messageId: newRecord.id,
         createdAt: newRecord.createdAt,
-        emailDispatched: true,
+        emailDispatched: emailResult.sent,
+        emailReason: emailResult.reason,
         provider: emailResult.provider,
         providerId: emailResult.providerId,
         mailtoUrl,
-        message: "Your message has been delivered to Akshath CH's Gmail inbox.",
+        message: emailResult.sent
+          ? "Your message has been saved and delivered to Akshath CH's Gmail inbox."
+          : "Your message has been securely saved to the AKSHATH.OS inbox.",
       },
       { status: 201 }
     );

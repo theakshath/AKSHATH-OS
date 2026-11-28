@@ -255,14 +255,13 @@ export async function POST(req: NextRequest) {
 
     // 5. Duplicate submission check
     const signature = getInquirySignature(mode, data.email, primaryTitle, summaryBody);
-    if (
-      !acquireInquiryLock(signature, {
-        mode,
-        email: data.email,
-        primaryTitle,
-        summaryBody,
-      })
-    ) {
+    const lockAcquired = await acquireInquiryLock(signature, {
+      mode,
+      email: data.email,
+      primaryTitle,
+      summaryBody,
+    });
+    if (!lockAcquired) {
       return NextResponse.json(
         {
           success: false,

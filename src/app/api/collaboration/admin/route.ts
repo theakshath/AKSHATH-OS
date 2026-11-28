@@ -26,7 +26,7 @@ export async function GET(req: NextRequest) {
       );
     }
 
-    const submissions = getAllSubmissions();
+    const submissions = await getAllSubmissions();
 
     const stats = {
       total: submissions.length,
@@ -68,7 +68,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const submissions = getAllSubmissions();
+    const submissions = await getAllSubmissions();
 
     // Calculate quick stats
     const stats = {
@@ -119,7 +119,7 @@ export async function PATCH(req: NextRequest) {
       );
     }
 
-    const updated = updateSubmissionStatus(id, status);
+    const updated = await updateSubmissionStatus(id, status);
     if (!updated) {
       return NextResponse.json(
         { success: false, error: "Submission not found." },

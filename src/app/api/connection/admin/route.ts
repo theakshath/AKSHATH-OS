@@ -58,7 +58,7 @@ export async function GET(req: NextRequest) {
     });
   }
 
-  const inquiries = getAllConnectionInquiries();
+  const inquiries = await getAllConnectionInquiries();
   const stats = {
     total: inquiries.length,
     new: inquiries.filter((i) => i.status === "new").length,
@@ -86,7 +86,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const all = getAllConnectionInquiries();
+    const all = await getAllConnectionInquiries();
     const stats = {
       total: all.length,
       new: all.filter((i) => i.status === "new").length,
@@ -152,7 +152,7 @@ export async function PATCH(req: NextRequest) {
       );
     }
 
-    const updated = updateConnectionInquiry(body.id, {
+    const updated = await updateConnectionInquiry(body.id, {
       status: body.status,
       privateNotes: body.privateNotes,
     });

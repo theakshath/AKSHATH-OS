@@ -20,7 +20,7 @@ export async function GET(req: NextRequest) {
       );
     }
 
-    const messages = getAllMessages();
+    const messages = await getAllMessages();
     const stats = {
       total: messages.length,
       unread: messages.filter((m) => m.status === "unread").length,
@@ -55,7 +55,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const messages = getAllMessages();
+    const messages = await getAllMessages();
     const stats = {
       total: messages.length,
       unread: messages.filter((m) => m.status === "unread").length,
@@ -101,7 +101,7 @@ export async function PATCH(req: NextRequest) {
       );
     }
 
-    const updated = updateMessageStatus(id, status);
+    const updated = await updateMessageStatus(id, status);
     if (!updated) {
       return NextResponse.json(
         { success: false, error: "Message not found." },

@@ -114,7 +114,13 @@ export async function POST(req: NextRequest) {
     });
 
     // 6. Attempt direct email delivery to Akshath CH (akshathch861@gmail.com)
-    const emailResult = await sendCollaborationEmail(newRecord);
+    let emailResult: { sent: boolean; reason?: string } = { sent: false };
+    try {
+      emailResult = await sendCollaborationEmail(newRecord);
+    } catch (emailErr) {
+      console.error("Collaboration email dispatch failed after DB save:", emailErr);
+      emailResult = { sent: false, reason: "EMAIL_DISPATCH_EXCEPTION" };
+    }
     const mailtoUrl = buildCollaborationMailto({
       fullName,
       email,

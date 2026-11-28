@@ -7,6 +7,7 @@ import {
   ConnectionModeId,
   InquiryStatus,
 } from "@/types/connection";
+import { getSupabaseServerClient } from "@/lib/supabaseServer";
 
 const DATA_DIR =
   process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME
@@ -56,6 +57,38 @@ function ensureStorage() {
   }
 }
 
+function mapRowToInquiry(row: Record<string, unknown>): ConnectionInquiryRecord {
+  return {
+    id: String(row.id),
+    createdAt: String(row.created_at),
+    updatedAt: row.updated_at ? String(row.updated_at) : undefined,
+    mode: row.mode as ConnectionModeId,
+    modeTitle: String(row.mode_title),
+    fullName: String(row.full_name),
+    email: String(row.email),
+    primaryTitle: String(row.primary_title),
+    summaryBody: String(row.summary_body),
+    details:
+      (row.details as Record<string, string>) || {},
+    attachment:
+      (row.attachment as ConnectionAttachmentMeta | undefined) || undefined,
+    status: (row.status as InquiryStatus) || "new",
+    privateNotes:
+      typeof row.private_notes === "string" ? row.private_notes : undefined,
+  };
+}
+
+function readLocalInquiries(): ConnectionInquiryRecord[] {
+  try {
+    ensureStorage();
+    const raw = fs.readFileSync(STORAGE_FILE, "utf-8");
+    return JSON.parse(raw) as ConnectionInquiryRecord[];
+  } catch (err) {
+    console.error("Failed to read local connection inquiries:", err);
+    return [];
+  }
+}
+
 export function sanitizeInput(value: string): string {
   return value.replace(/<[^>]*>/g, "").trim();
 }
@@ -74,10 +107,15 @@ export function getInquirySignature(
     .digest("hex");
 }
 
-export function acquireInquiryLock(
+export async function acquireInquiryLock(
   signature: string,
-  meta?: { mode: ConnectionModeId; email: string; primaryTitle: string; summaryBody: string }
-): boolean {
+  meta?: {
+    mode: ConnectionModeId;
+    email: string;
+    primaryTitle: string;
+    summaryBody: string;
+  }
+): Promise<boolean> {
   const now = Date.now();
   for (const [key, ts] of recentSignatures.entries()) {
     if (now - ts > DUPLICATE_WINDOW_MS) {
@@ -89,27 +127,49 @@ export function acquireInquiryLock(
     return false;
   }
 
-  // Also check persisted records on disk so duplicate prevention survives server reloads
   if (meta) {
-    try {
-      const existing = getAllConnectionInquiries();
-      const recentMatch = existing.some((item) => {
-        const age = now - new Date(item.createdAt).getTime();
-        return (
-          age >= 0 &&
-          age < DUPLICATE_WINDOW_MS &&
-          item.mode === meta.mode &&
-          item.email.toLowerCase().trim() === meta.email.toLowerCase().trim() &&
-          item.primaryTitle.trim() === meta.primaryTitle.trim() &&
-          item.summaryBody.trim() === meta.summaryBody.trim()
-        );
-      });
-      if (recentMatch) {
-        recentSignatures.set(signature, now);
-        return false;
+    const supabase = getSupabaseServerClient();
+    if (supabase) {
+      try {
+        const cutoff = new Date(now - DUPLICATE_WINDOW_MS).toISOString();
+        const { data } = await supabase
+          .from("connection_inquiries")
+          .select("id")
+          .eq("mode", meta.mode)
+          .ilike("email", meta.email.trim())
+          .eq("primary_title", meta.primaryTitle.trim())
+          .eq("summary_body", meta.summaryBody.trim())
+          .gte("created_at", cutoff)
+          .limit(1);
+
+        if (data && data.length > 0) {
+          recentSignatures.set(signature, now);
+          return false;
+        }
+      } catch {
+        // Fallback to in-memory lock if dedup query fails transiently
       }
-    } catch {
-      // Ignore read errors during lock check
+    } else {
+      try {
+        const existing = readLocalInquiries();
+        const recentMatch = existing.some((item) => {
+          const age = now - new Date(item.createdAt).getTime();
+          return (
+            age >= 0 &&
+            age < DUPLICATE_WINDOW_MS &&
+            item.mode === meta.mode &&
+            item.email.toLowerCase().trim() === meta.email.toLowerCase().trim() &&
+            item.primaryTitle.trim() === meta.primaryTitle.trim() &&
+            item.summaryBody.trim() === meta.summaryBody.trim()
+          );
+        });
+        if (recentMatch) {
+          recentSignatures.set(signature, now);
+          return false;
+        }
+      } catch {
+        // Ignore read errors during lock check
+      }
     }
   }
 
@@ -117,7 +177,10 @@ export function acquireInquiryLock(
   return true;
 }
 
-export function releaseInquiryLock(signature: string, markPersisted: boolean): void {
+export function releaseInquiryLock(
+  signature: string,
+  markPersisted: boolean
+): void {
   inFlightSignatures.delete(signature);
   if (markPersisted) {
     recentSignatures.set(signature, Date.now());
@@ -177,29 +240,66 @@ export function getAttachmentPath(storedName: string): string | null {
   return fullPath;
 }
 
-export function getAllConnectionInquiries(): ConnectionInquiryRecord[] {
-  ensureStorage();
-  const raw = fs.readFileSync(STORAGE_FILE, "utf-8");
-  return JSON.parse(raw) as ConnectionInquiryRecord[];
+export async function getAllConnectionInquiries(): Promise<
+  ConnectionInquiryRecord[]
+> {
+  const supabase = getSupabaseServerClient();
+  if (supabase) {
+    const { data, error } = await supabase
+      .from("connection_inquiries")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      throw new Error(`Supabase connection_inquiries read failed: ${error.message}`);
+    }
+    return (data || []).map((row) =>
+      mapRowToInquiry(row as Record<string, unknown>)
+    );
+  }
+
+  return readLocalInquiries();
 }
 
 export async function saveConnectionInquiry(
   inquiry: Omit<ConnectionInquiryRecord, "id" | "createdAt" | "status">
 ): Promise<ConnectionInquiryRecord> {
-  ensureStorage();
-
   const id = `conn_${Date.now()}_${crypto.randomBytes(3).toString("hex")}`;
+  const createdAt = new Date().toISOString();
   const newRecord: ConnectionInquiryRecord = {
     ...inquiry,
     id,
-    createdAt: new Date().toISOString(),
+    createdAt,
     status: "new",
   };
 
-  const currentList = getAllConnectionInquiries();
+  const supabase = getSupabaseServerClient();
+  if (supabase) {
+    const { error } = await supabase.from("connection_inquiries").insert({
+      id: newRecord.id,
+      created_at: newRecord.createdAt,
+      mode: newRecord.mode,
+      mode_title: newRecord.modeTitle,
+      full_name: newRecord.fullName,
+      email: newRecord.email,
+      primary_title: newRecord.primaryTitle,
+      summary_body: newRecord.summaryBody,
+      details: newRecord.details,
+      attachment: newRecord.attachment || null,
+      status: newRecord.status,
+      private_notes: newRecord.privateNotes || null,
+    });
+
+    if (error) {
+      throw new Error(`Supabase connection_inquiries insert failed: ${error.message}`);
+    }
+    return newRecord;
+  }
+
+  ensureStorage();
+  const currentList = readLocalInquiries();
   currentList.unshift(newRecord);
 
-  // Atomic write via temp file
   const tempFile = `${STORAGE_FILE}.tmp.${Date.now()}_${crypto.randomBytes(2).toString("hex")}`;
   fs.writeFileSync(tempFile, JSON.stringify(currentList, null, 2), "utf-8");
   fs.renameSync(tempFile, STORAGE_FILE);
@@ -207,12 +307,41 @@ export async function saveConnectionInquiry(
   return newRecord;
 }
 
-export function updateConnectionInquiry(
+export async function updateConnectionInquiry(
   id: string,
   updates: { status?: InquiryStatus; privateNotes?: string }
-): ConnectionInquiryRecord | null {
+): Promise<ConnectionInquiryRecord | null> {
+  const supabase = getSupabaseServerClient();
+  if (supabase) {
+    const patchPayload: Record<string, unknown> = {
+      updated_at: new Date().toISOString(),
+    };
+    if (updates.status) {
+      patchPayload.status = updates.status;
+    }
+    if (typeof updates.privateNotes === "string") {
+      patchPayload.private_notes = sanitizeInput(updates.privateNotes).slice(
+        0,
+        2000
+      );
+    }
+
+    const { data, error } = await supabase
+      .from("connection_inquiries")
+      .update(patchPayload)
+      .eq("id", id)
+      .select("*")
+      .maybeSingle();
+
+    if (error) {
+      throw new Error(`Supabase connection_inquiries update failed: ${error.message}`);
+    }
+    if (!data) return null;
+    return mapRowToInquiry(data as Record<string, unknown>);
+  }
+
   ensureStorage();
-  const currentList = getAllConnectionInquiries();
+  const currentList = readLocalInquiries();
   const target = currentList.find((item) => item.id === id);
   if (!target) return null;
 
