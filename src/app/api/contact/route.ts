@@ -142,7 +142,7 @@ export async function POST(req: NextRequest) {
         providerId: emailResult.providerId,
         mailtoUrl,
         message: emailResult.sent
-          ? "Your message has been saved and delivered to Akshath CH's Gmail inbox."
+          ? "Your message has been saved and delivered to Akshath CH's Zoho Mail inbox."
           : "Your message has been securely saved to the AKSHATH.OS inbox.",
       },
       { status: 201 }
@@ -168,7 +168,7 @@ export async function GET() {
   return NextResponse.json({
     status: "active",
     channel: "AKSHATH.OS // DIRECT_MESSAGE_RELAY",
-    directEmail: "akshathch861@gmail.com",
+    directEmail: "akshathchdev876@zohomail.in",
     responseTime: "< 24 Hours",
     telemetry: {
       rateLimitWindow: "15 minutes",

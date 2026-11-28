@@ -66,7 +66,12 @@ export function ContactConsole() {
           <span>AKSHATH CH // DAVANGERE, KARNATAKA, INDIA</span>
         </div>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 break-all">
-          <span>EMAIL: akshathch861@gmail.com</span>
+          <a
+            href="mailto:akshathchdev876@zohomail.in"
+            className="hover:text-accent-cyan transition-colors"
+          >
+            EMAIL: akshathchdev876@zohomail.in
+          </a>
           <span className="hidden sm:inline">•</span>
           <span>GITHUB: github.com/akshath</span>
         </div>

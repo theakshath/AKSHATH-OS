@@ -5,7 +5,7 @@ export const CONTACT_CONFIG = {
   title: "Full-Stack Developer",
   location: "Davangere, Karnataka, India",
   timezone: "IST (UTC+5:30)",
-  email: "akshathch861@gmail.com",
+  email: "akshathchdev876@zohomail.in",
   linkedinUrl: "https://www.linkedin.com/in/akshath-ch-8a0b19384",
   githubUrl: "https://github.com/akshath",
   resumeUrl: "/resume.pdf",

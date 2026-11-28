@@ -59,7 +59,7 @@ export const RECRUITER_PROFILE: RecruiterData = {
   headline: "Full-Stack Developer | AI Application Developer | Problem Solver",
   bio: "Computer Science Engineering developer at Bapuji Institute of Engineering & Technology, Davangere. Building intelligent, scalable digital experiences — from React and Next.js frontend interfaces to Python/FastAPI backends, Firebase/Supabase databases, and LangGraph multi-agent AI workflows.",
   location: "Davangere, Karnataka, India",
-  email: "akshathch861@gmail.com",
+  email: "akshathchdev876@zohomail.in",
   linkedin: "https://www.linkedin.com/in/akshath-ch-8a0b19384",
   github: "https://github.com/akshath",
   availability: "Open to Full-Stack Developer Roles, AI Application Engineering & High-Impact Opportunities",

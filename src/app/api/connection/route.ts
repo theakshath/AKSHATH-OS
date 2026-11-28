@@ -13,6 +13,7 @@ import {
   saveSecureAttachment,
 } from "@/lib/connectionStorage";
 import { CONNECTION_MODES } from "@/data/connection";
+import { sendConnectionInquiryEmail } from "@/lib/emailService";
 import { ConnectionAttachmentMeta, ConnectionModeId } from "@/types/connection";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -316,6 +317,20 @@ export async function POST(req: NextRequest) {
 
     persisted = true;
 
+    // 9. Attempt optional Zoho Mail SMTP notification (never fails a saved inquiry)
+    let emailResult: {
+      sent: boolean;
+      provider?: string;
+      providerId?: string;
+      reason?: string;
+    } = { sent: false };
+    try {
+      emailResult = await sendConnectionInquiryEmail(saved);
+    } catch (emailErr) {
+      console.error("Connection Center email dispatch failed after DB save:", emailErr);
+      emailResult = { sent: false, reason: "EMAIL_DISPATCH_EXCEPTION" };
+    }
+
     return NextResponse.json(
       {
         success: true,
@@ -324,9 +339,11 @@ export async function POST(req: NextRequest) {
         mode: saved.mode,
         modeTitle: saved.modeTitle,
         databasePersisted: true,
-        emailDispatched: false,
-        message:
-          "Your inquiry has been securely saved to the AKSHATH.OS Connection Center.",
+        emailDispatched: emailResult.sent,
+        emailReason: emailResult.reason,
+        message: emailResult.sent
+          ? "Your inquiry has been securely saved and forwarded to Akshath CH."
+          : "Your inquiry has been securely saved to the AKSHATH.OS Connection Center.",
       },
       { status: 201 }
     );

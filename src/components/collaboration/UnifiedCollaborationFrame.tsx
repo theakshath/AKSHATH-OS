@@ -445,13 +445,18 @@ export function UnifiedCollaborationFrame() {
                 </div>
                 <div className="flex justify-between pt-1 border-t border-white/10">
                   <span className="text-typography-muted">Recipient Inbox:</span>
-                  <span className="text-accent-cyan font-bold">akshathch861@gmail.com</span>
+                  <a
+                    href="mailto:akshathchdev876@zohomail.in"
+                    className="text-accent-cyan font-bold hover:underline"
+                  >
+                    akshathchdev876@zohomail.in
+                  </a>
                 </div>
 
                 {submissionSuccess.emailDispatched ? (
                   <div className="mt-2 p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[11px] flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 shrink-0" />
-                    <span>Notification email successfully forwarded to Akshath&apos;s Gmail.</span>
+                    <span>Notification email successfully forwarded to Akshath&apos;s Zoho Mail.</span>
                   </div>
                 ) : (
                   <div className="mt-2 p-2.5 rounded-lg bg-accent-cyan/10 border border-accent-cyan/25 text-accent-cyan text-[11px] space-y-1">
@@ -460,7 +465,7 @@ export function UnifiedCollaborationFrame() {
                       <span>Direct Email Backup:</span>
                     </div>
                     <p className="text-[10px] text-typography-secondary leading-tight">
-                      Click below to open your email client with this complete proposal pre-addressed to <strong>akshathch861@gmail.com</strong>.
+                      Click below to open your email client with this complete proposal pre-addressed to <strong>akshathchdev876@zohomail.in</strong>.
                     </p>
                   </div>
                 )}

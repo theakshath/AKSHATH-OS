@@ -161,7 +161,12 @@ export function ContactForm() {
             </div>
             <div className="flex justify-between">
               <span className="text-typography-muted">Target Inbox:</span>
-              <span className="text-accent-cyan font-bold">akshathch861@gmail.com</span>
+              <a
+                href="mailto:akshathchdev876@zohomail.in"
+                className="text-accent-cyan font-bold hover:underline"
+              >
+                akshathchdev876@zohomail.in
+              </a>
             </div>
             <div className="flex justify-between">
               <span className="text-typography-muted">Timestamp:</span>
@@ -173,7 +178,7 @@ export function ContactForm() {
             {submissionSuccess.emailDispatched ? (
               <div className="mt-2 p-2 rounded bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-[11px] flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                <span>Delivered directly to Akshath&apos;s Gmail inbox.</span>
+                <span>Delivered directly to Akshath&apos;s Zoho Mail inbox.</span>
               </div>
             ) : (
               <div className="mt-2 p-2 rounded bg-accent-cyan/10 border border-accent-cyan/25 text-accent-cyan text-[11px] space-y-1">
@@ -182,7 +187,7 @@ export function ContactForm() {
                   <span>Direct Email Backup:</span>
                 </div>
                 <p className="text-[10px] text-typography-secondary">
-                  Click below to open your email client pre-addressed to <strong>akshathch861@gmail.com</strong>.
+                  Click below to open your email client pre-addressed to <strong>akshathchdev876@zohomail.in</strong>.
                 </p>
               </div>
             )}

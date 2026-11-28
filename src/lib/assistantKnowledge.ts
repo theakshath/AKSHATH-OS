@@ -113,7 +113,7 @@ export const PORTFOLIO_FACTS = {
   },
   contact: {
     location: "Davangere, Karnataka, India",
-    email: "akshathch861@gmail.com",
+    email: "akshathchdev876@zohomail.in",
     linkedinUrl: "https://www.linkedin.com/in/akshath-ch-8a0b19384",
     githubUrl: "https://github.com/akshath",
     portfolioSection: "#contact",
@@ -153,7 +153,7 @@ VERIFIED FACTS:
   - AI: AI Integration, LangGraph, Agentic AI
   - Tools: Git, GitHub, VS Code
 - Contact:
-  - Email: akshathch861@gmail.com
+  - Email: akshathchdev876@zohomail.in
   - LinkedIn: https://www.linkedin.com/in/akshath-ch-8a0b19384
   - GitHub: https://github.com/akshath
   - Location: Davangere, Karnataka, India
@@ -461,7 +461,7 @@ export function queryKnowledgeBase(rawQuery: string): KnowledgeResponse {
     query.includes("connect")
   ) {
     return {
-      answer: `You can connect directly with **Akshath CH** via the **Advanced Contact Console**:\n\n- 📧 **Direct Email:** [akshathch861@gmail.com](mailto:akshathch861@gmail.com) (1-click copy available in Console)\n- 💼 **LinkedIn:** [linkedin.com/in/akshath-ch](https://www.linkedin.com/in/akshath-ch-8a0b19384)\n- 🐙 **GitHub:** [github.com/akshath](https://github.com/akshath)\n- 📍 **Location:** Davangere, Karnataka, India (IST / UTC+5:30)\n- ⚡ **Status:** Active & Available for Collaboration (Open to Internship Opportunities & Full-Stack Projects)\n- 📄 **Resume:** Official PDF available for preview and download.\n\nYou can also transmit a direct message through the interactive terminal in the Contact section!`,
+      answer: `You can connect directly with **Akshath CH** via the **Advanced Contact Console**:\n\n- 📧 **Direct Email:** [akshathchdev876@zohomail.in](mailto:akshathchdev876@zohomail.in) (1-click copy available in Console)\n- 💼 **LinkedIn:** [linkedin.com/in/akshath-ch](https://www.linkedin.com/in/akshath-ch-8a0b19384)\n- 🐙 **GitHub:** [github.com/akshath](https://github.com/akshath)\n- 📍 **Location:** Davangere, Karnataka, India (IST / UTC+5:30)\n- ⚡ **Status:** Active & Available for Collaboration (Open to Internship Opportunities & Full-Stack Projects)\n- 📄 **Resume:** Official PDF available for preview and download.\n\nYou can also transmit a direct message through the interactive terminal in the Contact section!`,
       source: "knowledge-base",
       suggestedFollowUps: [
         "Tell me about Akshath.",

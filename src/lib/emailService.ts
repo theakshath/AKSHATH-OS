@@ -1,19 +1,16 @@
 import nodemailer from "nodemailer";
-import { Resend } from "resend";
 import { CollaborationSubmission } from "@/types/collaboration";
+import { ConnectionInquiryRecord } from "@/types/connection";
 import { ContactMessage } from "@/types/contact";
 
 const RECIPIENT_EMAIL =
   process.env.CONTACT_RECIPIENT_EMAIL ||
   process.env.NOTIFICATION_RECIPIENT_EMAIL ||
-  "akshathch861@gmail.com";
-
-const RESEND_FROM_EMAIL =
-  process.env.RESEND_FROM_EMAIL || "AKSHATH.OS Portfolio <onboarding@resend.dev>";
+  "akshathchdev876@zohomail.in";
 
 export interface EmailDispatchResult {
   sent: boolean;
-  provider?: "resend" | "smtp" | "none";
+  provider?: "smtp" | "none";
   providerId?: string;
   reason?: string;
 }
@@ -31,84 +28,74 @@ function escapeHtml(text: string): string {
 }
 
 /**
- * Configure Nodemailer transport with available SMTP credentials (optional fallback).
+ * Configure Nodemailer transport exclusively for Zoho Mail SMTP (smtp.zoho.in).
+ * Supports port 465 (SSL) and port 587 (STARTTLS).
  */
 function getTransporter() {
-  const user = process.env.EMAIL_USER || process.env.SMTP_USER || process.env.GMAIL_USER;
-  const pass = process.env.EMAIL_PASS || process.env.SMTP_PASS || process.env.GMAIL_APP_PASSWORD;
+  const user = process.env.ZOHO_SMTP_USER?.trim();
+  const pass = process.env.ZOHO_SMTP_PASS?.trim();
 
   if (!user || !pass) {
     return null;
   }
 
-  if (process.env.SMTP_HOST) {
-    return nodemailer.createTransport({
-      host: process.env.SMTP_HOST,
-      port: Number(process.env.SMTP_PORT) || 587,
-      secure: Number(process.env.SMTP_PORT) === 465,
-      auth: { user, pass },
-    });
-  }
+  const host = process.env.ZOHO_SMTP_HOST?.trim() || "smtp.zoho.in";
+  const parsedPort = Number(process.env.ZOHO_SMTP_PORT);
+  const port = parsedPort === 587 || parsedPort === 465 ? parsedPort : 465;
+  const secure = port === 465;
 
   return nodemailer.createTransport({
-    service: "gmail",
+    host,
+    port,
+    secure,
+    requireTLS: port === 587,
     auth: { user, pass },
   });
 }
 
 /**
- * Send email via Resend API when RESEND_API_KEY is configured
+ * Shared Zoho Mail SMTP dispatch helper. Never throws; returns structured status.
  */
-async function sendViaResend(params: {
+async function sendViaSmtp(params: {
   replyTo: string;
   subject: string;
   text: string;
   html: string;
-}): Promise<EmailDispatchResult | null> {
-  const apiKey = process.env.RESEND_API_KEY?.trim();
-  if (!apiKey) {
-    return null;
+  recordId: string;
+  label: string;
+}): Promise<EmailDispatchResult> {
+  const transporter = getTransporter();
+  const senderUser = process.env.ZOHO_SMTP_USER?.trim();
+  if (!transporter || !senderUser) {
+    console.warn(
+      `[EMAIL_DISPATCH] Zoho SMTP credentials not configured. ${params.label} ${params.recordId} saved in database without email notification.`
+    );
+    return {
+      sent: false,
+      provider: "none",
+      reason: "EMAIL_PROVIDER_NOT_CONFIGURED",
+    };
   }
 
   try {
-    const resend = new Resend(apiKey);
-    const { data, error } = await resend.emails.send({
-      from: RESEND_FROM_EMAIL,
-      to: [RECIPIENT_EMAIL],
+    const info = await transporter.sendMail({
+      from: `"AKSHATH.OS Relay" <${senderUser}>`,
+      to: RECIPIENT_EMAIL,
       replyTo: params.replyTo,
       subject: params.subject,
       text: params.text,
       html: params.html,
     });
-
-    if (error || !data?.id) {
-      const errorMsg = error?.message || "Email provider did not confirm acceptance.";
-      console.error("[EMAIL_DISPATCH] Resend rejected message:", errorMsg);
-      return {
-        sent: false,
-        provider: "resend",
-        reason: errorMsg,
-      };
-    }
-
-    return {
-      sent: true,
-      provider: "resend",
-      providerId: data.id,
-    };
+    return { sent: true, provider: "smtp", providerId: info.messageId };
   } catch (err: unknown) {
-    const errorMsg = err instanceof Error ? err.message : "Resend request failed.";
-    console.error("[EMAIL_DISPATCH] Resend exception:", err);
-    return {
-      sent: false,
-      provider: "resend",
-      reason: errorMsg,
-    };
+    const errorMsg = err instanceof Error ? err.message : "TRANSPORTER_ERROR";
+    console.error(`[EMAIL_DISPATCH] Failed to send ${params.label} via Zoho SMTP:`, err);
+    return { sent: false, provider: "smtp", reason: errorMsg };
   }
 }
 
 /**
- * Send an email notification for a new Collaboration Proposal
+ * Send an email notification for a new Collaboration Proposal via Zoho Mail SMTP
  */
 export async function sendCollaborationEmail(
   submission: CollaborationSubmission
@@ -174,45 +161,18 @@ ID: ${submission.id}
 Timestamp: ${submission.createdAt}
   `.trim();
 
-  const resendResult = await sendViaResend({
+  return sendViaSmtp({
     replyTo: submission.email,
     subject,
     text: textContent,
     html: htmlContent,
+    recordId: submission.id,
+    label: "Collaboration proposal",
   });
-  if (resendResult) {
-    return resendResult;
-  }
-
-  const transporter = getTransporter();
-  if (!transporter) {
-    console.info(
-      `[EMAIL_DISPATCH] No RESEND_API_KEY or SMTP credentials set. Proposal ${submission.id} recorded in database.`
-    );
-    return { sent: false, provider: "none", reason: "EMAIL_PROVIDER_NOT_CONFIGURED" };
-  }
-
-  const senderUser = process.env.EMAIL_USER || process.env.SMTP_USER || RECIPIENT_EMAIL;
-  try {
-    const info = await transporter.sendMail({
-      from: `"AKSHATH.OS Relay" <${senderUser}>`,
-      to: RECIPIENT_EMAIL,
-      replyTo: submission.email,
-      subject,
-      text: textContent,
-      html: htmlContent,
-    });
-    return { sent: true, provider: "smtp", providerId: info.messageId };
-  } catch (err: unknown) {
-    const errorMsg = err instanceof Error ? err.message : "TRANSPORTER_ERROR";
-    console.error("[EMAIL_DISPATCH] Failed to send via transporter:", err);
-    return { sent: false, provider: "smtp", reason: errorMsg };
-  }
 }
 
 /**
- * Send an email notification for a new Contact Console Message.
- * Prioritizes Resend (RESEND_API_KEY), with optional Nodemailer SMTP fallback.
+ * Send an email notification for a new Contact Console Message via Zoho Mail SMTP
  */
 export async function sendContactMessageEmail(
   message: Pick<ContactMessage, "id" | "createdAt" | "name" | "email" | "subject" | "message">
@@ -263,47 +223,105 @@ ID: ${message.id}
 Timestamp: ${message.createdAt}
   `.trim();
 
-  // 1. Primary: Resend API
-  const resendResult = await sendViaResend({
+  return sendViaSmtp({
     replyTo: message.email,
     subject,
     text: textContent,
     html: htmlContent,
+    recordId: message.id,
+    label: "Contact message",
   });
-  if (resendResult) {
-    return resendResult;
-  }
+}
 
-  // 2. Fallback: Configured SMTP / Gmail App Password
-  const transporter = getTransporter();
-  if (!transporter) {
-    console.warn(
-      `[EMAIL_DISPATCH] Email provider not configured (missing RESEND_API_KEY or SMTP credentials). Contact message ${message.id} was NOT delivered.`
-    );
-    return {
-      sent: false,
-      provider: "none",
-      reason: "EMAIL_PROVIDER_NOT_CONFIGURED",
-    };
-  }
+/**
+ * Send an email notification for a new Connection Center Inquiry via Zoho Mail SMTP
+ */
+export async function sendConnectionInquiryEmail(
+  inquiry: ConnectionInquiryRecord
+): Promise<EmailDispatchResult> {
+  const subject = `[AKSHATH.OS] ${inquiry.modeTitle}: ${inquiry.primaryTitle}`;
 
-  const senderUser = process.env.EMAIL_USER || process.env.SMTP_USER || RECIPIENT_EMAIL;
+  const detailEntries = Object.entries(inquiry.details || {}).filter(
+    ([, val]) => typeof val === "string" && val.trim() !== ""
+  );
 
-  try {
-    const info = await transporter.sendMail({
-      from: `"AKSHATH.OS Relay" <${senderUser}>`,
-      to: RECIPIENT_EMAIL,
-      replyTo: message.email,
-      subject,
-      text: textContent,
-      html: htmlContent,
-    });
-    return { sent: true, provider: "smtp", providerId: info.messageId };
-  } catch (err: unknown) {
-    const errorMsg = err instanceof Error ? err.message : "TRANSPORTER_ERROR";
-    console.error("[EMAIL_DISPATCH] Failed to send contact email via transporter:", err);
-    return { sent: false, provider: "smtp", reason: errorMsg };
-  }
+  const detailsHtml = detailEntries
+    .map(
+      ([key, val]) =>
+        `<p style="margin: 0 0 8px 0; font-size: 13px; color: #94A3B8;">
+          <strong style="color: #FFFFFF;">${escapeHtml(key)}:</strong> ${escapeHtml(val)}
+        </p>`
+    )
+    .join("");
+
+  const detailsText = detailEntries
+    .map(([key, val]) => `${key}: ${val}`)
+    .join("\n");
+
+  const attachmentLine = inquiry.attachment
+    ? `${inquiry.attachment.originalName} (${Math.round(inquiry.attachment.size / 1024)} KB)`
+    : "";
+
+  const htmlContent = `
+    <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 650px; margin: 0 auto; background: #05080D; color: #FFFFFF; border: 1px solid rgba(66, 217, 245, 0.4); border-radius: 16px; padding: 28px;">
+      <div style="border-bottom: 1px solid rgba(66, 217, 245, 0.25); padding-bottom: 16px; margin-bottom: 24px;">
+        <span style="font-size: 11px; letter-spacing: 2px; color: #42D9F5; font-family: monospace; text-transform: uppercase;">AKSHATH.OS // CONNECTION CENTER</span>
+        <h2 style="margin: 6px 0 0 0; color: #FFFFFF; font-size: 22px;">New ${escapeHtml(inquiry.modeTitle)} Inquiry</h2>
+      </div>
+
+      <div style="margin-bottom: 20px; background: rgba(10, 16, 26, 0.8); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 18px;">
+        <p style="margin: 0 0 10px 0; font-size: 13px; color: #94A3B8;">
+          <strong style="color: #42D9F5;">Mode:</strong> ${escapeHtml(inquiry.modeTitle)} (${escapeHtml(inquiry.mode)})
+        </p>
+        <p style="margin: 0 0 10px 0; font-size: 13px; color: #94A3B8;">
+          <strong style="color: #FFFFFF;">Title / Subject:</strong> <span style="color: #42D9F5; font-weight: bold;">${escapeHtml(inquiry.primaryTitle)}</span>
+        </p>
+        <p style="margin: 0 0 10px 0; font-size: 13px; color: #94A3B8;">
+          <strong style="color: #FFFFFF;">From:</strong> ${escapeHtml(inquiry.fullName)} (<a href="mailto:${escapeHtml(inquiry.email)}" style="color: #42D9F5; text-decoration: underline;">${escapeHtml(inquiry.email)}</a>)
+        </p>
+        ${detailsHtml}
+        ${
+          attachmentLine
+            ? `<p style="margin: 8px 0 0 0; font-size: 13px; color: #94A3B8;">
+                <strong style="color: #FFFFFF;">Attachment:</strong> ${escapeHtml(attachmentLine)}
+               </p>`
+            : ""
+        }
+      </div>
+
+      <div style="margin-bottom: 24px;">
+        <h4 style="margin: 0 0 8px 0; font-size: 14px; color: #42D9F5; letter-spacing: 1px; text-transform: uppercase;">Summary / Details</h4>
+        <div style="background: rgba(10, 16, 26, 0.6); border-left: 3px solid #42D9F5; padding: 14px 18px; border-radius: 4px; font-size: 14px; line-height: 1.6; color: #E2E8F0; white-space: pre-wrap;">${escapeHtml(inquiry.summaryBody)}</div>
+      </div>
+
+      <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 16px; font-size: 11px; color: #64748B; font-family: monospace;">
+        <span>ID: ${escapeHtml(inquiry.id)} • ${escapeHtml(inquiry.createdAt)} • Akshath CH Connection Center</span>
+      </div>
+    </div>
+  `;
+
+  const textContent = `
+AKSHATH.OS // CONNECTION CENTER INQUIRY
+---------------------------------------------
+Mode: ${inquiry.modeTitle} (${inquiry.mode})
+Title / Subject: ${inquiry.primaryTitle}
+From: ${inquiry.fullName} (${inquiry.email})
+${detailsText ? `${detailsText}\n` : ""}${attachmentLine ? `Attachment: ${attachmentLine}\n` : ""}
+Summary:
+${inquiry.summaryBody}
+
+ID: ${inquiry.id}
+Timestamp: ${inquiry.createdAt}
+  `.trim();
+
+  return sendViaSmtp({
+    replyTo: inquiry.email,
+    subject,
+    text: textContent,
+    html: htmlContent,
+    recordId: inquiry.id,
+    label: "Connection inquiry",
+  });
 }
 
 /**

@@ -288,7 +288,7 @@ export function RecruiterModal() {
                       <span>Open Resume Center</span>
                     </button>
                     <a
-                      href="mailto:akshathch861@gmail.com"
+                      href="mailto:akshathchdev876@zohomail.in"
                       className="flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-background-midnight border border-white/20 text-white font-mono text-xs hover:border-accent-cyan/50 transition-all"
                     >
                       <Mail className="w-3.5 h-3.5 text-accent-cyan" />

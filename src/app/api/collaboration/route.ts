@@ -113,7 +113,7 @@ export async function POST(req: NextRequest) {
       portfolioUrl,
     });
 
-    // 6. Attempt direct email delivery to Akshath CH (akshathch861@gmail.com)
+    // 6. Attempt direct email delivery to Akshath CH (akshathchdev876@zohomail.in)
     let emailResult: { sent: boolean; reason?: string } = { sent: false };
     try {
       emailResult = await sendCollaborationEmail(newRecord);
@@ -141,7 +141,7 @@ export async function POST(req: NextRequest) {
         emailReason: emailResult.reason,
         mailtoUrl,
         message: emailResult.sent
-          ? "Your collaboration proposal has been securely logged and forwarded to Akshath CH (akshathch861@gmail.com)."
+          ? "Your collaboration proposal has been securely logged and forwarded to Akshath CH (akshathchdev876@zohomail.in)."
           : "Your collaboration proposal has been securely saved to the AKSHATH.OS registry.",
       },
       { status: 201 }
