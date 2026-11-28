@@ -30,31 +30,17 @@ export function ResumeViewer({
   const [isCopied, setIsCopied] = useState(false);
   const iframeRef = useRef<HTMLIFrameElement>(null);
 
-  // Check if PDF is reachable on mount
+  // Clear loading overlay cleanly once mounted/loaded (avoids HEAD abort noise)
   useEffect(() => {
-    let isMounted = true;
     setIsLoading(true);
     setLoadError(false);
 
-    fetch(pdfUrl, { method: "HEAD" })
-      .then((res) => {
-        if (!isMounted) return;
-        if (!res.ok) {
-          setLoadError(true);
-          setIsLoading(false);
-        } else {
-          // File exists
-          setLoadError(false);
-        }
-      })
-      .catch(() => {
-        if (!isMounted) return;
-        setLoadError(true);
-        setIsLoading(false);
-      });
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 600);
 
     return () => {
-      isMounted = false;
+      clearTimeout(timer);
     };
   }, [pdfUrl]);
 
@@ -107,7 +93,7 @@ export function ResumeViewer({
   };
 
   return (
-    <div className="flex flex-col h-full rounded-2xl bg-background-midnight/90 border border-accent-cyan/25 overflow-hidden shadow-[0_0_30px_rgba(66,217,245,0.08)]">
+    <div className="flex flex-col rounded-2xl bg-background-midnight/90 border border-accent-cyan/25 overflow-hidden shadow-[0_0_30px_rgba(66,217,245,0.08)]">
       {/* Top Holographic Control Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 bg-background-navy/60 border-b border-accent-cyan/20 backdrop-blur-md">
         {/* Left: Document Metadata */}
@@ -186,7 +172,7 @@ export function ResumeViewer({
       </div>
 
       {/* Main PDF View Area */}
-      <div className="relative flex-1 min-h-[500px] md:min-h-[620px] bg-[#0d131f] flex items-center justify-center overflow-auto p-2 sm:p-4">
+      <div className="relative min-h-[320px] bg-[#0d131f] flex items-center justify-center overflow-auto p-2 sm:p-4">
         {/* Loading Overlay */}
         {isLoading && !loadError && (
           <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-background-midnight/90 backdrop-blur-sm gap-3">
@@ -238,14 +224,18 @@ export function ResumeViewer({
         ) : (
           /* Actual Embedded PDF */
           <div
-            className="w-full h-full flex items-center justify-center transition-transform duration-200"
-            style={{ transform: `scale(${zoomLevel / 100})`, transformOrigin: "top center" }}
+            className="w-full flex items-center justify-center transition-transform duration-200"
+            style={
+              zoomLevel !== 100
+                ? { transform: `scale(${zoomLevel / 100})`, transformOrigin: "top center" }
+                : undefined
+            }
           >
             <iframe
               ref={iframeRef}
               src={`${pdfUrl}#toolbar=0&navpanes=0`}
               title="Akshath CH - Official Resume PDF"
-              className="w-full h-[540px] md:h-[650px] rounded-xl border border-white/10 bg-white shadow-2xl"
+              className="w-full h-[320px] sm:h-[calc(92vh-400px)] min-h-[300px] max-h-[540px] rounded-xl border border-white/10 bg-white shadow-2xl"
               onLoad={handleIframeLoad}
               onError={handleIframeError}
             />
@@ -268,7 +258,7 @@ export function ResumeViewer({
           </button>
           <span>•</span>
           <span className="text-[11px] text-typography-muted">
-            Target: Creative Frontend & Web Systems
+            Target: Full-Stack &amp; AI Web Systems
           </span>
         </div>
       </div>

@@ -135,7 +135,7 @@ export function SkillsSection() {
   };
 
   return (
-    <section id="skills" className="relative py-20 sm:py-28 overflow-hidden bg-background-midnight">
+    <section id="skills" className="relative py-20 sm:py-28 overflow-hidden bg-background-midnight scroll-mt-16">
       {/* Background Holographic Lighting */}
       <AmbientGlow
         color="cyan"

@@ -3,9 +3,21 @@ import "./globals.css";
 import { AppProviders } from "@/components/providers/AppProviders";
 
 export const metadata: Metadata = {
-  title: "Akshath CH | Holographic Developer Portfolio",
+  title: "Akshath CH | Full-Stack Developer & AI Application Developer",
   description:
-    "Creative Frontend Developer engineering high-performance interactive 3D interfaces and futuristic digital experiences.",
+    "Full-Stack Developer, AI Application Developer, and Problem Solver building intelligent, scalable, and engaging digital experiences — from frontend interfaces to backend systems.",
+  openGraph: {
+    title: "Akshath CH | Full-Stack Developer & AI Application Developer",
+    description:
+      "Building intelligent, scalable, and engaging digital experiences — from frontend interfaces to backend systems.",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Akshath CH | Full-Stack Developer & AI Application Developer",
+    description:
+      "Building intelligent, scalable, and engaging digital experiences — from frontend interfaces to backend systems.",
+  },
 };
 
 export default function RootLayout({

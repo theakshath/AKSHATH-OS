@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akshath CH - Resume</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 8.5mm 12mm 8.5mm 12mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Calibri", "Segoe UI", Arial, Helvetica, sans-serif;
+      color: #000000;
+      background: #ffffff;
+      font-size: 9pt;
+      line-height: 1.26;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    a {
+      color: #000000;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 210mm;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .name {
+      font-size: 20pt;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #000000;
+      line-height: 1.15;
+    }
+
+    .headline {
+      font-size: 10pt;
+      font-weight: 600;
+      color: #111111;
+      margin-top: 2px;
+      margin-bottom: 5px;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      font-size: 8.7pt;
+      color: #000000;
+    }
+
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .contact-item svg {
+      width: 10px;
+      height: 10px;
+      flex-shrink: 0;
+      stroke: #000000;
+    }
+
+    .sep {
+      color: #555555;
+    }
+
+    /* Section Headings */
+    .section {
+      margin-top: 6px;
+    }
+
+    .section-title {
+      font-size: 9.6pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #000000;
+      border-bottom: 1px solid #000000;
+      padding-bottom: 1.5px;
+      margin-bottom: 4px;
+    }
+
+    /* Summary */
+    .summary {
+      font-size: 8.9pt;
+      text-align: left;
+      color: #000000;
+    }
+
+    /* Skills */
+    .skills-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .skill-row {
+      display: flex;
+      align-items: baseline;
+      font-size: 8.8pt;
+    }
+
+    .skill-label {
+      width: 152px;
+      flex-shrink: 0;
+      font-weight: 700;
+      color: #000000;
+    }
+
+    .skill-value {
+      flex: 1;
+      color: #000000;
+    }
+
+    /* Entries (Projects, Education, Hackathons) */
+    .entry {
+      margin-bottom: 4.5px;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .entry-title {
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: #000000;
+    }
+
+    .entry-sub {
+      font-weight: 400;
+      font-style: italic;
+      font-size: 8.8pt;
+      color: #111111;
+    }
+
+    .entry-right {
+      font-size: 8.7pt;
+      font-weight: 600;
+      color: #000000;
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    .entry-links {
+      font-size: 8.5pt;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .entry-links a {
+      text-decoration: underline;
+    }
+
+    ul.bullets {
+      margin-top: 1.5px;
+      padding-left: 15px;
+    }
+
+    ul.bullets li {
+      margin-bottom: 1px;
+      font-size: 8.75pt;
+    }
+
+    .tech-line {
+      font-size: 8.5pt;
+      margin-top: 1px;
+    }
+
+    .tech-line strong {
+      font-weight: 700;
+    }
+
+    /* Two-column Certifications */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 24px;
+      row-gap: 2px;
+      padding-left: 15px;
+    }
+
+    .cert-grid li {
+      font-size: 8.5pt;
+      line-height: 1.24;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <!-- HEADER -->
+    <header class="header">
+      <h1 class="name">AKSHATH CH</h1>
+      <p class="headline">Full-Stack Developer | AI Application Developer | Problem Solver</p>
+      <div class="contact-row">
+        <span class="contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Davangere, Karnataka, India</span>
+        </span>
+        <span class="sep">|</span>
+        <a class="contact-item" href="mailto:akshathch861@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span>akshathch861@gmail.com</span>
+        </a>
+        <span class="sep">|</span>
+        <a class="contact-item" href="https://www.linkedin.com/in/akshath-ch-8a0b19384" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+          <span>linkedin.com/in/akshath-ch-8a0b19384</span>
+        </a>
+        <span class="sep">|</span>
+        <a class="contact-item" href="https://github.com/akshath" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+          <span>github.com/akshath</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- PROFESSIONAL SUMMARY -->
+    <section class="section">
+      <h2 class="section-title">Professional Summary</h2>
+      <p class="summary">
+        Full-Stack Developer and Computer Science Engineering undergraduate at Bapuji Institute of Engineering &amp; Technology (BIET), Davangere, building intelligent, scalable applications from React and Next.js frontend interfaces to Python/FastAPI backends, Firebase/Supabase databases, and LangGraph multi-agent AI workflows.
+      </p>
+    </section>
+
+    <!-- TECHNICAL SKILLS -->
+    <section class="section">
+      <h2 class="section-title">Technical Skills</h2>
+      <div class="skills-list">
+        <div class="skill-row">
+          <span class="skill-label">Programming Languages:</span>
+          <span class="skill-value">TypeScript, JavaScript (ES6+), Python, HTML5, CSS3</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">Frontend Technologies:</span>
+          <span class="skill-value">React, Next.js, Tailwind CSS, Responsive Web Design, UI Design</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">Backend Technologies:</span>
+          <span class="skill-value">Node.js, FastAPI, RESTful APIs</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">Frameworks &amp; Libraries:</span>
+          <span class="skill-value">Three.js, React Three Fiber, WebGL, GSAP, Framer Motion, LangGraph</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">Databases:</span>
+          <span class="skill-value">Firebase, Supabase</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">AI &amp; AI Integration:</span>
+          <span class="skill-value">Agentic AI, Multi-Agent Workflows, Google Gemini, Cloud Speech API, AI Voice Integration</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">Developer Tools:</span>
+          <span class="skill-value">Git, GitHub, VS Code, Vercel</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section">
+      <h2 class="section-title">Projects</h2>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">SolarVerse <span class="entry-sub">— Interactive 3D WebGL Solar System</span></span>
+          <span class="entry-links">
+            <a href="https://akshath-solarverse.surge.sh/" target="_blank" rel="noopener noreferrer">Live Demo</a> |
+            <a href="https://lnkd.in/dPqibTfd" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </span>
+        </div>
+        <ul class="bullets">
+          <li>Built an interactive 3D Solar System experience featuring WebGL planetary simulations, orbital telemetry, and cinematic GSAP camera transitions.</li>
+          <li>Integrated an AI-powered voice guide to narrate planetary facts and respond to exploration interactions.</li>
+        </ul>
+        <p class="tech-line"><strong>Technologies:</strong> Three.js, React, WebGL, GSAP, Tailwind CSS, AI Voice Integration</p>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">ResumeAI <span class="entry-sub">— AI Career Platform &amp; ATS Job Matcher</span></span>
+          <span class="entry-links">
+            <a href="https://resume-app-ten-nu.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo</a> |
+            <a href="https://lnkd.in/gzZtJsgx" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </span>
+        </div>
+        <ul class="bullets">
+          <li>Developed an AI-powered resume builder with 50+ ATS-friendly templates, keyword optimization, and semantic job-description matching.</li>
+          <li>Implemented interactive AI mock interview sessions with instant structured feedback to support career readiness.</li>
+        </ul>
+        <p class="tech-line"><strong>Technologies:</strong> Next.js, React, TypeScript, Tailwind CSS, Firebase, AI Integration</p>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Disruption Healer <span class="entry-sub">— Autonomous Multi-Agent Supply Chain Recovery</span></span>
+          <span class="entry-links">
+            <a href="https://disruption-healer.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo</a> |
+            <a href="https://github.com/theakshath/supplychain" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </span>
+        </div>
+        <ul class="bullets">
+          <li>Engineered a multi-agent AI supply chain platform using LangGraph for disruption detection, operational impact analysis, and recovery simulation.</li>
+          <li>Built role-based dashboards with human-in-the-loop approval workflows across supply chain, procurement, logistics, and inventory teams.</li>
+        </ul>
+        <p class="tech-line"><strong>Technologies:</strong> Next.js, React, Python, FastAPI, LangGraph, Firebase, Vercel</p>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">EduPilot AI <span class="entry-sub">— Adaptive Learning &amp; Teacher AI Co-Pilot</span></span>
+          <span class="entry-links">
+            <a href="https://edupilot-ai-brown.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+          </span>
+        </div>
+        <ul class="bullets">
+          <li>Co-built an adaptive learning platform featuring smart PDF learning, an interactive AI tutor, adaptive assessments, and learning analytics.</li>
+          <li>Designed a Teacher AI Co-Pilot interface to surface data-informed student progress insights.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">RescueAI <span class="entry-sub">— AI Emergency Response &amp; Disaster Management</span></span>
+          <span class="entry-links">
+            <a href="https://rescueai-ai.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+          </span>
+        </div>
+        <ul class="bullets">
+          <li>Co-developed an emergency response platform featuring Citizen SOS, live geospatial mapping, incident tracking, and rescue command coordination.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section">
+      <h2 class="section-title">Education</h2>
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Bapuji Institute of Engineering &amp; Technology (BIET), Davangere</span>
+          <span class="entry-right">2025 – Present</span>
+        </div>
+        <div class="entry-header">
+          <span class="entry-sub">Bachelor of Technology (B.Tech) in Computer Science and Engineering</span>
+          <span class="entry-right">Davangere, Karnataka, India</span>
+        </div>
+        <ul class="bullets">
+          <li>Relevant Focus: Data Structures, Algorithms, Software Engineering, Web Development, and AI Systems.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section class="section">
+      <h2 class="section-title">Certifications</h2>
+      <ul class="cert-grid">
+        <li><strong>Artificial Intelligence Foundation Certification</strong> — Infosys Springboard (June 2026)</li>
+        <li><strong>Python 101 for Data Science (PY0101EN)</strong> — IBM Cognitive Class (June 2026)</li>
+        <li><strong>AI Fundamentals: Language and Vision in AI</strong> — IBM SkillsBuild (2026)</li>
+        <li><strong>Create Your First Gemini Enterprise Application</strong> — Google Cloud (2026)</li>
+        <li><strong>The Basics of Google Cloud Compute</strong> — Google Cloud (2026)</li>
+        <li><strong>Configure Service Accounts &amp; IAM Roles</strong> — Google Cloud (2026)</li>
+        <li><strong>Speech &amp; Language Solutions with Pre-trained APIs</strong> — Google Cloud (2026)</li>
+      </ul>
+    </section>
+
+    <!-- HACKATHONS AND ACHIEVEMENTS -->
+    <section class="section">
+      <h2 class="section-title">Hackathons &amp; Achievements</h2>
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Hackering 2.0 — Final Round Participant <span class="entry-sub">(RVITM, Bengaluru • Team Hack Core)</span></span>
+          <span class="entry-right">8–10 Oct 2026</span>
+        </div>
+        <ul class="bullets">
+          <li>Selected among 72 teams through a technical performance quiz; built EduPilot AI during the 36-hour national-level hackathon.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Hack Genesis 2026 — Participant <span class="entry-sub">(IEEE Student Branch, KLE Tech, Belagavi • Team RootNode Rebels)</span></span>
+          <span class="entry-right">7–8 Aug 2026</span>
+        </div>
+        <ul class="bullets">
+          <li>Completed first offline national-level hackathon, collaborating in a 4-member team to build the RescueAI emergency response platform.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Opticode 2.0 — Participant <span class="entry-sub">(Technical Club, Dept. of CSE, BIET Davangere)</span></span>
+          <span class="entry-right">01 Apr 2026</span>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

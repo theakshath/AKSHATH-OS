@@ -3,13 +3,52 @@ import path from "path";
 import crypto from "crypto";
 import { ContactMessage } from "@/types/contact";
 
-const DATA_DIR = path.join(process.cwd(), ".data");
+const DATA_DIR =
+  process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME
+    ? path.join("/tmp", ".data")
+    : path.join(process.cwd(), ".data");
 const STORAGE_FILE = path.join(DATA_DIR, "contact-messages.json");
 
 // In-memory rate limiting map: ip -> timestamps[]
 const rateLimitMap = new Map<string, number[]>();
 const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000; // 15 minutes
 const MAX_MESSAGES_PER_WINDOW = 5;
+
+// In-memory duplicate submission & in-flight lock
+const inFlightKeys = new Set<string>();
+const recentSubmissionHashes = new Map<string, number>();
+const DUPLICATE_WINDOW_MS = 5 * 60 * 1000; // 5 minutes
+
+export function getSubmissionSignature(email: string, subject: string, message: string): string {
+  return crypto
+    .createHash("sha256")
+    .update(`${email.toLowerCase().trim()}|${subject.trim()}|${message.trim()}`)
+    .digest("hex");
+}
+
+export function acquireSubmissionLock(signature: string): { ok: boolean; reason?: string } {
+  const now = Date.now();
+  // Prune expired signatures
+  for (const [key, ts] of recentSubmissionHashes.entries()) {
+    if (now - ts > DUPLICATE_WINDOW_MS) {
+      recentSubmissionHashes.delete(key);
+    }
+  }
+
+  if (inFlightKeys.has(signature) || recentSubmissionHashes.has(signature)) {
+    return { ok: false, reason: "DUPLICATE_SUBMISSION" };
+  }
+
+  inFlightKeys.add(signature);
+  return { ok: true };
+}
+
+export function releaseSubmissionLock(signature: string, markDelivered: boolean): void {
+  inFlightKeys.delete(signature);
+  if (markDelivered) {
+    recentSubmissionHashes.set(signature, Date.now());
+  }
+}
 
 /**
  * Ensure storage directory and file exist
@@ -60,27 +99,6 @@ export async function saveContactMessage(
   const tempFile = `${STORAGE_FILE}.tmp.${Date.now()}`;
   fs.writeFileSync(tempFile, JSON.stringify(currentList, null, 2), "utf-8");
   fs.renameSync(tempFile, STORAGE_FILE);
-
-  // Optional: If Resend API key is configured, forward message via email
-  if (process.env.RESEND_API_KEY && process.env.CONTACT_FORWARD_EMAIL) {
-    try {
-      await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
-        },
-        body: JSON.stringify({
-          from: "AKSHATH.OS <onboarding@resend.dev>",
-          to: process.env.CONTACT_FORWARD_EMAIL,
-          subject: `[AKSHATH.OS Contact] ${newRecord.subject}`,
-          text: `From: ${newRecord.name} (${newRecord.email})\n\n${newRecord.message}\n\nID: ${newRecord.id}`,
-        }),
-      });
-    } catch (e) {
-      console.warn("Optional email forward skipped:", e);
-    }
-  }
 
   return newRecord;
 }

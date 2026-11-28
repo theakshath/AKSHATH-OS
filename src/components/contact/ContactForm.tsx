@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import {
   Send,
   CheckCircle2,
@@ -32,6 +32,7 @@ export function ContactForm() {
     emailReason?: string;
   } | null>(null);
   const [apiError, setApiError] = useState<string | null>(null);
+  const submitLockRef = useRef(false);
 
   // Client-side validation
   const validateForm = (): boolean => {
@@ -60,10 +61,13 @@ export function ContactForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting || submitLockRef.current) return;
+
     setApiError(null);
 
     if (!validateForm()) return;
 
+    submitLockRef.current = true;
     setIsSubmitting(true);
 
     try {
@@ -75,18 +79,19 @@ export function ContactForm() {
 
       const data = await res.json();
 
-      if (!res.ok || !data.success) {
+      if (!res.ok || !data.success || !data.emailDispatched) {
         setApiError(
-          data.error || "Failed to deliver message to communication terminal. Please try again."
+          data.error || "Failed to deliver message to Akshath's inbox. Please try again."
         );
         if (data.errors) {
           setErrors(data.errors);
         }
         setIsSubmitting(false);
+        submitLockRef.current = false;
         return;
       }
 
-      // Backend confirmation verified
+      // Email provider acceptance confirmed by backend
       setSubmissionSuccess({
         id: data.messageId,
         createdAt: data.createdAt || new Date().toISOString(),
@@ -96,10 +101,12 @@ export function ContactForm() {
         emailReason: data.emailReason,
       });
       setIsSubmitting(false);
+      submitLockRef.current = false;
     } catch (err) {
       console.error("Contact dispatch error:", err);
       setApiError("Network timeout. Could not reach AKSHATH.OS communication relay.");
       setIsSubmitting(false);
+      submitLockRef.current = false;
     }
   };
 
@@ -154,7 +161,7 @@ export function ContactForm() {
             </div>
             <div className="flex justify-between">
               <span className="text-typography-muted">Target Inbox:</span>
-              <span className="text-accent-cyan font-bold">akshathch567@gmail.com</span>
+              <span className="text-accent-cyan font-bold">akshathch861@gmail.com</span>
             </div>
             <div className="flex justify-between">
               <span className="text-typography-muted">Timestamp:</span>
@@ -175,7 +182,7 @@ export function ContactForm() {
                   <span>Direct Email Backup:</span>
                 </div>
                 <p className="text-[10px] text-typography-secondary">
-                  Click below to open your email client pre-addressed to <strong>akshathch567@gmail.com</strong>.
+                  Click below to open your email client pre-addressed to <strong>akshathch861@gmail.com</strong>.
                 </p>
               </div>
             )}

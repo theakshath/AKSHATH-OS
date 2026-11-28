@@ -3,7 +3,10 @@ import path from "path";
 import crypto from "crypto";
 import { CollaborationSubmission, CollaborationCategoryId } from "@/types/collaboration";
 
-const DATA_DIR = path.join(process.cwd(), ".data");
+const DATA_DIR =
+  process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME
+    ? path.join("/tmp", ".data")
+    : path.join(process.cwd(), ".data");
 const STORAGE_FILE = path.join(DATA_DIR, "collaboration-submissions.json");
 
 // In-memory rate limiting map: ip -> timestamps[]

@@ -61,7 +61,7 @@ export const REAL_PROJECTS_DATA: ProjectItem[] = [
       "GSAP",
       "Tailwind CSS",
     ],
-    demoUrl: "https://lnkd.in/dBX7esRC",
+    demoUrl: "https://akshath-solarverse.surge.sh/",
     githubUrl: "https://lnkd.in/dPqibTfd",
     telemetry: {
       engine: "Three.js / WebGL",
@@ -103,7 +103,7 @@ export const REAL_PROJECTS_DATA: ProjectItem[] = [
       "Tailwind CSS",
       "Glassmorphism UI",
     ],
-    demoUrl: "https://lnkd.in/gk6nUJHb",
+    demoUrl: "https://akshath-enterprise.vercel.app/",
     githubUrl: "https://lnkd.in/gjKjEJEi",
     telemetry: {
       engine: "Next.js / TypeScript",
@@ -123,11 +123,11 @@ export const REAL_PROJECTS_DATA: ProjectItem[] = [
     accent: "cyan",
     image: "/projects/resumeai.jpg",
     overview:
-      "ResumeAI is an AI-powered career platform that empowers students and job seekers to build professional resumes, optimize content for Applicant Tracking Systems (ATS), match targeted job descriptions, and prepare for interviews through AI mock simulations.",
+      "ResumeAI is a full-stack AI career platform built with Next.js, TypeScript, and Firebase that empowers students and job seekers to build ATS-ready resumes, match targeted job descriptions, and practice with AI mock interviews.",
     problem:
       "Over 75% of resumes are discarded by automated ATS screeners before a human recruiter reviews them, while job seekers lack personalized coaching to tailor their skills and prepare for technical interviews.",
     solution:
-      "An end-to-end career intelligence application offering 50+ industry-crafted templates, real-time AI keyword optimization against live job descriptions, algorithmic ATS match scoring, and simulated voice/text AI interview sessions.",
+      "Engineered a full-stack application combining Next.js frontend workflows, Firebase data persistence, 50+ industry-crafted templates, real-time AI keyword optimization against live job descriptions, and simulated AI interview sessions.",
     features: [
       "AI resume builder generating tailored bullet points and summaries",
       "50+ professional, recruiter-approved resume templates",
@@ -144,7 +144,7 @@ export const REAL_PROJECTS_DATA: ProjectItem[] = [
       "Firebase",
       "AI Integration",
     ],
-    demoUrl: "https://lnkd.in/gKeHfHhi",
+    demoUrl: "https://resume-app-ten-nu.vercel.app/",
     githubUrl: "https://lnkd.in/gzZtJsgx",
     telemetry: {
       engine: "Next.js / Firebase",
@@ -164,11 +164,11 @@ export const REAL_PROJECTS_DATA: ProjectItem[] = [
     accent: "red",
     image: "/projects/disruption_healer.jpg",
     overview:
-      "Disruption Healer is an AI-powered supply chain resilience platform that detects disruptions across global logistics networks, analyzes operational impact, and recommends intelligent recovery strategies using collaborative multi-agent intelligence.",
+      "Disruption Healer is a full-stack, AI-powered supply chain resilience platform built with Next.js, Python, FastAPI, LangGraph, and Firebase that detects disruptions, analyzes operational impact, and recommends recovery strategies.",
     problem:
       "Supply chain disruptions—such as port congestion, supplier bottlenecks, and unexpected material shortages—cascade rapidly across procurement and distribution, costing enterprises millions while manual diagnosis takes days.",
     solution:
-      "Deployed a multi-agent LangGraph system orchestrating specialized AI agents (Supply Chain, Procurement, Logistics, and Inventory) that simulate what-if recovery scenarios and propose optimal remediation with human-in-the-loop approvals.",
+      "Engineered a full-stack Next.js and FastAPI system orchestrating specialized LangGraph AI agents (Supply Chain, Procurement, Logistics, and Inventory) backed by Firebase workspaces and deployed on Vercel with human-in-the-loop approvals.",
     features: [
       "AI-powered disruption detection continuously scanning global signals",
       "Multi-agent collaborative intelligence powered by LangGraph",
@@ -189,7 +189,8 @@ export const REAL_PROJECTS_DATA: ProjectItem[] = [
       "Firebase",
       "Vercel",
     ],
-    demoUrl: "https://lnkd.in/gUEZMfQZ",
+    demoUrl: "https://disruption-healer.vercel.app/",
+    githubUrl: "https://github.com/theakshath/supplychain",
     telemetry: {
       engine: "LangGraph / Python",
       metrics: "4 Specialized Agents",

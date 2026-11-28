@@ -445,7 +445,7 @@ export function UnifiedCollaborationFrame() {
                 </div>
                 <div className="flex justify-between pt-1 border-t border-white/10">
                   <span className="text-typography-muted">Recipient Inbox:</span>
-                  <span className="text-accent-cyan font-bold">akshathch567@gmail.com</span>
+                  <span className="text-accent-cyan font-bold">akshathch861@gmail.com</span>
                 </div>
 
                 {submissionSuccess.emailDispatched ? (
@@ -460,7 +460,7 @@ export function UnifiedCollaborationFrame() {
                       <span>Direct Email Backup:</span>
                     </div>
                     <p className="text-[10px] text-typography-secondary leading-tight">
-                      Click below to open your email client with this complete proposal pre-addressed to <strong>akshathch567@gmail.com</strong>.
+                      Click below to open your email client with this complete proposal pre-addressed to <strong>akshathch861@gmail.com</strong>.
                     </p>
                   </div>
                 )}
@@ -512,7 +512,9 @@ export function UnifiedCollaborationFrame() {
               <div className="hidden" aria-hidden="true">
                 <input
                   type="text"
-                  name="website_url_hp"
+                  name="hp_check_field"
+                  autoComplete="off"
+                  data-lpignore="true"
                   tabIndex={-1}
                   value={formData.honeypot}
                   onChange={(e) => setFormData({ ...formData, honeypot: e.target.value })}

@@ -34,7 +34,7 @@ export function HeroPreview() {
                 </span>
               </h1>
               <p className="font-sans text-lg sm:text-xl text-typography-secondary max-w-2xl font-normal leading-relaxed">
-                Creative Frontend Developer engineering high-performance interactive 3D interfaces,
+                Full-Stack Developer &amp; AI Application Developer engineering intelligent, scalable digital experiences — from frontend interfaces to backend systems.
                 cinematic web experiences, and futuristic digital systems.
               </p>
             </div>

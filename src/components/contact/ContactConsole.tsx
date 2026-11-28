@@ -61,13 +61,13 @@ export function ContactConsole() {
       </div>
 
       {/* Console Bottom Bar */}
-      <div className="px-6 py-3 bg-background-navy/90 border-t border-accent-cyan/20 flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-typography-muted">
+      <div className="px-4 sm:px-6 py-3 bg-background-navy/90 border-t border-accent-cyan/20 flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center justify-between gap-2 sm:gap-3 text-[11px] sm:text-xs font-mono text-typography-muted">
         <div>
           <span>AKSHATH CH // DAVANGERE, KARNATAKA, INDIA</span>
         </div>
-        <div className="flex items-center gap-3">
-          <span>EMAIL: akshathch567@gmail.com</span>
-          <span>•</span>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 break-all">
+          <span>EMAIL: akshathch861@gmail.com</span>
+          <span className="hidden sm:inline">•</span>
           <span>GITHUB: github.com/akshath</span>
         </div>
       </div>

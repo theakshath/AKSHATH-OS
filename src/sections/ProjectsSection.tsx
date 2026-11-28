@@ -249,7 +249,7 @@ export function ProjectsSection() {
   const [activeModalProject, setActiveModalProject] = useState<ProjectItem | null>(null);
 
   return (
-    <section id="projects" className="relative py-20 sm:py-28 overflow-hidden bg-background-midnight">
+    <section id="projects" className="relative py-20 sm:py-28 overflow-hidden bg-background-midnight scroll-mt-16">
       {/* Top Left SHOWCASE.DEV Label from Reference Image */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-4">
         <div className="flex items-center justify-between font-mono text-xs text-typography-muted">

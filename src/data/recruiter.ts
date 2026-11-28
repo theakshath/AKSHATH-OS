@@ -56,22 +56,22 @@ export interface RecruiterData {
 
 export const RECRUITER_PROFILE: RecruiterData = {
   name: "Akshath CH",
-  headline: "Creative Frontend Developer & AI Web Systems Engineer",
-  bio: "Passionate Computer Science Engineering developer at Bapuji Institute of Engineering & Technology, Davangere. Specializing in high-performance Next.js architectures, interactive Three.js 3D WebGL experiences, and autonomous AI agents powered by LangGraph.",
+  headline: "Full-Stack Developer | AI Application Developer | Problem Solver",
+  bio: "Computer Science Engineering developer at Bapuji Institute of Engineering & Technology, Davangere. Building intelligent, scalable digital experiences — from React and Next.js frontend interfaces to Python/FastAPI backends, Firebase/Supabase databases, and LangGraph multi-agent AI workflows.",
   location: "Davangere, Karnataka, India",
-  email: "akshathch567@gmail.com",
+  email: "akshathch861@gmail.com",
   linkedin: "https://www.linkedin.com/in/akshath-ch-8a0b19384",
   github: "https://github.com/akshath",
-  availability: "Open to Creative Frontend Roles, Full-Stack AI Collaborations & High-Impact Opportunities",
+  availability: "Open to Full-Stack Developer Roles, AI Application Engineering & High-Impact Opportunities",
   resumePdfUrl: "/resume.pdf",
 
   quickView: {
-    tldr: "Creative Frontend & Systems Developer with production experience building 3D WebGL graphics (Three.js), modern enterprise web apps (Next.js 15, TypeScript), and multi-agent AI platforms (LangGraph, FastAPI). Double national hackathon competitor with 8+ verifiable cloud and AI credentials.",
+    tldr: "Full-Stack Developer & AI Application Developer with hands-on experience building modern web applications (Next.js 15, React, TypeScript), backend APIs (Python, FastAPI, Node.js), cloud databases (Firebase, Supabase), and multi-agent AI platforms (LangGraph). Double national hackathon competitor with 7+ verifiable cloud and AI credentials.",
     targetRoles: [
-      "Creative Frontend Developer",
+      "Full-Stack Developer",
+      "AI Application Developer",
       "Next.js / React Web Engineer",
-      "3D WebGL / Interactive Developer",
-      "AI Systems & Frontend Integrator",
+      "Software Engineer (Frontend & Backend)",
     ],
     primaryStack: [
       "Next.js 15",
@@ -109,6 +109,28 @@ export const RECRUITER_PROFILE: RecruiterData = {
         "Core focus on Data Structures, Algorithms, Software Engineering, and AI systems.",
         "Active contributor to departmental technical clubs and coding competitions.",
         "Participant in Opticode 2.0 organized by the Department of Computer Science & Engineering.",
+      ],
+    },
+    {
+      degree: "12th Standard (PUC)",
+      field: "Pre-University Education",
+      institution: "SIRMV PU College",
+      location: "Davangere, Karnataka, India",
+      timeline: "Completed",
+      status: "Completed",
+      highlights: [
+        "Completed Pre-University (PUC) education in Davangere, Karnataka.",
+      ],
+    },
+    {
+      degree: "10th Standard (SSLC)",
+      field: "Secondary School Education",
+      institution: "Smt. Pushpa Shamanur Mahalingappa Residential School",
+      location: "Davangere, Karnataka, India",
+      timeline: "Completed",
+      status: "Completed",
+      highlights: [
+        "Completed Secondary School Leaving Certificate (SSLC) in Davangere, Karnataka.",
       ],
     },
   ],

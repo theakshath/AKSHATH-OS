@@ -47,7 +47,7 @@ export function HeroSection() {
               </Badge>
               <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-background-navy/60 border border-white/10 text-xs font-mono text-typography-secondary">
                 <span className="w-1.5 h-1.5 rounded-full bg-accent-cyan" />
-                <span>Next.js 15 • Three.js • GSAP</span>
+                <span>Next.js 15 • Python • FastAPI • LangGraph</span>
               </div>
             </div>
 
@@ -59,14 +59,17 @@ export function HeroSection() {
               <div className="flex items-center gap-3">
                 <div className="h-[2px] w-8 sm:w-12 bg-accent-cyan shadow-holo-cyan" />
                 <h2 className="font-display text-xl sm:text-2xl lg:text-3xl font-semibold text-accent-cyan tracking-wide">
-                  Creative Frontend Developer
+                  FULL-STACK DEVELOPER
                 </h2>
               </div>
+              <p className="font-mono text-xs sm:text-sm text-typography-secondary tracking-wide">
+                Full-Stack Developer | AI Application Developer | Problem Solver
+              </p>
             </div>
 
             {/* Description */}
             <p className="font-sans text-base sm:text-lg lg:text-xl text-typography-secondary max-w-xl font-normal leading-relaxed">
-              &ldquo;I transform ideas into beautiful, interactive and meaningful digital experiences.&rdquo;
+              &ldquo;Building intelligent, scalable and engaging digital experiences — from frontend interfaces to backend systems.&rdquo;
             </p>
 
             {/* CTAs */}

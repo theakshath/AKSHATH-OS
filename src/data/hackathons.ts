@@ -55,7 +55,7 @@ export const HACKATHONS_DATA: HackathonItem[] = [
     project: {
       name: "RescueAI",
       tagline: "AI-Powered Emergency Response & Disaster Management Platform",
-      projectUrl: "https://lnkd.in/dGZph_h8",
+      projectUrl: "https://rescueai-ai.vercel.app/",
       description:
         "Built during our first offline hackathon, RescueAI is an AI-powered emergency response and disaster management platform designed to accelerate citizen crisis reporting and streamline tactical resource dispatching during natural and civil catastrophes.",
       features: [

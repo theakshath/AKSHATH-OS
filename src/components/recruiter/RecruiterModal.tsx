@@ -73,7 +73,7 @@ export function RecruiterModal() {
         <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-accent-cyan to-transparent" />
 
         {/* Header HUD Bar */}
-        <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 bg-background-navy/80 border-b border-accent-cyan/20 backdrop-blur-md">
+        <div className="shrink-0 relative z-10 flex items-center justify-between px-4 sm:px-6 py-3.5 bg-background-navy/80 border-b border-accent-cyan/20 backdrop-blur-md">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl bg-accent-cyan/15 border border-accent-cyan/40 flex items-center justify-center text-accent-cyan shadow-[0_0_12px_rgba(66,217,245,0.3)]">
               <Briefcase className="w-5 h-5" />
@@ -88,7 +88,7 @@ export function RecruiterModal() {
                 </span>
               </div>
               <p className="font-mono text-xs text-typography-muted">
-                Akshath CH // Creative Frontend Developer &amp; AI Systems Engineer
+                Akshath CH // Full-Stack Developer &amp; AI Application Developer
               </p>
             </div>
           </div>
@@ -106,7 +106,7 @@ export function RecruiterModal() {
         </div>
 
         {/* Tab Navigation Navigation Bar */}
-        <div className="flex items-center gap-1 sm:gap-2 px-3 sm:px-6 py-2.5 bg-background-midnight/90 border-b border-white/10 overflow-x-auto scrollbar-none">
+        <div className="shrink-0 relative z-10 flex items-center gap-1 sm:gap-2 px-3 sm:px-6 py-2.5 bg-background-midnight/90 border-b border-white/10 overflow-x-auto scrollbar-none">
           <button
             onClick={() => setActiveTab("quick")}
             className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium whitespace-nowrap transition-all ${
@@ -182,7 +182,7 @@ export function RecruiterModal() {
         </div>
 
         {/* Scrollable Content Viewport */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 space-y-6">
+        <div className="flex-1 min-h-0 relative z-0 overflow-y-auto p-4 sm:p-6 lg:p-8 space-y-6">
           {/* TAB 1: 30-SECOND QUICK VIEW */}
           {activeTab === "quick" && (
             <div className="space-y-6 max-w-5xl mx-auto animate-fade-in">
@@ -202,8 +202,8 @@ export function RecruiterModal() {
 
                 <h3 className="font-display text-xl sm:text-2xl font-bold text-white mb-2 leading-snug">
                   {RECRUITER_PROFILE.name} —{" "}
-                  <span className="text-accent-cyan">Creative Frontend Developer</span> &amp;{" "}
-                  <span className="text-white">AI Web Systems Engineer</span>
+                  <span className="text-accent-cyan">Full-Stack Developer</span> &amp;{" "}
+                  <span className="text-white">AI Application Developer</span>
                 </h3>
                 <p className="text-sm sm:text-base text-typography-secondary leading-relaxed mb-4">
                   {RECRUITER_PROFILE.quickView.tldr}
@@ -288,7 +288,7 @@ export function RecruiterModal() {
                       <span>Open Resume Center</span>
                     </button>
                     <a
-                      href="mailto:akshathch567@gmail.com"
+                      href="mailto:akshathch861@gmail.com"
                       className="flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-background-midnight border border-white/20 text-white font-mono text-xs hover:border-accent-cyan/50 transition-all"
                     >
                       <Mail className="w-3.5 h-3.5 text-accent-cyan" />
@@ -663,6 +663,17 @@ export function RecruiterModal() {
                           </li>
                         ))}
                       </ul>
+
+                      <div className="pt-2">
+                        <a
+                          href="#academic"
+                          onClick={closeRecruiter}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-accent-cyan/15 hover:bg-accent-cyan/25 border border-accent-cyan/40 text-accent-cyan font-mono text-xs font-semibold transition-colors"
+                        >
+                          <span>View Full Academic Profile</span>
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -739,7 +750,7 @@ export function RecruiterModal() {
         </div>
 
         {/* Footer Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3 bg-background-navy/90 border-t border-accent-cyan/20 text-xs font-mono text-typography-muted">
+        <div className="shrink-0 relative z-10 flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3 bg-background-navy/90 border-t border-accent-cyan/20 text-xs font-mono text-typography-muted">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-accent-cyan" />
             <span>AKSHATH.OS Candidate Telemetry // Verified Portfolio Record</span>

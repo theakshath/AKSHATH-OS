@@ -86,7 +86,7 @@ export default function DesignSystemShowroom() {
             eyebrow="SYSTEM COMPONENT LAB"
             title="Futuristic Interface"
             highlight="Design System"
-            description="Complete reusable holographic component suite engineered for Creative Frontend Developer portfolio."
+            description="Complete reusable holographic component suite engineered for Full-Stack Developer portfolio."
           />
           {/* Quick Jump Navigation */}
           <div className="pt-2">
@@ -290,7 +290,7 @@ export default function DesignSystemShowroom() {
             <div className="lg:col-span-4">
               <ProfileCard
                 name="Akshath CH"
-                role="Creative Frontend Developer"
+                role="Full-Stack Developer"
                 location="Davangere, Karnataka, India"
                 focusArea="Interactive 3D Web & Holographic Digital Experiences"
                 metrics={[

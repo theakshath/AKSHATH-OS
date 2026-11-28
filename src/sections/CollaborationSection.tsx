@@ -6,7 +6,7 @@ import { UnifiedCollaborationFrame } from "@/components/collaboration/UnifiedCol
 
 export function CollaborationSection() {
   return (
-    <section id="collaboration" className="relative py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-10">
+    <section id="collaboration" className="relative py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-10 overflow-hidden">
       {/* Background Ambience */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[750px] h-[400px] bg-accent-cyan/5 rounded-full blur-[140px] pointer-events-none" />
 

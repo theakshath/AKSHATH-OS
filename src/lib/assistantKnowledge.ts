@@ -15,7 +15,7 @@ export interface KnowledgeResponse {
 export const PORTFOLIO_FACTS = {
   identity: {
     name: "Akshath CH",
-    title: "Creative Frontend Developer",
+    title: "Full-Stack Developer | AI Application Developer | Problem Solver",
     location: "Davangere, Karnataka, India",
     philosophy: "I build digital experiences. Clean code. Modern design. Real results. I transform ideas into beautiful, interactive and meaningful digital experiences.",
     status: "Available for high-impact frontend, 3D web, and creative engineering opportunities.",
@@ -37,7 +37,7 @@ export const PORTFOLIO_FACTS = {
         "Full responsive design optimized for mobile and desktop screens",
       ],
       techStack: ["Three.js", "React", "WebGL", "AI Voice Integration", "GSAP", "Tailwind CSS"],
-      demoUrl: "https://lnkd.in/dBX7esRC",
+      demoUrl: "https://akshath-solarverse.surge.sh/",
       githubUrl: "https://lnkd.in/dPqibTfd",
     },
     {
@@ -58,7 +58,7 @@ export const PORTFOLIO_FACTS = {
         "Performance optimization for sub-second telemetry updates",
       ],
       techStack: ["Next.js", "React", "TypeScript", "Data Visualization", "Tailwind CSS", "Glassmorphism UI"],
-      demoUrl: "https://lnkd.in/gk6nUJHb",
+      demoUrl: "https://akshath-enterprise.vercel.app/",
       githubUrl: "https://lnkd.in/gjKjEJEi",
     },
     {
@@ -78,7 +78,7 @@ export const PORTFOLIO_FACTS = {
         "Comprehensive career readiness dashboard tracking applications",
       ],
       techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Firebase", "AI Integration"],
-      demoUrl: "https://lnkd.in/gKeHfHhi",
+      demoUrl: "https://resume-app-ten-nu.vercel.app/",
       githubUrl: "https://lnkd.in/gzZtJsgx",
     },
     {
@@ -98,8 +98,8 @@ export const PORTFOLIO_FACTS = {
         "Dedicated Supply Chain, Procurement, Logistics, and Inventory Manager dashboards",
       ],
       techStack: ["Next.js", "React", "Python", "FastAPI", "LangGraph", "Firebase", "Vercel"],
-      demoUrl: "https://lnkd.in/gUEZMfQZ",
-      githubUrl: undefined,
+      demoUrl: "https://disruption-healer.vercel.app/",
+      githubUrl: "https://github.com/theakshath/supplychain",
     },
   ],
   skills: {
@@ -113,12 +113,12 @@ export const PORTFOLIO_FACTS = {
   },
   contact: {
     location: "Davangere, Karnataka, India",
-    email: "akshathch567@gmail.com",
+    email: "akshathch861@gmail.com",
     linkedinUrl: "https://www.linkedin.com/in/akshath-ch-8a0b19384",
     githubUrl: "https://github.com/akshath",
     portfolioSection: "#contact",
     resumeLink: "/resume.pdf",
-    status: "Open to creative frontend roles, full-stack collaboration, and internship opportunities.",
+    status: "Open to full-stack developer roles, AI application engineering, and internship opportunities.",
   },
 };
 
@@ -132,18 +132,18 @@ CRITICAL RULES:
 1. ONLY use the verified facts below. DO NOT invent education, degrees, college names, graduation years, GPA, awards, past employers, or certifications that are not explicitly stated.
 2. If asked about something not in the knowledge base, state politely that the specific detail is not recorded in the portfolio telemetry, but offer the relevant verified facts or contact method.
 3. Tone: Futuristic, professional, concise, friendly, and tech-forward (Cyberpunk / Terminal HUD aesthetic).
-4. Emphasize Akshath's focus on Creative Frontend Development, Three.js 3D Web, Next.js, and Agentic AI applications.
+4. Emphasize Akshath's focus as a Full-Stack Developer building end-to-end applications across React/Next.js, Python/FastAPI, Firebase/Supabase databases, Three.js 3D Web, and Agentic AI (LangGraph).
 
 VERIFIED FACTS:
 - Developer: Akshath CH
-- Title: Creative Frontend Developer
+- Title: Full-Stack Developer | AI Application Developer | Problem Solver
 - Location: Davangere, Karnataka, India
 - Philosophy: "I build digital experiences. Clean code. Modern design. Real results. I transform ideas into beautiful, interactive and meaningful digital experiences."
 - Projects:
-  1. SolarVerse: Interactive 3D Solar System with AI Voice Guidance & Cinematic Camera Transitions. Stack: Three.js, React, WebGL, AI Voice, GSAP, Tailwind CSS. Demo: https://lnkd.in/dBX7esRC, GitHub: https://lnkd.in/dPqibTfd
-  2. Akshath Enterprise Engine: Enterprise Analytics Dashboard with real-time performance metrics & dynamic charts. Stack: Next.js, React, TypeScript, Data Viz, Tailwind CSS. Demo: https://lnkd.in/gk6nUJHb, GitHub: https://lnkd.in/gjKjEJEi
-  3. ResumeAI: AI-Powered Career Platform, Resume Optimizer & ATS Job Matcher with 50+ templates & AI mock interviews. Stack: Next.js, React, TypeScript, Tailwind CSS, Firebase, AI Integration. Demo: https://lnkd.in/gKeHfHhi, GitHub: https://lnkd.in/gzZtJsgx
-  4. Disruption Healer: Autonomous Multi-Agent AI Supply Chain Recovery System using LangGraph. Stack: Next.js, React, Python, FastAPI, LangGraph, Firebase, Vercel. Demo: https://lnkd.in/gUEZMfQZ
+  1. SolarVerse: Interactive 3D Solar System with AI Voice Guidance & Cinematic Camera Transitions. Stack: Three.js, React, WebGL, AI Voice, GSAP, Tailwind CSS. Demo: https://akshath-solarverse.surge.sh/, GitHub: https://lnkd.in/dPqibTfd
+  2. Akshath Enterprise Engine: Enterprise Analytics Dashboard with real-time performance metrics & dynamic charts. Stack: Next.js, React, TypeScript, Data Viz, Tailwind CSS. Demo: https://akshath-enterprise.vercel.app/, GitHub: https://lnkd.in/gjKjEJEi
+  3. ResumeAI: AI-Powered Career Platform, Resume Optimizer & ATS Job Matcher with 50+ templates & AI mock interviews. Stack: Next.js, React, TypeScript, Tailwind CSS, Firebase, AI Integration. Demo: https://resume-app-ten-nu.vercel.app/, GitHub: https://lnkd.in/gzZtJsgx
+  4. Disruption Healer: Autonomous Multi-Agent AI Supply Chain Recovery System using LangGraph. Stack: Next.js, React, Python, FastAPI, LangGraph, Firebase, Vercel. Demo: https://disruption-healer.vercel.app/, GitHub: https://github.com/theakshath/supplychain
 - Skills:
   - Frontend: HTML5, CSS3, JavaScript, React, Next.js, TypeScript
   - UI/UX: Tailwind CSS, Responsive Design, UI Design
@@ -153,7 +153,7 @@ VERIFIED FACTS:
   - AI: AI Integration, LangGraph, Agentic AI
   - Tools: Git, GitHub, VS Code
 - Contact:
-  - Email: akshathch567@gmail.com
+  - Email: akshathch861@gmail.com
   - LinkedIn: https://www.linkedin.com/in/akshath-ch-8a0b19384
   - GitHub: https://github.com/akshath
   - Location: Davangere, Karnataka, India
@@ -178,7 +178,7 @@ export function queryKnowledgeBase(rawQuery: string): KnowledgeResponse {
     (query.includes("about") && query.includes("akshath"))
   ) {
     return {
-      answer: `**Akshath CH** is a **Creative Frontend Developer** based in **Davangere, Karnataka, India**.\n\nHe specializes in building immersive, high-performance web experiences by merging modern frontend frameworks like **Next.js** and **React** with interactive **Three.js 3D WebGL** graphics, fluid **GSAP** animations, and autonomous **AI agent** integrations.\n\nHis guiding philosophy: *"I build digital experiences. Clean code. Modern design. Real results. I transform ideas into beautiful, interactive and meaningful digital experiences."*`,
+      answer: `**Akshath CH** is a **Full-Stack Developer & AI Application Developer** based in **Davangere, Karnataka, India**.\n\nHe specializes in building intelligent, scalable digital experiences—from **Next.js**, **React**, **TypeScript**, and **Three.js 3D WebGL** frontend interfaces to **Python**, **FastAPI**, **Node.js**, **Firebase**, **Supabase**, and **LangGraph** multi-agent AI backend systems.\n\nHis guiding philosophy: *"Building intelligent, scalable and engaging digital experiences — from frontend interfaces to backend systems."*`,
       source: "knowledge-base",
       suggestedFollowUps: [
         "What projects has he developed?",
@@ -299,7 +299,7 @@ export function queryKnowledgeBase(rawQuery: string): KnowledgeResponse {
     query.includes("hack core")
   ) {
     return {
-      answer: `Akshath has competed in two prestigious national hackathons in 2026:\n\n1. 🚨 **Hack Genesis 2026** (IEEE Student Branch, KLE Tech, Belagavi • 7–8 Aug 2026)\n   • **Project:** **RescueAI** — AI-powered emergency response and disaster management platform featuring Citizen SOS, live geospatial mapping, incident tracking, and rescue squad dispatch telemetry.\n   • **Team:** RootNode Rebels (Adarsh B A, Akash P, Akash R, Akshath CH).\n   • **Showcase:** https://lnkd.in/dGZph_h8\n\n2. 🎓 **Hackering 2.0** (RVITM, Bengaluru • 8–10 Oct 2026)\n   • **Achievement:** **Final Round Participant** (Selected among 72 teams via technical quiz).\n   • **Project:** **EduPilot AI** — Adaptive learning platform & teacher AI co-pilot with smart PDF learning, interactive AI tutoring, and learning analytics.\n   • **Team:** Hack Core (Akshath CH, Anagha Joshi, Amulya KS, Akash R).\n   • **Live Demo:** https://edupilot-ai-brown.vercel.app/\n\nYou can explore full event cards, project architectures, and authentic participation certificates in the Hackathons section!`,
+      answer: `Akshath has competed in two prestigious national hackathons in 2026:\n\n1. 🚨 **Hack Genesis 2026** (IEEE Student Branch, KLE Tech, Belagavi • 7–8 Aug 2026)\n   • **Project:** **RescueAI** — AI-powered emergency response and disaster management platform featuring Citizen SOS, live geospatial mapping, incident tracking, and rescue squad dispatch telemetry.\n   • **Team:** RootNode Rebels (Adarsh B A, Akash P, Akash R, Akshath CH).\n   • **Showcase:** https://rescueai-ai.vercel.app/\n\n2. 🎓 **Hackering 2.0** (RVITM, Bengaluru • 8–10 Oct 2026)\n   • **Achievement:** **Final Round Participant** (Selected among 72 teams via technical quiz).\n   • **Project:** **EduPilot AI** — Adaptive learning platform & teacher AI co-pilot with smart PDF learning, interactive AI tutoring, and learning analytics.\n   • **Team:** Hack Core (Akshath CH, Anagha Joshi, Amulya KS, Akash R).\n   • **Live Demo:** https://edupilot-ai-brown.vercel.app/\n\nYou can explore full event cards, project architectures, and authentic participation certificates in the Hackathons section!`,
       source: "knowledge-base",
       suggestedFollowUps: [
         "What projects has he developed?",
@@ -309,7 +309,7 @@ export function queryKnowledgeBase(rawQuery: string): KnowledgeResponse {
       links: [
         { label: "Inspect Hackathons Section", url: "#hackathons" },
         { label: "Launch EduPilot AI", url: "https://edupilot-ai-brown.vercel.app/", icon: "demo" },
-        { label: "View RescueAI Showcase", url: "https://lnkd.in/dGZph_h8", icon: "demo" },
+        { label: "View RescueAI Showcase", url: "https://rescueai-ai.vercel.app/", icon: "demo" },
       ],
     };
   }
@@ -461,7 +461,7 @@ export function queryKnowledgeBase(rawQuery: string): KnowledgeResponse {
     query.includes("connect")
   ) {
     return {
-      answer: `You can connect directly with **Akshath CH** via the **Advanced Contact Console**:\n\n- 📧 **Direct Email:** [akshathch567@gmail.com](mailto:akshathch567@gmail.com) (1-click copy available in Console)\n- 💼 **LinkedIn:** [linkedin.com/in/akshath-ch](https://www.linkedin.com/in/akshath-ch-8a0b19384)\n- 🐙 **GitHub:** [github.com/akshath](https://github.com/akshath)\n- 📍 **Location:** Davangere, Karnataka, India (IST / UTC+5:30)\n- ⚡ **Status:** Active & Available for Collaboration (Open to Internship Opportunities & Full-Stack Projects)\n- 📄 **Resume:** Official PDF available for preview and download.\n\nYou can also transmit a direct message through the interactive terminal in the Contact section!`,
+      answer: `You can connect directly with **Akshath CH** via the **Advanced Contact Console**:\n\n- 📧 **Direct Email:** [akshathch861@gmail.com](mailto:akshathch861@gmail.com) (1-click copy available in Console)\n- 💼 **LinkedIn:** [linkedin.com/in/akshath-ch](https://www.linkedin.com/in/akshath-ch-8a0b19384)\n- 🐙 **GitHub:** [github.com/akshath](https://github.com/akshath)\n- 📍 **Location:** Davangere, Karnataka, India (IST / UTC+5:30)\n- ⚡ **Status:** Active & Available for Collaboration (Open to Internship Opportunities & Full-Stack Projects)\n- 📄 **Resume:** Official PDF available for preview and download.\n\nYou can also transmit a direct message through the interactive terminal in the Contact section!`,
       source: "knowledge-base",
       suggestedFollowUps: [
         "Tell me about Akshath.",
@@ -482,7 +482,7 @@ export function queryKnowledgeBase(rawQuery: string): KnowledgeResponse {
       answer: `Yes! **Three.js & WebGL** are core specialties of Akshath's portfolio. He creates 3D WebGL scenes, holographic shaders, particle constellations, and cinematic camera controls—demonstrated both in the **SolarVerse** project and this portfolio's interactive 3D canvas.`,
       source: "knowledge-base",
       suggestedFollowUps: ["Tell me about SolarVerse.", "What technologies does he use?"],
-      links: [{ label: "SolarVerse Demo", url: "https://lnkd.in/dBX7esRC", icon: "demo" }],
+      links: [{ label: "SolarVerse Demo", url: "https://akshath-solarverse.surge.sh/", icon: "demo" }],
     };
   }
 
@@ -496,7 +496,7 @@ export function queryKnowledgeBase(rawQuery: string): KnowledgeResponse {
 
   // Default fallback answer (clean, helpful, grounded)
   return {
-    answer: `I am **AKSHATH.OS**, the AI Assistant for Akshath CH. I can provide verified insights regarding:\n\n• **Akshath's background & philosophy** as a Creative Frontend Developer based in Davangere, Karnataka, India\n• **Flagship Projects:** SolarVerse, Akshath Enterprise Engine, ResumeAI, and Disruption Healer\n• **National Hackathons:** Hack Genesis 2026 (*RescueAI*) & Hackering 2.0 (*EduPilot AI*)\n• **Technical Stack:** Next.js, React, Three.js, TypeScript, Python, LangGraph, and Tailwind CSS\n• **Verifiable Certifications & Badges** in the Vault\n• **Contact & Collaboration Details**\n\nWhat would you like to explore?`,
+    answer: `I am **AKSHATH.OS**, the AI Assistant for Akshath CH. I can provide verified insights regarding:\n\n• **Akshath's background & philosophy** as a Full-Stack Developer & AI Application Developer based in Davangere, Karnataka, India\n• **Flagship Projects:** SolarVerse, Akshath Enterprise Engine, ResumeAI, and Disruption Healer\n• **National Hackathons:** Hack Genesis 2026 (*RescueAI*) & Hackering 2.0 (*EduPilot AI*)\n• **Full-Stack Technical Stack:** Next.js, React, TypeScript, Python, FastAPI, Node.js, Firebase, Supabase, LangGraph, and Three.js\n• **Verifiable Certifications & Badges** in the Vault\n• **Connection Center & Collaboration Modes**\n\nWhat would you like to explore?`,
     source: "knowledge-base",
     suggestedFollowUps: [
       "Tell me about Akshath.",

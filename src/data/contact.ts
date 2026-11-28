@@ -2,10 +2,10 @@ import { ContactMethodItem } from "@/types/contact";
 
 export const CONTACT_CONFIG = {
   name: "Akshath CH",
-  title: "Creative Frontend Developer",
+  title: "Full-Stack Developer",
   location: "Davangere, Karnataka, India",
   timezone: "IST (UTC+5:30)",
-  email: "akshathch567@gmail.com",
+  email: "akshathch861@gmail.com",
   linkedinUrl: "https://www.linkedin.com/in/akshath-ch-8a0b19384",
   githubUrl: "https://github.com/akshath",
   resumeUrl: "/resume.pdf",
@@ -13,7 +13,7 @@ export const CONTACT_CONFIG = {
   // Explicit configuration flag for collaboration status
   isAvailableForCollaboration: true,
   availabilityStatus: "Available for Collaboration",
-  availabilitySubtext: "Open to creative frontend roles, full-stack collaboration, and internship opportunities.",
+  availabilitySubtext: "Open to full-stack developer roles, AI application builds, and internship opportunities.",
 
   responseTime: "< 24 Hours",
   channelSignal: "SIGNAL ACTIVE // HIGH FREQUENCY",

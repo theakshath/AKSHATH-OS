@@ -23,7 +23,7 @@ export function ProfileCard({
   name,
   role,
   location,
-  avatarUrl = "/profile_standing_white.jpg",
+  avatarUrl = "/profile_new.jpg",
   statusText = "SYSTEMS_ACTIVE // OPEN FOR ROLES",
   focusArea,
   metrics,

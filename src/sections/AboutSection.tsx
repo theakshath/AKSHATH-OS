@@ -41,7 +41,7 @@ export function AboutSection() {
   const { openRecruiter } = useRecruiter();
 
   return (
-    <section id="about" className="relative py-20 sm:py-28 overflow-hidden bg-background-midnight">
+    <section id="about" className="relative py-20 sm:py-28 overflow-hidden bg-background-midnight scroll-mt-16">
       {/* Matrix Cyber Ambient Glows */}
       <AmbientGlow
         color="cyan"
@@ -108,9 +108,9 @@ export function AboutSection() {
                   </span>
                 </p>
                 <p className="font-sans text-sm sm:text-base text-typography-secondary mt-2 max-w-xl leading-relaxed">
-                  Creative Frontend Developer crafting fast, scalable, and visually extraordinary web
-                  applications that drive measurable impact. Bridging the gap between engineering rigor
-                  and cinematic 3D interaction.
+                  Full-Stack Developer and AI Application Developer crafting fast, scalable, and intelligent
+                  web applications from responsive frontend interfaces to backend APIs, databases, and
+                  multi-agent AI workflows.
                 </p>
               </div>
             </motion.div>
@@ -197,7 +197,7 @@ export function AboutSection() {
                       <span className="text-white">whoami</span>
                     </div>
                     <p className="text-accent-cyan pl-4 font-semibold">
-                      Akshath CH // Creative Frontend Developer
+                      Akshath CH // Full-Stack Developer
                     </p>
                   </div>
 
@@ -207,7 +207,7 @@ export function AboutSection() {
                       <span className="text-white">cat role.txt</span>
                     </div>
                     <p className="text-typography-primary pl-4">
-                      Senior Creative Frontend &amp; Interactive 3D Web Engineer
+                      Full-Stack Developer | AI Application Developer | Problem Solver
                     </p>
                   </div>
 
@@ -300,7 +300,7 @@ export function AboutSection() {
 
                   <div className="pl-4">
                     <span className="text-typography-secondary">title:</span>{" "}
-                    <span className="text-emerald-400">&quot;Creative Frontend Developer&quot;</span>,
+                    <span className="text-emerald-400">&quot;Full-Stack Developer&quot;</span>,
                   </div>
 
                   <div className="pl-4">
@@ -395,8 +395,8 @@ export function AboutSection() {
                   {/* Standing Photo Container with Clean White Background & Zoomed Half Fit */}
                   <div className="relative w-24 h-28 sm:w-28 sm:h-32 rounded-xl bg-white border-2 border-accent-cyan/50 shadow-[0_0_18px_rgba(0,255,136,0.3)] overflow-hidden flex-shrink-0 group">
                     <Image
-                      src="/profile_standing_white.jpg"
-                      alt="Akshath CH - Creative Frontend Developer"
+                      src="/profile_new.jpg"
+                      alt="Akshath CH - Full-Stack Developer"
                       fill
                       className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                       priority
@@ -414,7 +414,7 @@ export function AboutSection() {
                       </span>
                     </div>
                     <span className="text-[11px] text-accent-cyan block font-semibold">
-                      CREATIVE FRONTEND DEV
+                      FULL-STACK DEVELOPER
                     </span>
                     <span className="text-[10px] text-typography-muted block">
                       ID: DEV-2026-CH // LEVEL 4

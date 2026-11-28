@@ -48,7 +48,7 @@ const SUGGESTED_QUESTIONS = [
 const INITIAL_MESSAGE: Message = {
   id: "greeting",
   role: "assistant",
-  content: `👋 **Welcome to AKSHATH.OS Intelligence Core!**\n\nI am the interactive AI Portfolio Assistant for **Akshath CH**, Creative Frontend Developer based in **Davangere, Karnataka, India**.\n\nAsk me anything about Akshath's background, his 4 flagship projects, technical stack, or how to collaborate!`,
+  content: `👋 **Welcome to AKSHATH.OS Intelligence Core!**\n\nI am the interactive AI Portfolio Assistant for **Akshath CH**, **Full-Stack Developer & AI Application Developer** based in **Davangere, Karnataka, India**.\n\nAsk me anything about Akshath's background, his full-stack & AI projects, technical stack, or how to connect!`,
   timestamp: "JUST NOW",
   source: "knowledge-base",
   suggestedFollowUps: [
@@ -162,7 +162,7 @@ export function AIAssistant() {
       const fallbackMsg: Message = {
         id: `fallback-${Date.now()}`,
         role: "assistant",
-        content: `**AKSHATH.OS TELEMETRY NOTICE:**\n\nDirect network link was interrupted, but here are the verified core facts:\n\n• **Developer:** Akshath CH (Davangere, Karnataka, India)\n• **Role:** Creative Frontend Developer specializing in Next.js, Three.js 3D Web & Agentic AI\n• **Flagship Projects:** SolarVerse, Akshath Enterprise Engine, ResumeAI, and Disruption Healer\n\nPlease select one of the suggested prompts below to re-engage.`,
+        content: `**AKSHATH.OS TELEMETRY NOTICE:**\n\nDirect network link was interrupted, but here are the verified core facts:\n\n• **Developer:** Akshath CH (Davangere, Karnataka, India)\n• **Role:** Full-Stack Developer | AI Application Developer | Problem Solver\n• **Flagship Projects:** SolarVerse, Akshath Enterprise Engine, ResumeAI, and Disruption Healer\n\nPlease select one of the suggested prompts below to re-engage.`,
         timestamp: new Date().toLocaleTimeString([], {
           hour: "2-digit",
           minute: "2-digit",

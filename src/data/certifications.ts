@@ -264,6 +264,49 @@ export const CERTIFICATES_DATA: CertificateItem[] = [
     status: "COMPLETED",
     accent: "cyan",
   },
+  {
+    id: "hackerrank-python-basic",
+    number: "10",
+    name: "Python (Basic) — Certificate of Accomplishment",
+    issuer: "HackerRank",
+    issueDate: "28 Nov, 2026",
+    credentialId: "255C34DE3092",
+    verificationUrl: undefined,
+    image: "/certificates/hackerrank_python_basic.jpg",
+    category: "Problem Solving",
+    skillsCovered: [
+      "Python Programming",
+      "Data Structures",
+      "Control Flow & Functions",
+      "Problem Solving",
+      "Algorithmic Logic",
+    ],
+    description:
+      "Successfully earned the Python (Basic) Certificate of Accomplishment by passing the HackerRank skill certification test (signed by Harishankaran K, CTO, HackerRank). Validates fundamental Python programming proficiency and problem-solving skills.",
+    status: "VERIFIED",
+    accent: "emerald",
+  },
+  {
+    id: "gfg-google-cloud-fundamentals",
+    number: "11",
+    name: "Fundamentals of Google Cloud Program — Certificate of Completion",
+    issuer: "Google Cloud & GeeksforGeeks (Learn With Communities)",
+    issueDate: "2026",
+    credentialId: "GFG-GCP-FUNDAMENTALS-2026",
+    verificationUrl: undefined,
+    image: "/certificates/gfg_google_cloud_fundamentals.jpg",
+    category: "AI & Cloud",
+    skillsCovered: [
+      "Google Cloud Platform",
+      "Cloud Computing Fundamentals",
+      "Cloud Infrastructure",
+      "Google Cloud Badges (3 Earned)",
+    ],
+    description:
+      "Successfully completed the Fundamentals of Google Cloud program and earned 3 Google Cloud badges, presented in collaboration with GeeksforGeeks and Google Cloud (signed by Mr. Sandeep Jain, Founder & CEO, GeeksforGeeks).",
+    status: "VERIFIED",
+    accent: "cyan",
+  },
 ];
 
 /**
