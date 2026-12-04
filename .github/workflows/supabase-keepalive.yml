@@ -25,8 +25,6 @@ jobs:
 
           # Strip CR/LF, whitespace, and accidental surrounding quotes
           CLEAN_URL="$(printf '%s' "$RAW_SUPABASE_URL" | tr -d '\r\n' | sed -e 's/^[[:space:]"'\'']*//' -e 's/[[:space:]"'\'']*$//')"
-          CLEAN_URL="${CLEAN_URL%/}"
-
           CLEAN_KEY="$(printf '%s' "$RAW_SUPABASE_KEY" | tr -d '\r\n' | sed -e 's/^[[:space:]"'\'']*//' -e 's/[[:space:]"'\'']*$//')"
 
           if [ -z "$CLEAN_URL" ]; then
@@ -39,8 +37,24 @@ jobs:
             exit 1
           fi
 
+          # Normalize common URL variations (uppercase, http://, missing scheme, trailing path, bare project ref)
+          CLEAN_URL="$(printf '%s' "$CLEAN_URL" | tr '[:upper:]' '[:lower:]')"
+          CLEAN_URL="${CLEAN_URL#http://}"
+          if [[ "$CLEAN_URL" != https://* ]]; then
+            if [[ "$CLEAN_URL" =~ ^[a-z0-9]{20}$ ]]; then
+              CLEAN_URL="https://${CLEAN_URL}.supabase.co"
+            elif [[ "$CLEAN_URL" =~ ^[a-z0-9-]+\.supabase\.co(/.*)?$ ]]; then
+              CLEAN_URL="https://${CLEAN_URL}"
+            fi
+          fi
+          # Strip any path/query after .supabase.co
+          if [[ "$CLEAN_URL" =~ ^(https://[a-z0-9-]+\.supabase\.co)(/.*)?$ ]]; then
+            CLEAN_URL="${BASH_REMATCH[1]}"
+          fi
+
           if [[ ! "$CLEAN_URL" =~ ^https://[a-z0-9-]+\.supabase\.co$ ]]; then
-            echo "::error::Invalid SUPABASE_URL format. Expected https://<project-ref>.supabase.co"
+            echo "::error::Invalid SUPABASE_URL format. Expected https://<project-ref>.supabase.co (e.g. https://fnywwwflaumuwobjwiiw.supabase.co)."
+            echo "Safe diagnostics (no secret exposed): length=${#CLEAN_URL}, has_https=$([[ "$CLEAN_URL" == https://* ]] && echo yes || echo no), has_supabase_co=$([[ "$CLEAN_URL" == *".supabase.co"* ]] && echo yes || echo no), looks_like_key=$([[ "$CLEAN_URL" == sb_* || "$CLEAN_URL" == eyj* ]] && echo yes || echo no)"
             exit 1
           fi
 
