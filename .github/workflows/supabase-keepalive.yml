@@ -1,55 +1,28 @@
+        - name: Validate Supabase Configuration
+          env:
+            SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+            SUPABASE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+          run: |
+            set -e
 
-name: Supabase Keep Alive
+            if [ -z "$SUPABASE_URL" ]; then
+              echo "ERROR: SUPABASE_URL is missing"
+              exit 1
+            fi
 
-on:
-  schedule:
-    - cron: "0 */6 * * *"
-  workflow_dispatch:
+            if [ -z "$SUPABASE_KEY" ]; then
+              echo "ERROR: Publishable key is missing"
+              exit 1
+            fi
 
-jobs:
-  keep-supabase-active:
-    runs-on: ubuntu-latest
-    timeout-minutes: 2
+            SUPABASE_URL="${SUPABASE_URL%/}"
 
-    steps:
-      - name: Validate Supabase Configuration
-        env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
-        run: |
-          set -e
-
-          if [ -z "$SUPABASE_URL" ]; then
-            echo "ERROR: Supabase URL is missing"
-            exit 1
-          fi
-
-          if [ -z "$SUPABASE_KEY" ]; then
-            echo "ERROR: Publishable key is missing"
-            exit 1
-          fi
-
-          if [[ ! "$SUPABASE_URL" =~ ^https://[a-zA-Z0-9-]+\.supabase\.co/?$ ]]; then
-            echo "ERROR: Invalid Project URL format"
-            exit 1
-          fi
-
-          echo "Supabase configuration looks valid."
-
-      - name: Check Supabase Database
-        env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
-        run: |
-          set -e
-
-          echo "Checking database connection..."
-
-          curl --fail-with-body --silent --show-error --get \
-            "${SUPABASE_URL%/}/rest/v1/keepalive_ping" \
-            --data-urlencode "select=id" \
-            --data-urlencode "limit=1" \
-            -H "apikey: $SUPABASE_KEY"
-
-          echo ""
-          echo "SUCCESS: Database connection verified!"
+            case "$SUPABASE_URL" in
+              https://*.supabase.co)
+                echo "Supabase URL configuration accepted."
+                ;;
+              *)
+                echo "ERROR: URL must use https:// and end in .supabase.co"
+                exit 1
+                ;;
+            esac
