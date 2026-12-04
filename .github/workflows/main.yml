@@ -1,0 +1,28 @@
+        - name: Validate Supabase Configuration
+          env:
+            SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+            SUPABASE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+          run: |
+            set -e
+
+            if [ -z "$SUPABASE_URL" ]; then
+              echo "ERROR: SUPABASE_URL is missing"
+              exit 1
+            fi
+
+            if [ -z "$SUPABASE_KEY" ]; then
+              echo "ERROR: Publishable key is missing"
+              exit 1
+            fi
+
+            SUPABASE_URL="${SUPABASE_URL%/}"
+
+            case "$SUPABASE_URL" in
+              https://*.supabase.co)
+                echo "Supabase URL configuration accepted."
+                ;;
+              *)
+                echo "ERROR: URL must use https:// and end in .supabase.co"
+                exit 1
+                ;;
+            esac
