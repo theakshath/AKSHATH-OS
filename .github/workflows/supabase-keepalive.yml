@@ -1,4 +1,17 @@
 
+name: Supabase Keep Alive
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+jobs:
+  keep-supabase-active:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+
+    steps:
       - name: Check Supabase Database
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
