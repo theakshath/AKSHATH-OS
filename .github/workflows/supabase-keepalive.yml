@@ -1,28 +1,92 @@
-        - name: Validate Supabase Configuration
-          env:
-            SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-            SUPABASE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
-          run: |
-            set -e
+name: Supabase Keep-Alive
 
-            if [ -z "$SUPABASE_URL" ]; then
-              echo "ERROR: SUPABASE_URL is missing"
-              exit 1
-            fi
+on:
+  schedule:
+    # Run every 12 hours to prevent Supabase free-tier inactivity pausing
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
 
-            if [ -z "$SUPABASE_KEY" ]; then
-              echo "ERROR: Publishable key is missing"
-              exit 1
-            fi
+permissions:
+  contents: read
 
-            SUPABASE_URL="${SUPABASE_URL%/}"
+jobs:
+  keepalive:
+    name: Ping Supabase Heartbeat
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
 
-            case "$SUPABASE_URL" in
-              https://*.supabase.co)
-                echo "Supabase URL configuration accepted."
-                ;;
-              *)
-                echo "ERROR: URL must use https:// and end in .supabase.co"
-                exit 1
-                ;;
-            esac
+    steps:
+      - name: Validate Supabase Configuration
+        env:
+          RAW_SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          RAW_SUPABASE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          set -euo pipefail
+
+          # Strip CR/LF, whitespace, and accidental surrounding quotes
+          CLEAN_URL="$(printf '%s' "$RAW_SUPABASE_URL" | tr -d '\r\n' | sed -e 's/^[[:space:]"'\'']*//' -e 's/[[:space:]"'\'']*$//')"
+          CLEAN_URL="${CLEAN_URL%/}"
+
+          CLEAN_KEY="$(printf '%s' "$RAW_SUPABASE_KEY" | tr -d '\r\n' | sed -e 's/^[[:space:]"'\'']*//' -e 's/[[:space:]"'\'']*$//')"
+
+          if [ -z "$CLEAN_URL" ]; then
+            echo "::error::SUPABASE_URL secret is missing or empty."
+            exit 1
+          fi
+
+          if [ -z "$CLEAN_KEY" ]; then
+            echo "::error::SUPABASE_PUBLISHABLE_KEY secret is missing or empty."
+            exit 1
+          fi
+
+          if [[ ! "$CLEAN_URL" =~ ^https://[a-z0-9-]+\.supabase\.co$ ]]; then
+            echo "::error::Invalid SUPABASE_URL format. Expected https://<project-ref>.supabase.co"
+            exit 1
+          fi
+
+          echo "::add-mask::$CLEAN_URL"
+          echo "::add-mask::$CLEAN_KEY"
+          echo "CLEAN_SUPABASE_URL=$CLEAN_URL" >> "$GITHUB_ENV"
+          echo "CLEAN_SUPABASE_KEY=$CLEAN_KEY" >> "$GITHUB_ENV"
+          echo "Supabase configuration validated."
+
+      - name: Ping Supabase Heartbeat Table
+        run: |
+          set -euo pipefail
+
+          ENDPOINT="${CLEAN_SUPABASE_URL}/rest/v1/keepalive_ping?select=id&id=eq.1"
+
+          CURL_HEADERS=(
+            -H "apikey: ${CLEAN_SUPABASE_KEY}"
+            -H "Accept: application/json"
+          )
+
+          # Send Authorization Bearer only for legacy JWT anon keys; sb_publishable_* keys use apikey header only
+          if [[ "$CLEAN_SUPABASE_KEY" == eyJ* ]]; then
+            CURL_HEADERS+=(-H "Authorization: Bearer ${CLEAN_SUPABASE_KEY}")
+          fi
+
+          RESPONSE_FILE="$(mktemp)"
+          HTTP_CODE="$(
+            curl -sS -w "%{http_code}" -o "$RESPONSE_FILE" \
+              --connect-timeout 10 --max-time 20 \
+              "${CURL_HEADERS[@]}" \
+              "$ENDPOINT"
+          )"
+
+          BODY="$(cat "$RESPONSE_FILE")"
+          rm -f "$RESPONSE_FILE"
+
+          echo "Supabase REST API HTTP Status: $HTTP_CODE"
+
+          if [ "$HTTP_CODE" -ne 200 ]; then
+            echo "::error::Keep-alive ping failed with HTTP $HTTP_CODE. Response: $BODY"
+            exit 1
+          fi
+
+          if [[ "$BODY" != *'"id":1'* ]]; then
+            echo "::error::Unexpected response from keepalive_ping (expected row id=1). Response: $BODY"
+            exit 1
+          fi
+
+          echo "Supabase keep-alive ping succeeded: $BODY"
