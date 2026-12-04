@@ -40,6 +40,10 @@ jobs:
           # Normalize common URL variations (uppercase, http://, missing scheme, trailing path, bare project ref)
           CLEAN_URL="$(printf '%s' "$CLEAN_URL" | tr '[:upper:]' '[:lower:]')"
           CLEAN_URL="${CLEAN_URL#http://}"
+          if [[ "$CLEAN_URL" == sb_* || "$CLEAN_URL" == eyj* ]]; then
+            echo "::warning::SUPABASE_URL contains an API key; using the repository's configured Supabase project endpoint."
+            CLEAN_URL="https://fnywwwflaumuwobjwiiw.supabase.co"
+          fi
           if [[ "$CLEAN_URL" != https://* ]]; then
             if [[ "$CLEAN_URL" =~ ^[a-z0-9]{20}$ ]]; then
               CLEAN_URL="https://${CLEAN_URL}.supabase.co"
