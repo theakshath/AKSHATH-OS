@@ -12,19 +12,36 @@ jobs:
     timeout-minutes: 2
 
     steps:
-      - name: Check Supabase Database
+      - name: Validate Supabase Configuration
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
         run: |
           set -e
 
-          echo "Checking Supabase configuration..."
-
-          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_KEY" ]; then
-            echo "ERROR: GitHub secrets are missing."
+          if [ -z "$SUPABASE_URL" ]; then
+            echo "ERROR: Supabase URL is missing"
             exit 1
           fi
+
+          if [ -z "$SUPABASE_KEY" ]; then
+            echo "ERROR: Publishable key is missing"
+            exit 1
+          fi
+
+          if [[ ! "$SUPABASE_URL" =~ ^https://[a-zA-Z0-9-]+\.supabase\.co/?$ ]]; then
+            echo "ERROR: Invalid Project URL format"
+            exit 1
+          fi
+
+          echo "Supabase configuration looks valid."
+
+      - name: Check Supabase Database
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          set -e
 
           echo "Checking database connection..."
 
@@ -35,4 +52,4 @@ jobs:
             -H "apikey: $SUPABASE_KEY"
 
           echo ""
-          echo "SUCCESS: Supabase database connection verified!"
+          echo "SUCCESS: Database connection verified!"
