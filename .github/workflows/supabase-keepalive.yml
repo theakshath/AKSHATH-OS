@@ -1,17 +1,4 @@
 
-name: Supabase Keep Alive
-
-on:
-  schedule:
-    - cron: "0 */6 * * *"
-  workflow_dispatch:
-
-jobs:
-  keep-supabase-active:
-    runs-on: ubuntu-latest
-    timeout-minutes: 2
-
-    steps:
       - name: Check Supabase Database
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
@@ -19,14 +6,20 @@ jobs:
         run: |
           set -e
 
-          echo "Checking Supabase..."
+          echo "Checking Supabase configuration..."
 
-          curl --get --fail --silent --show-error \
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_KEY" ]; then
+            echo "ERROR: GitHub secrets are missing."
+            exit 1
+          fi
+
+          echo "Checking database connection..."
+
+          curl --fail-with-body --silent --show-error --get \
             "${SUPABASE_URL%/}/rest/v1/keepalive_ping" \
             --data-urlencode "select=id" \
             --data-urlencode "limit=1" \
-            -H "apikey: $SUPABASE_KEY" \
-            -H "Authorization: Bearer $SUPABASE_KEY"
+            -H "apikey: $SUPABASE_KEY"
 
           echo ""
-          echo "Supabase check successful!"
+          echo "SUCCESS: Supabase database connection verified!"
