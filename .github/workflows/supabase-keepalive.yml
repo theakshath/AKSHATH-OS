@@ -37,6 +37,22 @@ jobs:
             exit 1
           fi
 
+          # GitHub secrets are easy to swap by mistake. Detect the common case
+          # and recover it instead of failing with a misleading URL format error.
+          URL_LOOKS_KEY="$([[ "$CLEAN_URL" == sb_* || "$CLEAN_URL" == eyJ* ]] && echo yes || echo no)"
+          if [[ "$CLEAN_KEY" =~ ^https?:// ]] || [[ "$CLEAN_KEY" =~ ^[a-z0-9-]+\.supabase\.co(/.*)?$ ]]; then
+            KEY_LOOKS_URL=yes
+          else
+            KEY_LOOKS_URL=no
+          fi
+
+          if [[ "$URL_LOOKS_KEY" == yes && "$KEY_LOOKS_URL" == yes ]]; then
+            echo "::warning::SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY appear to be swapped; using the values according to their format."
+            TEMP_URL="$CLEAN_URL"
+            CLEAN_URL="$CLEAN_KEY"
+            CLEAN_KEY="$TEMP_URL"
+          fi
+
           # Normalize common URL variations (uppercase, http://, missing scheme, trailing path, bare project ref)
           CLEAN_URL="$(printf '%s' "$CLEAN_URL" | tr '[:upper:]' '[:lower:]')"
           CLEAN_URL="${CLEAN_URL#http://}"
